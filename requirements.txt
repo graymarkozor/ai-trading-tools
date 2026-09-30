@@ -1,0 +1,8 @@
+# Python libraries this project needs.
+# Install them all with:  pip install -r requirements.txt
+
+# ccxt: one library that talks to 100+ crypto exchanges the same way
+ccxt>=4.3
+
+# python-dotenv: reads your secret settings from the .env file
+python-dotenv>=1.0

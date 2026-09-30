@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------
+# Files Git must NEVER upload to GitHub.
+# ---------------------------------------------------------------
+
+# 1. SECRETS — your real API keys live in .env. Never commit it.
+.env
+.env.*
+!.env.example
+
+# 2. Your personal Python environment (big, and specific to your Mac)
+.venv/
+venv/
+
+# 3. Data the scripts download (can be re-created any time)
+data/output/
+
+# 4. Python and Mac clutter
+__pycache__/
+*.pyc
+.DS_Store
