@@ -39,7 +39,7 @@ retrouver les étapes à chaque fois.
 | Lancer une suite, résultat court | `python3 tools/project.py test NOM` |
 | Lister les derniers titres de version | `python3 tools/project.py history` |
 | Lire une entrée de version | `python3 tools/project.py history --version v1` |
-| Construire l'app | Rien à construire : ce sont des scripts Python ; Vercel sert designs/ tel quel (vercel.json) |
+| Construire l'app | Rien à construire : ce sont des scripts Python |
 | Lancer un outil en local | `.venv/bin/python -m data.fetch_price` (ou `source .venv/bin/activate`, puis `python3 -m data.fetch_price`) |
 
 | Travail | À lire avant de modifier |
@@ -47,7 +47,7 @@ retrouver les étapes à chaque fois.
 | Comportement de l'app | Ce projet, La batterie, Vérification |
 | [Domaine : contenus, API, paiement…] | [document de référence], [invariant concerné] |
 | Données stockées, migrations | [invariants concernés], Vérification |
-| Interface et textes | Vérification, Registre, DESIGN_CONTRACT.md, la fiche concernée de designs/ |
+| Interface et textes | Vérification, Registre ; les règles de design du site sont dans le dépôt privé du site |
 | Travail d'audit | audit/README.md et la ligne correspondante de ROADMAP.md |
 | Version ou historique | Une livraison, la dernière entrée de CHANGELOG.md |
 | Cette méthode | Ce fichier, Faire grandir la méthode |
@@ -62,9 +62,9 @@ défaut ; la variable `EXCHANGE` du fichier .env en choisit un autre). Il n'y
 a ni serveur, ni base de données, ni hébergement : les données téléchargées
 sont écrites en CSV dans data/output/, et les éventuelles clés API restent
 dans .env ; git ignore les deux. Le README, les guides et les messages des
-scripts sont en anglais. La spécification d'un futur classement vérifié de
-bots de trading est dans docs/specs/ ; rien n'en est encore construit, et ses
-maquettes se préparent dans designs/.
+scripts sont en anglais. Le futur classement vérifié de bots de trading
+(spécification, maquettes, site) se prépare dans le dépôt privé
+dhoulkifli/ai-trading-platform ; son moteur de calcul sera open source ici.
 
 Prérequis : Python 3.9 ou plus récent (le code reste compatible 3.9) et git.
 Node.js et bash ne servent qu'aux suites de tests .js et .sh, qui n'existent
@@ -76,15 +76,13 @@ dans requirements.txt ; `python3 tools/project.py setup` les installe dans
 | --- | --- |
 | core/exchange.py | Le seul point de connexion à un exchange : `get_exchange()`, public par défaut, privé (clés de .env) sur demande |
 | data/ | Scripts de données de marché : fetch_price.py (prix en direct), fetch_candles.py (historique en CSV dans data/output/) |
-| docs/ | Guides pour débutants (01-setup-mac.md) ; docs/specs/ pour les spécifications |
+| docs/ | Guides pour débutants (01-setup-mac.md) |
 | .env.example | Modèle des réglages secrets ; sa copie .env n'est jamais commitée |
 | requirements.txt | Dépendances Python |
 | LICENSE | Licence MIT de tout le dépôt |
 | tools/project.py, tests/ | Commandes communes et batterie de tests |
 | CHANGELOG.md, ROADMAP.md | Notes de version ; points ouverts et décisions du propriétaire |
-| DESIGN_CONTRACT.md, designs/ | Règles de design du site ; fiches de pages, données d'exemple, maquettes Claude Design (.dc.html) et leurs aperçus |
 | .github/ | CI de la batterie (workflows/battery.yml) et modèle de pull request |
-| vercel.json | Configuration Vercel : sert designs/ en statique, sans installation ni construction, en attendant le site |
 | .claude/ | Hook SessionStart qui lance `setup` dans les sessions Claude Code dans le cloud |
 | docs/templates/ | Fichiers de méthode à adopter plus tard ; voir Faire grandir la méthode |
 
@@ -116,8 +114,8 @@ nomme le test qui la fait respecter, ou indique qu'il n'en existe pas encore
    standard.
 5. **Les fichiers de méthode disent vrai.** Les liens entre fichiers Markdown
    mènent quelque part, les chemins du tableau ci-dessus existent, et le hook,
-   la CI, le modèle de pull request et les index de docs/templates/ et de
-   designs/ correspondent à ce que décrit ce guide. Vérifié par
+   la CI, le modèle de pull request et l'index de docs/templates/
+   correspondent à ce que décrit ce guide. Vérifié par
    tests/test_method_files.py. Pour corriger : réparer le lien ou le fichier,
    ou corriger ce guide.
 
@@ -184,9 +182,7 @@ ligne ni nombre de tests cité dans un document n'est une cible à préserver.
   que les plages correspondantes. Élargir quand les dépendances ou un doute
   l'exigent.
 - Ne jamais charger dans le contexte les fichiers générés ou très volumineux
-  (designs/support.js, designs/receipts-kit.js, les planches .dc.html et les
-  images de designs/previews/). Lire plutôt leur source, ou chercher un nom
-  précis.
+  (aucun pour l'instant). Lire plutôt leur source, ou chercher un nom précis.
 - Pour un gros fichier de code, le cartographier par ses déclarations de
   premier niveau, puis lire par plages :
 

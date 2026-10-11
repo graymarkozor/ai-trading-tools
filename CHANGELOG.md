@@ -61,3 +61,9 @@ encore numérotée.
 - ROADMAP.md : R16 note les réglages faits dans le tableau de bord Vercel
   (preset « Other », constructions de main ignorées) et qu'il faut retirer la
   commande d'ignorance avant la mise en ligne.
+- Retirés et déplacés dans le dépôt privé dhoulkifli/ai-trading-platform :
+  docs/specs/, designs/, DESIGN_CONTRACT.md et vercel.json, avec les points
+  du site de ROADMAP.md (R3, R4, R7, R9, R14, R15, R16). R2 et R17 fermées.
+  PROJECT_GUIDE.md et docs/templates/README.md suivent ; le contrôle des
+  maquettes quitte tests/test_method_files.py, puisqu'il n'y a plus de
+  maquettes ici.

@@ -3,8 +3,8 @@ tests/test_method_files.py — the method files say true things.
 
 Checks that links between Markdown files resolve, that the paths named in
 PROJECT_GUIDE.md ("Ce projet") exist, and that the hook, the CI, the pull
-request template and the indexes of docs/templates/ and designs/ match what
-the guide describes.
+request template and the index of docs/templates/ match what the guide
+describes.
 Battery protocol: one PASS or FAIL line per check, non-zero exit on failure.
 Run it alone with:  python3 tools/project.py test method_files
 """
@@ -111,19 +111,6 @@ def template_index_lists_every_template():
     index = (folder / "README.md").read_text()
     missing = [p.name for p in folder.iterdir() if p.name != "README.md" and f"({p.name})" not in index]
     assert not missing, "docs/templates/README.md does not link: " + ", ".join(missing)
-
-
-@check
-def design_index_lists_every_brief_and_the_data_parses():
-    folder = ROOT / "designs"
-    linked = set(link_targets((folder / "README.md").read_text()))
-    files = [p.name for p in folder.iterdir() if p.is_file() and p.name != "README.md"]
-    missing = [name for name in files if name not in linked]
-    assert not missing, "designs/README.md does not link: " + ", ".join(missing)
-    data = json.loads((folder / "donnees-exemple.json").read_text())
-    ranks = [bot["rank_by_sharpe"] for bot in data["ranked_bots"]]
-    assert ranks == list(range(1, len(ranks) + 1)), "ranked_bots must be sorted by rank"
-    assert all(bot["days_live"] < 90 for bot in data["provisional_bots"]), "provisional bots have fewer than 90 days"
 
 
 def main() -> int:
