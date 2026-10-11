@@ -1,0 +1,5 @@
+Contact: mailto:[adresse de sécurité]
+Expires: [AAAA-MM-JJ]T00:00:00Z
+Preferred-Languages: fr, en
+Canonical: https://[domaine]/.well-known/security.txt
+Policy: https://[domaine]/security

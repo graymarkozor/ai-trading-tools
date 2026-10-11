@@ -1,0 +1,13 @@
+# TEMPLATE: copy to .github/dependabot.yml.
+# Dependabot opens pull requests when a declared dependency has an update.
+# Add one block per package manager the repo uses (npm when package.json appears).
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

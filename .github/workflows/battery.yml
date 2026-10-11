@@ -1,0 +1,29 @@
+# The battery on every push to every branch (PROJECT_GUIDE.md, "La batterie").
+# It publishes a check; it never deploys.
+name: Battery
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  battery:
+    name: Battery (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest Python the project supports, and a current one.
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Prepare the working copy
+        run: python tools/project.py setup
+      - name: Run the battery
+        run: python tools/project.py test
