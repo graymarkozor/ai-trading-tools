@@ -9,6 +9,15 @@ identifiants ne sont jamais réutilisés.
 La feuille de route publique des outils (screener, alertes, backtests, bot de
 paper trading) est dans README.md, section « Roadmap ».
 
+## Avant la mise en ligne officielle
+
+Ce qui doit être fait avant d'ouvrir le site au public. Une ligne de cette
+section se ferme comme les autres et passe alors dans « Fermés ».
+
+| ID | Point | Décision ou prochaine étape |
+| --- | --- | --- |
+| R17 | Garder privés la spec, les maquettes et le plan commercial : déplacer docs/specs/ et designs/ dans un dépôt privé, avec la plateforme (R2), et ne laisser dans ce dépôt public que les outils et le moteur ouverts. Le projet Vercel suivra (R16). | Décision du propriétaire du 2026-10-11 : à faire avant la mise en ligne officielle. L'ordre compte : faire le déplacement avant de fusionner dans main la licence MIT (branche claude/dazzling-cray-lqcrvk) ; une fois fusionnés sous MIT, ces fichiers restent réutilisables par tous dans les versions publiées. Ce qui est déjà public reste lisible dans l'historique Git, sans droit de réutilisation. |
+
 ## Ouverts
 
 | ID | Point | Décision ou prochaine étape |

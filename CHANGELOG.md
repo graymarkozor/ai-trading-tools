@@ -54,3 +54,5 @@ encore numérotée.
 - Nouveau : vercel.json, qui fait servir designs/ en statique par Vercel (le
   projet cherchait une application Python), et designs/index.html, la page
   d'accueil des maquettes ; R16 ouverte.
+- ROADMAP.md : nouvelle section « Avant la mise en ligne officielle », avec
+  R17 (garder privés la spec, les maquettes et le plan commercial).
