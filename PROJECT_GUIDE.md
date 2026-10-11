@@ -47,7 +47,7 @@ retrouver les étapes à chaque fois.
 | Comportement de l'app | Ce projet, La batterie, Vérification |
 | [Domaine : contenus, API, paiement…] | [document de référence], [invariant concerné] |
 | Données stockées, migrations | [invariants concernés], Vérification |
-| Interface et textes | Vérification, Registre, [règles de design ou de langue] |
+| Interface et textes | Vérification, Registre, DESIGN_CONTRACT.md, la fiche concernée de designs/ |
 | Travail d'audit | audit/README.md et la ligne correspondante de ROADMAP.md |
 | Version ou historique | Une livraison, la dernière entrée de CHANGELOG.md |
 | Cette méthode | Ce fichier, Faire grandir la méthode |
@@ -63,7 +63,7 @@ hébergement : les données téléchargées sont écrites en CSV dans data/outpu
 et les éventuelles clés API restent dans .env ; git ignore les deux. Le README,
 les guides et les messages des scripts sont en anglais. La spécification d'un
 futur classement vérifié de bots de trading est dans docs/specs/ ; rien n'en
-est encore construit.
+est encore construit, et ses maquettes se préparent dans designs/.
 
 Prérequis : Python 3.9 ou plus récent (le code reste compatible 3.9) et git.
 Node.js et bash ne servent qu'aux suites de tests .js et .sh, qui n'existent
@@ -79,7 +79,11 @@ dans requirements.txt ; `python3 tools/project.py setup` les installe dans
 | .env.example | Modèle des réglages secrets ; sa copie .env n'est jamais commitée |
 | requirements.txt | Dépendances Python |
 | tools/project.py, tests/ | Commandes communes et batterie de tests |
-| docs/templates/ | Fichiers de méthode à adopter plus tard ; voir Faire grandir la méthode. Pas encore créé |
+| CHANGELOG.md, ROADMAP.md | Notes de version ; points ouverts et décisions du propriétaire |
+| DESIGN_CONTRACT.md, designs/ | Règles de design du site ; fiches de pages, données d'exemple et maquettes |
+| .github/ | CI de la batterie (workflows/battery.yml) et modèle de pull request |
+| .claude/ | Hook SessionStart qui lance `setup` dans les sessions Claude Code dans le cloud |
+| docs/templates/ | Fichiers de méthode à adopter plus tard ; voir Faire grandir la méthode |
 
 ### Invariants du projet
 
@@ -107,6 +111,12 @@ nomme le test qui la fait respecter, ou indique qu'il n'en existe pas encore
    tools/project.py doit tourner avant toute installation. Vérifié par
    tests/test_invariants.py. Pour corriger : remplacer l'import par un module
    standard.
+5. **Les fichiers de méthode disent vrai.** Les liens entre fichiers Markdown
+   mènent quelque part, les chemins du tableau ci-dessus existent, et le hook,
+   la CI, le modèle de pull request et les index de docs/templates/ et de
+   designs/ correspondent à ce que décrit ce guide. Vérifié par
+   tests/test_method_files.py. Pour corriger : réparer le lien ou le fichier,
+   ou corriger ce guide.
 
 Exemples de règles qui reviennent souvent : les fichiers générés ne se
 modifient jamais à la main ; les données des utilisateurs survivent aux mises
@@ -290,8 +300,10 @@ choisissent jamais de version.
   versions d'interpréteur dans .cache/setup-stamp.json (ignoré par git) et
   saute l'installation quand rien n'a changé. Sans rien de déclaré, il le dit
   et sort avec 0. `--check` rapporte sans installer et sort avec 1 quand une
-  installation est nécessaire. Le hook SessionStart de Claude Code
-  (.claude/settings.json) le lance.
+  installation est nécessaire. Dans les sessions Claude Code dans le cloud,
+  le hook SessionStart (.claude/settings.json, qui appelle
+  .claude/hooks/session-start.sh) le lance, puis met .venv en tête du PATH ;
+  sur un ordinateur local, ce hook ne fait rien.
 - `test [NOM]` lance la batterie, ou une seule suite avec un résultat d'une
   ligne. NOM accepte `exemple`, `test_exemple.py` ou `tests/test_exemple.py`.
 - `history` affiche les dix derniers titres de version. `--search TEXTE`,
