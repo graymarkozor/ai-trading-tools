@@ -51,3 +51,6 @@ encore numérotée.
   chiffres de trading, points de vigilance, simulation personnelle, alertes
   de suivi) et les données d'exemple qui vont avec ; renvois depuis les
   fiches 00, 02, 03 et 05 ; règles 11 et 12 de DESIGN_CONTRACT.md ; R15 ouverte.
+- Nouveau : vercel.json, qui fait servir designs/ en statique par Vercel (le
+  projet cherchait une application Python), et designs/index.html, la page
+  d'accueil des maquettes ; R16 ouverte.

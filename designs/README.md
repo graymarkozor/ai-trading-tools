@@ -53,11 +53,13 @@ Autres fichiers :
 | [github.md](github.md) | Note de synchronisation de Claude Design : quel écran correspond à quelle fiche |
 | [ref/home-v1-extracted.html](ref/home-v1-extracted.html) | La première maquette d'accueil, dont Claude Design est parti |
 | [previews/](previews/) | Aperçus pleine page des planches, à demi-échelle, pour les voir sur GitHub |
+| [index.html](index.html) | Page d'accueil du site de prévisualisation sur Vercel : les planches et leurs aperçus |
 
 ## Ouvrir une maquette
 
-GitHub n'affiche pas les `.dc.html` : regarder l'aperçu, ou ouvrir la planche
-en local. Il faut une connexion internet (React et Babel viennent de
+GitHub n'affiche pas les `.dc.html` : regarder l'aperçu, ouvrir le site de
+prévisualisation sur Vercel (`vercel.json` y sert ce dossier, réservé aux
+membres de l'équipe Vercel), ou ouvrir la planche en local. Il faut une connexion internet (React et Babel viennent de
 unpkg.com, les polices de Google Fonts) :
 
 ```bash

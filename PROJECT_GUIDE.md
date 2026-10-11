@@ -39,7 +39,7 @@ retrouver les étapes à chaque fois.
 | Lancer une suite, résultat court | `python3 tools/project.py test NOM` |
 | Lister les derniers titres de version | `python3 tools/project.py history` |
 | Lire une entrée de version | `python3 tools/project.py history --version v1` |
-| Construire l'app | Rien à construire : ce sont des scripts Python |
+| Construire l'app | Rien à construire : ce sont des scripts Python ; Vercel sert designs/ tel quel (vercel.json) |
 | Lancer un outil en local | `.venv/bin/python -m data.fetch_price` (ou `source .venv/bin/activate`, puis `python3 -m data.fetch_price`) |
 
 | Travail | À lire avant de modifier |
@@ -84,6 +84,7 @@ dans requirements.txt ; `python3 tools/project.py setup` les installe dans
 | CHANGELOG.md, ROADMAP.md | Notes de version ; points ouverts et décisions du propriétaire |
 | DESIGN_CONTRACT.md, designs/ | Règles de design du site ; fiches de pages, données d'exemple, maquettes Claude Design (.dc.html) et leurs aperçus |
 | .github/ | CI de la batterie (workflows/battery.yml) et modèle de pull request |
+| vercel.json | Configuration Vercel : sert designs/ en statique, sans installation ni construction, en attendant le site |
 | .claude/ | Hook SessionStart qui lance `setup` dans les sessions Claude Code dans le cloud |
 | docs/templates/ | Fichiers de méthode à adopter plus tard ; voir Faire grandir la méthode |
 
