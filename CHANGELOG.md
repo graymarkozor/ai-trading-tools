@@ -47,3 +47,7 @@ encore numérotée.
 - tests/test_method_files.py comprend les liens vers des noms de fichiers
   avec espaces (`%20` ou `<…>`), ceux des planches de Claude Design.
 - ROADMAP.md : R8 fermée, R14 ouverte (« Receipts » écarté comme nom).
+- Nouveau : fiches designs/12 à 16 (drawdowns en argent et en temps,
+  chiffres de trading, points de vigilance, simulation personnelle, alertes
+  de suivi) et les données d'exemple qui vont avec ; renvois depuis les
+  fiches 00, 02, 03 et 05 ; règles 11 et 12 de DESIGN_CONTRACT.md ; R15 ouverte.

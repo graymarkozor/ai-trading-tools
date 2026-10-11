@@ -57,3 +57,7 @@ premier élément de `bot_detail.recent_fills_public`.
 
 - [ ] Les limites sont aussi visibles que les points forts.
 - [ ] Les formules restent lisibles à 390 px.
+
+## Ajouts prévus
+
+- Section « Red flags » avec le tableau des règles : fiche 14.

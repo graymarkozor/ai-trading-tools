@@ -27,6 +27,17 @@ R14).
 | [09-compte-parametres.md](09-compte-parametres.md) | [09 Settings](09%20Settings.dc.html) | [09-settings.jpg](previews/09-settings.jpg) | Maquette reçue |
 | [10-docs-developpeur.md](10-docs-developpeur.md) | [10 Docs](10%20Docs.dc.html) | [10-docs.jpg](previews/10-docs.jpg) | Maquette reçue |
 | [11-pages-legales.md](11-pages-legales.md) | [11 Legal](11%20Legal.dc.html) | [11-legal.jpg](previews/11-legal.jpg) | Maquette reçue |
+| [12-drawdowns-en-argent.md](12-drawdowns-en-argent.md) | à produire (section de 03 Bot Page) | | Fiche prête |
+| [13-chiffres-de-trading.md](13-chiffres-de-trading.md) | à produire (section de 03 Bot Page) | | Fiche prête |
+| [14-points-de-vigilance.md](14-points-de-vigilance.md) | à produire (03 Bot Page, 02 Leaderboard, 05 Methodology) | | Fiche prête |
+| [15-simulation-personnelle.md](15-simulation-personnelle.md) | à produire (panneau de 03 Bot Page) | | Fiche prête |
+| [16-alertes-de-suivi.md](16-alertes-de-suivi.md) | à produire (fenêtre, e-mails, page Your alerts) | | Fiche prête |
+
+Les fiches 12 à 16 ajoutent ce qu'un trader cherche en premier : le risque
+en argent et en temps, les chiffres de trading, des points de vigilance
+calculés, une simulation avec son propre montant et des alertes. Elles
+complètent les planches 02, 03 et 05 et seront dessinées au prochain tour
+de Claude Design.
 
 Chaque maquette est une planche : version bureau (1440 px) et version mobile
 (390 px) côte à côte, puis les états demandés par la fiche (lancement,
@@ -36,7 +47,7 @@ Autres fichiers :
 
 | Fichier | Rôle |
 | --- | --- |
-| [donnees-exemple.json](donnees-exemple.json) | Données fictives cohérentes, communes à toutes les maquettes |
+| [donnees-exemple.json](donnees-exemple.json) | Données fictives cohérentes, communes à toutes les maquettes ; complétées pour les fiches 12 à 16 (drawdowns, trades, points de vigilance, simulation, alertes) |
 | [receipts-kit.js](receipts-kit.js) | Kit de Claude Design : ces données recopiées telles quelles, formats des nombres, géométrie des graphiques, jetons de couleur `--rk-*` |
 | [support.js](support.js) | Moteur d'affichage des fichiers `.dc.html` (fourni par Claude Design, ne pas modifier) |
 | [github.md](github.md) | Note de synchronisation de Claude Design : quel écran correspond à quelle fiche |

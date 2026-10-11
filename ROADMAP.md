@@ -21,6 +21,7 @@ paper trading) est dans README.md, section « Roadmap ».
 | R7 | Questions ouvertes de la spec du classement : cadre légal, exchange de référence, frais et slippage, délai du journal public, etc. | Voir docs/specs/leaderboard-mvp.md, § 10. |
 | R9 | Thème sombre du site. | Décision du propriétaire : en v1 ou plus tard. La maquette d'accueil n'existe qu'en thème clair. |
 | R14 | Nom du produit. | Décision du propriétaire du 2026-10-11 : « Receipts » est déjà pris et ne sera pas le nom. Il reste le nom de travail de la spec, de DESIGN_CONTRACT.md, des fiches et des maquettes de designs/ ; le remplacer partout quand le nom sera choisi. |
+| R15 | Intégrer à la spec du classement (docs/specs/leaderboard-mvp.md) les fonctions des fiches 12 à 16 : drawdowns en argent, chiffres de trading, points de vigilance, simulation personnelle, alertes. Les alertes ajoutent des données personnelles (adresses e-mail, comptes Telegram) à couvrir aussi dans la page Privacy. | Demande du propriétaire du 2026-10-11 : fiches écrites. Reste à les passer dans la spec et à les faire dessiner. |
 | R10 | Dependabot : requirements.txt (pip) existe déjà, le déclencheur « un gestionnaire de paquets est ajouté » est donc atteint. | Adopter docs/templates/dependabot.yml (pip et GitHub Actions) quand le propriétaire le souhaite. |
 
 ## Fermés

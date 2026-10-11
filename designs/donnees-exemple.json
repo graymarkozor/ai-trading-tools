@@ -34,7 +34,11 @@
     "sharpe": 0.46
    },
    "status": "ranked",
-   "rank_by_sharpe": 1
+   "rank_by_sharpe": 1,
+   "correlation_to_btc": 0.48,
+   "current_drawdown_pct": -7.8,
+   "return_last_90_days_pct": 17.2,
+   "last_signal_utc": "2026-10-10 12:00:41"
   },
   {
    "name": "Night Shift",
@@ -53,7 +57,11 @@
     "sharpe": -0.08
    },
    "status": "ranked",
-   "rank_by_sharpe": 2
+   "rank_by_sharpe": 2,
+   "correlation_to_btc": 0.27,
+   "current_drawdown_pct": -1.4,
+   "return_last_90_days_pct": 26.6,
+   "last_signal_utc": "2026-10-10 02:04:55"
   },
   {
    "name": "Range Keeper",
@@ -72,7 +80,11 @@
     "sharpe": 0.34
    },
    "status": "ranked",
-   "rank_by_sharpe": 3
+   "rank_by_sharpe": 3,
+   "correlation_to_btc": 0.37,
+   "current_drawdown_pct": -0.4,
+   "return_last_90_days_pct": 7.1,
+   "last_signal_utc": "2026-10-09 15:47:30"
   },
   {
    "name": "Volatility Gate",
@@ -91,7 +103,11 @@
     "sharpe": 0.63
    },
    "status": "ranked",
-   "rank_by_sharpe": 4
+   "rank_by_sharpe": 4,
+   "correlation_to_btc": 0.54,
+   "current_drawdown_pct": -9.9,
+   "return_last_90_days_pct": 2.9,
+   "last_signal_utc": "2026-10-10 09:12:48"
   },
   {
    "name": "Quiet Carry",
@@ -110,7 +126,11 @@
     "sharpe": -0.64
    },
    "status": "ranked",
-   "rank_by_sharpe": 5
+   "rank_by_sharpe": 5,
+   "correlation_to_btc": 0.2,
+   "current_drawdown_pct": 0.0,
+   "return_last_90_days_pct": 6.1,
+   "last_signal_utc": "2026-10-09 22:10:05"
   },
   {
    "name": "Slow Hand",
@@ -129,7 +149,11 @@
     "sharpe": 0.02
    },
    "status": "ranked",
-   "rank_by_sharpe": 6
+   "rank_by_sharpe": 6,
+   "correlation_to_btc": 0.63,
+   "current_drawdown_pct": -9.7,
+   "return_last_90_days_pct": 4.9,
+   "last_signal_utc": "2026-10-01 14:20:03"
   },
   {
    "name": "Basis Drift",
@@ -148,7 +172,11 @@
     "sharpe": 0.49
    },
    "status": "ranked",
-   "rank_by_sharpe": 7
+   "rank_by_sharpe": 7,
+   "correlation_to_btc": 0.35,
+   "current_drawdown_pct": -8.3,
+   "return_last_90_days_pct": 3.9,
+   "last_signal_utc": "2026-10-08 19:02:11"
   },
   {
    "name": "Trend Ferry",
@@ -167,7 +195,11 @@
     "sharpe": -0.26
    },
    "status": "ranked",
-   "rank_by_sharpe": 8
+   "rank_by_sharpe": 8,
+   "correlation_to_btc": 0.32,
+   "current_drawdown_pct": -16.6,
+   "return_last_90_days_pct": -2.9,
+   "last_signal_utc": "2026-10-10 06:31:12"
   }
  ],
  "provisional_bots": [
@@ -1897,7 +1929,84 @@
     "slippage_bps": 5,
     "fee_usdt": 1.96
    }
-  ]
+  ],
+  "drawdowns": {
+   "worst_five": [
+    {
+     "peak_date": "2026-05-12",
+     "trough_date": "2026-05-24",
+     "recovery_date": "2026-07-27",
+     "depth_pct": -12.5,
+     "days_down": 12,
+     "days_to_recover": 64
+    },
+    {
+     "peak_date": "2026-09-06",
+     "trough_date": "2026-09-12",
+     "recovery_date": null,
+     "depth_pct": -10.5,
+     "days_down": 6,
+     "days_to_recover": null
+    },
+    {
+     "peak_date": "2026-03-18",
+     "trough_date": "2026-04-07",
+     "recovery_date": "2026-04-21",
+     "depth_pct": -8.7,
+     "days_down": 20,
+     "days_to_recover": 14
+    },
+    {
+     "peak_date": "2026-08-15",
+     "trough_date": "2026-08-28",
+     "recovery_date": "2026-09-04",
+     "depth_pct": -8.0,
+     "days_down": 13,
+     "days_to_recover": 7
+    },
+    {
+     "peak_date": "2026-04-25",
+     "trough_date": "2026-05-01",
+     "recovery_date": "2026-05-04",
+     "depth_pct": -4.4,
+     "days_down": 6,
+     "days_to_recover": 3
+    }
+   ],
+   "episodes_deeper_than_5_pct": 4,
+   "current_drawdown_pct": -7.8,
+   "days_since_peak": 34,
+   "longest_recovery_days": 64,
+   "btc_worst": {
+    "peak_date": "2026-06-26",
+    "trough_date": "2026-09-24",
+    "recovery_date": null,
+    "depth_pct": -28.4,
+    "days_down": 90,
+    "days_to_recover": null
+   }
+  },
+  "trading_stats": {
+   "_note": "Trades are synthetic, scaled so realized + unrealized P&L equals the record. A trade runs from entry to full exit.",
+   "closed_trades": 92,
+   "open_positions": 2,
+   "unrealized_pnl_usdt": 318.4,
+   "realized_pnl_usdt": 2700.82,
+   "win_rate_pct": 51.1,
+   "avg_win_pct": 3.2,
+   "avg_loss_pct": -1.66,
+   "best_trade_pct": 9.6,
+   "worst_trade_pct": -3.99,
+   "profit_factor": 1.86,
+   "expectancy_usdt_per_trade": 29.36,
+   "trades_per_week": 3.1,
+   "avg_holding_days": 3.8,
+   "longest_losing_streak": 7,
+   "longest_winning_streak": 6,
+   "top5_trades_share_of_realized_profit_pct": 60.3,
+   "costs_usdt": 280.0,
+   "costs_share_of_profit_before_costs_pct": 8.5
+  }
  },
  "signed_in_account": {
   "github_login": "kestrel_q",
@@ -1971,5 +2080,179 @@
   "rate_limited": "More than 60 signals in the last hour.",
   "bad_secret": "The bot id or secret is wrong.",
   "duplicate": "Same client_ref as an earlier signal; the earlier one is returned."
+ },
+ "red_flags": {
+  "_note": "Flags come only from these rules, computed the same way for every ranked bot; never added or removed by hand. Trade-based rules need the full trade list, so they show on bot pages only.",
+  "rules": [
+   {
+    "id": "short_record",
+    "label": "Short record",
+    "rule": "Under 180 days live",
+    "needs": "record"
+   },
+   {
+    "id": "few_trades",
+    "label": "Few trades",
+    "rule": "Under 60 fills",
+    "needs": "record"
+   },
+   {
+    "id": "behind_btc",
+    "label": "Behind BTC",
+    "rule": "Sharpe below buy-and-hold BTC over the same days",
+    "needs": "record"
+   },
+   {
+    "id": "moves_like_btc",
+    "label": "Moves like BTC",
+    "rule": "Correlation of daily returns with BTC above 0.6",
+    "needs": "record"
+   },
+   {
+    "id": "deep_drawdown",
+    "label": "Deep drawdown",
+    "rule": "Max drawdown worse than -30%",
+    "needs": "record"
+   },
+   {
+    "id": "getting_worse",
+    "label": "Getting worse",
+    "rule": "Last 90 days negative while the earlier record is positive",
+    "needs": "record"
+   },
+   {
+    "id": "near_worst_now",
+    "label": "Near its worst now",
+    "rule": "Current drawdown at 80% or more of its max drawdown",
+    "needs": "record"
+   },
+   {
+    "id": "few_big_wins",
+    "label": "Profit from a few trades",
+    "rule": "The 5 best trades make over 50% of realized profit",
+    "needs": "trades"
+   },
+   {
+    "id": "costs_eat_edge",
+    "label": "Costs eat the edge",
+    "rule": "Fees and slippage over 50% of profit before costs",
+    "needs": "trades"
+   }
+  ],
+  "by_bot": {
+   "momentum-ladder": [
+    "few_big_wins"
+   ],
+   "night-shift": [
+    "short_record"
+   ],
+   "range-keeper": [],
+   "volatility-gate": [
+    "short_record"
+   ],
+   "quiet-carry": [],
+   "slow-hand": [
+    "short_record",
+    "few_trades",
+    "moves_like_btc"
+   ],
+   "basis-drift": [
+    "short_record",
+    "behind_btc"
+   ],
+   "trend-ferry": [
+    "deep_drawdown"
+   ]
+  }
+ },
+ "personal_simulation": {
+  "_note": "Amounts are what the visitor types; the bot's percentage path is applied to them. Currency moves are not included. A custom fee is recomputed by the engine: show its loading state, no other numbers.",
+  "bot": "momentum-ladder",
+  "earliest_start": "2026-03-14",
+  "scenarios": [
+   {
+    "amount": 5000,
+    "currency": "EUR",
+    "start": "2026-03-14",
+    "end": "2026-10-10",
+    "fee_setting": "Platform default: 0.10% fee + slippage per fill",
+    "final_value": 6509.61,
+    "result": 1509.61,
+    "result_pct": 30.2,
+    "worst_drop": -747.89,
+    "worst_drop_pct": -12.5,
+    "worst_drop_from": "2026-05-12",
+    "worst_drop_to": "2026-05-24",
+    "days_to_recover": 64,
+    "btc_final_value": 5311.28,
+    "btc_result": 311.28,
+    "btc_result_pct": 6.2
+   },
+   {
+    "amount": 5000,
+    "currency": "EUR",
+    "start": "2026-07-01",
+    "end": "2026-10-10",
+    "fee_setting": "Platform default: 0.10% fee + slippage per fill",
+    "final_value": 5652.28,
+    "result": 652.28,
+    "result_pct": 13.0,
+    "worst_drop": -643.59,
+    "worst_drop_pct": -10.5,
+    "worst_drop_from": "2026-09-06",
+    "worst_drop_to": "2026-09-12",
+    "days_to_recover": null,
+    "btc_final_value": 4645.04,
+    "btc_result": -354.96,
+    "btc_result_pct": -7.1
+   }
+  ]
+ },
+ "alerts": {
+  "_note": "Alerts never say more than the public page: drawdowns use the daily equity at 00:00 UTC, never live trades.",
+  "kinds": [
+   {
+    "id": "new_worst_drawdown",
+    "label": "Falls past its worst drawdown so far"
+   },
+   {
+    "id": "custom_drawdown",
+    "label": "Falls past a drawdown you choose"
+   },
+   {
+    "id": "silent",
+    "label": "Sends no signal for 7 days"
+   },
+   {
+    "id": "retired",
+    "label": "Is retired by its developer"
+   }
+  ],
+  "watch_example": {
+   "bot": "momentum-ladder",
+   "worst_drawdown_so_far_pct": -12.5,
+   "current_drawdown_pct": -7.8,
+   "custom_threshold_pct": -10.0
+  },
+  "sent_examples": [
+   {
+    "kind": "custom_drawdown",
+    "bot": "momentum-ladder",
+    "date": "2026-05-21",
+    "detail": "Down 10.0% from its peak; your alert was set at -10%."
+   },
+   {
+    "kind": "silent",
+    "bot": "slow-hand",
+    "date": "2026-10-08",
+    "detail": "No signal since 1 Oct 2026, 14:20 UTC. Its positions stay as they are."
+   },
+   {
+    "kind": "retired",
+    "bot": "ladder-v1",
+    "date": "2026-02-20",
+    "detail": "Retired by @kestrel_q. Positions closed at the next candle open; the record is frozen and stays public."
+   }
+  ]
  }
 }

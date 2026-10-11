@@ -43,6 +43,7 @@ La confiance est le produit.
 | Gérer un bot | `/account/bots/{slug}` | 08 | oui |
 | Paramètres | `/account/settings` | 09 | oui |
 | Docs développeur | `/docs` | 10 | non |
+| Mes alertes | `/alerts` (lien reçu par e-mail) | 16 | non |
 | Pages légales | `/legal/...` | 11 | non |
 
 ## En-tête et pied de page (toutes les pages)

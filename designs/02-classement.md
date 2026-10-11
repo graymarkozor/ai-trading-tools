@@ -78,3 +78,8 @@ de l'écran.
 - [ ] Les bots « Behind » se distinguent par le texte, pas seulement la
       couleur.
 - [ ] Aucune ligne sponsorisée ou mise en avant.
+
+## Ajouts prévus
+
+- Colonne « Flags » et filtre « No red flags » : fiche 14.
+- « Watch this bot » dans le menu d'une ligne : fiche 16.

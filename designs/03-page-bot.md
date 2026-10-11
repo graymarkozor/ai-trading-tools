@@ -74,3 +74,12 @@ cartes (une par fill) ; le badge et le lien de copie dans un menu « Share ».
 - [ ] Le bot retiré du développeur est visible sur la page.
 - [ ] Les trois variantes (classé, provisoire, retiré) sont dessinées.
 - [ ] Les graphiques ont un résumé textuel lisible par un lecteur d'écran.
+
+## Ajouts prévus
+
+- Section « Drawdowns » en argent et en temps : fiche 12.
+- Section « How it trades » : fiche 13.
+- Encadré « Red flags » sous les tuiles : fiche 14.
+- Panneau « What would it have done for me? » sous le graphique de capital :
+  fiche 15.
+- Bouton « Watch this bot » dans l'en-tête du bot : fiche 16.

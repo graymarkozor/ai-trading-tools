@@ -100,6 +100,12 @@ maquette) :
    un conseil financier.
 10. **Pas de liens d'affiliation** en v1 ; plus tard, jamais sur un rang ni une
     page de bot (ROADMAP.md, R3).
+11. **Les points de vigilance viennent de règles publiques**, identiques pour
+    tous ; personne ne les ajoute, ne les retire ni ne les achète à la main.
+    Chacun affiche sa valeur mesurée et sa règle (fiche 14).
+12. **Une alerte ne dit jamais plus que la page publique** : pas de trade
+    avant le délai de 24 h, pas de contenu promotionnel, et un arrêt en un
+    clic depuis chaque message (fiche 16).
 
 ## Composants
 
