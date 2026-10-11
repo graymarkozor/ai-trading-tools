@@ -13,7 +13,6 @@ paper trading) est dans README.md, section « Roadmap ».
 
 | ID | Point | Décision ou prochaine étape |
 | --- | --- | --- |
-| R1 | Choisir une licence. README.md parle d'open source, mais le dépôt n'a pas de fichier LICENSE : le code n'est pas encore réutilisable légalement. | Décision du propriétaire. Proposition : MIT ou Apache-2.0 pour ce dépôt (outils et moteur du classement). |
 | R2 | Séparer la plateforme du classement dans un dépôt privé (modèle « open core » : le moteur reste ouvert ici, le site et l'API sont fermés). | Proposé le 2026-10-11 ; le propriétaire a apprécié les propositions. Reste à décider quoi déplacer, et quand. |
 | R3 | Liens d'affiliation des exchanges. | Décision du propriétaire du 2026-10-11 : à ajouter plus tard. Avant de construire : les tenir à l'écart du classement (jamais sur un rang ni sur une page de bot), les signaler comme affiliés, et vérifier les règles de promotion des services crypto dans les pays visés (exchange autorisé sous MiCA, règles de publicité). La spec les exclut de la v1 (docs/specs/leaderboard-mvp.md, § 3). |
 | R4 | Langue du produit (section « Registre » du guide). Le README, les scripts et la maquette d'accueil sont en anglais ; les fiches de designs/ gardent les textes de l'interface en anglais. | Décision du propriétaire. |
@@ -28,6 +27,7 @@ paper trading) est dans README.md, section « Roadmap ».
 
 | ID | Point | Fermé par |
 | --- | --- | --- |
+| R1 | Choisir une licence. README.md parlait d'open source, mais le dépôt n'avait pas de fichier LICENSE. | Décision du propriétaire du 2026-10-11 : licence MIT pour tout le dépôt ; fichier LICENSE ajouté. |
 | R11 | Remplir « Ce projet » dans PROJECT_GUIDE.md. | Implémentation, commit eda5546, demande du propriétaire du 2026-10-11. |
 | R12 | Créer tools/project.py et la batterie de tests. | Implémentation, commit eda5546, demande du propriétaire du 2026-10-11. |
-| R13 | Hook SessionStart, CI, modèle de pull request, ROADMAP.md, docs/templates/, DESIGN_CONTRACT.md et designs/. | Implémentation sur la branche claude/dazzling-cray-lqcrvk, demande du propriétaire du 2026-10-11. |
+| R13 | Hook SessionStart, CI, modèle de pull request, ROADMAP.md, docs/templates/, DESIGN_CONTRACT.md et designs/. | Implémentation, fusionnée dans main par 2e3679d (pull request #1), demande du propriétaire du 2026-10-11. |

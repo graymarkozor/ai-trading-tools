@@ -48,3 +48,7 @@ python3 -m data.fetch_candles BTC/USDT 1h   # price history saved to CSV
 ## Tech
 
 Python + [ccxt](https://github.com/ccxt/ccxt), which supports 100+ exchanges through one interface. Change `EXCHANGE` in `.env` to use another one.
+
+## License
+
+[MIT](LICENSE): you can use, modify and share this code, including commercially, as long as you keep the copyright notice. It comes with no warranty.

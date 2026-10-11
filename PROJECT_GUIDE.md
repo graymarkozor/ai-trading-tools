@@ -54,12 +54,12 @@ retrouver les étapes à chaque fois.
 
 ## Ce projet
 
-ai-trading-tools rassemble des outils de trading crypto open source, construits
-en public et expliqués pas à pas pour des débutants. Ce sont des scripts Python
-en ligne de commande qui lisent les données de marché publiques des exchanges
-avec la bibliothèque ccxt (MEXC par défaut ; la variable `EXCHANGE` du fichier
-.env en choisit un autre). Il n'y a ni serveur, ni base de données, ni
-hébergement : les données téléchargées sont écrites en CSV dans data/output/,
+ai-trading-tools rassemble des outils de trading crypto open source (licence
+MIT, voir LICENSE), construits en public et expliqués pas à pas pour des
+débutants. Ce sont des scripts Python en ligne de commande qui lisent les
+données de marché publiques des exchanges avec la bibliothèque ccxt (MEXC par
+défaut ; la variable `EXCHANGE` du fichier .env en choisit un autre). Il n'y
+a ni serveur, ni base de données, ni hébergement : les données téléchargées sont écrites en CSV dans data/output/,
 et les éventuelles clés API restent dans .env ; git ignore les deux. Le README,
 les guides et les messages des scripts sont en anglais. La spécification d'un
 futur classement vérifié de bots de trading est dans docs/specs/ ; rien n'en
@@ -78,6 +78,7 @@ dans requirements.txt ; `python3 tools/project.py setup` les installe dans
 | docs/ | Guides pour débutants (01-setup-mac.md) ; docs/specs/ pour les spécifications |
 | .env.example | Modèle des réglages secrets ; sa copie .env n'est jamais commitée |
 | requirements.txt | Dépendances Python |
+| LICENSE | Licence MIT de tout le dépôt |
 | tools/project.py, tests/ | Commandes communes et batterie de tests |
 | CHANGELOG.md, ROADMAP.md | Notes de version ; points ouverts et décisions du propriétaire |
 | DESIGN_CONTRACT.md, designs/ | Règles de design du site ; fiches de pages, données d'exemple et maquettes |

@@ -37,3 +37,5 @@ encore numérotée.
 - PROJECT_GUIDE.md : chemins de « Ce projet » et ligne « Interface et
   textes » mis à jour ; la phrase sur le hook SessionStart précise qu'il ne
   tourne que dans le cloud.
+- Nouveau : LICENSE (MIT, pour tout le dépôt), signalée dans README.md et
+  PROJECT_GUIDE.md ; ferme R1 de ROADMAP.md.
