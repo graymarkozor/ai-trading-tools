@@ -39,8 +39,8 @@ retrouver les étapes à chaque fois.
 | Lancer une suite, résultat court | `python3 tools/project.py test NOM` |
 | Lister les derniers titres de version | `python3 tools/project.py history` |
 | Lire une entrée de version | `python3 tools/project.py history --version v1` |
-| [Construire l'app] | [commande] |
-| [Lancer l'app en local] | [commande] |
+| Construire l'app | Rien à construire : ce sont des scripts Python |
+| Lancer un outil en local | `.venv/bin/python -m data.fetch_price` (ou `source .venv/bin/activate`, puis `python3 -m data.fetch_price`) |
 
 | Travail | À lire avant de modifier |
 | --- | --- |
@@ -54,17 +54,32 @@ retrouver les étapes à chaque fois.
 
 ## Ce projet
 
-[Un paragraphe : ce qu'est l'application, pour qui, comment elle est construite
-(langages, framework, hébergement, base de données), où vivent les données, et
-la langue du produit.]
+ai-trading-tools rassemble des outils de trading crypto open source, construits
+en public et expliqués pas à pas pour des débutants. Ce sont des scripts Python
+en ligne de commande qui lisent les données de marché publiques des exchanges
+avec la bibliothèque ccxt (MEXC par défaut ; la variable `EXCHANGE` du fichier
+.env en choisit un autre). Il n'y a ni serveur, ni base de données, ni
+hébergement : les données téléchargées sont écrites en CSV dans data/output/,
+et les éventuelles clés API restent dans .env ; git ignore les deux. Le README,
+les guides et les messages des scripts sont en anglais. La spécification d'un
+futur classement vérifié de bots de trading est dans docs/specs/ ; rien n'en
+est encore construit.
 
-Prérequis : [outils à installer, avec leur version].
+Prérequis : Python 3.9 ou plus récent (le code reste compatible 3.9) et git.
+Node.js et bash ne servent qu'aux suites de tests .js et .sh, qui n'existent
+pas encore. Les bibliothèques (ccxt ≥ 4.3, python-dotenv ≥ 1.0) sont déclarées
+dans requirements.txt ; `python3 tools/project.py setup` les installe dans
+.venv.
 
 | Chemin | Rôle |
 | --- | --- |
-| [chemin] | [rôle] |
+| core/exchange.py | Le seul point de connexion à un exchange : `get_exchange()`, public par défaut, privé (clés de .env) sur demande |
+| data/ | Scripts de données de marché : fetch_price.py (prix en direct), fetch_candles.py (historique en CSV dans data/output/) |
+| docs/ | Guides pour débutants (01-setup-mac.md) ; docs/specs/ pour les spécifications |
+| .env.example | Modèle des réglages secrets ; sa copie .env n'est jamais commitée |
+| requirements.txt | Dépendances Python |
 | tools/project.py, tests/ | Commandes communes et batterie de tests |
-| docs/templates/ | Fichiers de méthode à adopter plus tard ; voir Faire grandir la méthode |
+| docs/templates/ | Fichiers de méthode à adopter plus tard ; voir Faire grandir la méthode. Pas encore créé |
 
 ### Invariants du projet
 
@@ -72,9 +87,26 @@ Ce sont des contraintes connues, pas une liste de recette complète. Chacune
 nomme le test qui la fait respecter, ou indique qu'il n'en existe pas encore
 (et une ligne de ROADMAP.md le suit).
 
-1. **[Nom de la règle].** [Ce qui doit rester vrai, et pourquoi.] Vérifié par
-   tests/test_[nom].py. Pour corriger : [commande ou démarche].
-2. **[Nom de la règle].** [Ce qui doit rester vrai.] Pas encore de test.
+1. **Les secrets ne vont jamais sur GitHub.** Les vraies clés vivent dans .env,
+   que .gitignore exclut ; .env.example laisse `API_KEY` et `API_SECRET` vides,
+   et aucun fichier .env n'est suivi par git. Vérifié par
+   tests/test_invariants.py. Pour corriger : vider la valeur dans
+   .env.example ou `git rm --cached .env`, puis révoquer la clé chez
+   l'exchange, car une clé poussée une fois est compromise.
+2. **Les données publiques d'abord.** `get_exchange()` est public par défaut,
+   et aucun script de data/ ne demande le mode privé : ils marchent sans clé.
+   Vérifié par tests/test_invariants.py. Pour corriger : appeler
+   `get_exchange()` sans `private=True`, ou sortir le script de data/ s'il a
+   vraiment besoin de clés.
+3. **Le code ne sort jamais d'argent d'un compte.** Aucun appel aux fonctions
+   de retrait ou de transfert de ccxt (`withdraw`, `transfer`) dans core/ et
+   data/. Vérifié par tests/test_invariants.py. La permission « retrait » d'une
+   clé API, toujours désactivée, se règle chez l'exchange : aucun test du dépôt
+   ne la voit.
+4. **Les commandes communes n'utilisent que la bibliothèque standard.**
+   tools/project.py doit tourner avant toute installation. Vérifié par
+   tests/test_invariants.py. Pour corriger : remplacer l'import par un module
+   standard.
 
 Exemples de règles qui reviennent souvent : les fichiers générés ne se
 modifient jamais à la main ; les données des utilisateurs survivent aux mises

@@ -14,7 +14,10 @@ venv/
 # 3. Data the scripts download (can be re-created any time)
 data/output/
 
-# 4. Python and Mac clutter
+# 4. Local state of tools/project.py (install stamp, failed test logs)
+.cache/
+
+# 5. Python and Mac clutter
 __pycache__/
 *.pyc
 .DS_Store
