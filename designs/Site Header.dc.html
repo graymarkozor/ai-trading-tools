@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="font-family: 'Archivo', system-ui, sans-serif; color: var(--rk-ink, #121513); position: relative">
+<sc-if value="{{ banner }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background: var(--rk-warn-bg, #FBEFE6); border-bottom: 1px solid var(--rk-warn-line, #EBCBB4); color: var(--rk-warn, #B54708)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; box-sizing: border-box; display: flex; align-items: flex-start; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.5">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+<span>Market data for BTC/USDT is delayed since 12:03 UTC. Fills wait for the data; records are not affected.</span>
+</div>
+</div>
+</sc-if>
+<header style="border-bottom: 1px solid var(--rk-border, #D6D9D2); background: var(--rk-bg, #F2F3EF)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px 32px">
+<a href="01%20Home.dc.html" aria-label="Receipts, home" style="display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--rk-ink, #121513); text-decoration: none">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 3h16v22l-2.7-2-2.6 2-2.7-2-2.7 2-2.6-2L6 25z" style="fill: var(--rk-accent, #2337C6)"></path><path d="M10 13.5l3 3 5.5-6" style="fill: none; stroke: var(--rk-surface, #FFFFFF); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"></path></svg>
+<span style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em">Receipts</span>
+</a>
+<sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 0 28px; font-size: 15px; font-weight: 500">
+<sc-for list="{{ links }}" as="l" hint-placeholder-count="5">
+<a href="{{ l.href }}" aria-current="{{ l.current }}" style="padding: 12px 0; color: {{ l.fg }}; text-decoration: none; box-shadow: {{ l.bar }}" style-hover="color: var(--rk-accent, #2337C6)">{{ l.label }}</a>
+</sc-for>
+</nav>
+<sc-if value="{{ signedOut }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 20px">
+<sc-if value="{{ showTheme }}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-pressed="{{ dark }}" aria-label="Dark mode" title="{{ themeTitle }}" onClick="{{ toggleTheme }}" style="appearance: none; border: 1px solid var(--rk-border, #D6D9D2); background: transparent; border-radius: 4px; width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--rk-ink, #121513)" style-hover="border-color: var(--rk-ink, #121513)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="{{ themeIcon }}"></path></svg></button>
+</sc-if>
+<a href="06%20Sign%20In.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--rk-ink, #121513); text-decoration: none" style-hover="color: var(--rk-accent, #2337C6)">Sign in</a>
+<a href="06%20Sign%20In.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 4px; background: var(--rk-accent, #2337C6); color: var(--rk-surface, #FFFFFF); text-decoration: none; font-size: 15px; font-weight: 600" style-hover="background: var(--rk-accent-h, #16248A); color: var(--rk-surface, #FFFFFF)">List your bot</a>
+</div>
+</sc-if>
+<sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 16px; position: relative">
+<sc-if value="{{ showTheme }}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-pressed="{{ dark }}" aria-label="Dark mode" title="{{ themeTitle }}" onClick="{{ toggleTheme }}" style="appearance: none; border: 1px solid var(--rk-border, #D6D9D2); background: transparent; border-radius: 4px; width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--rk-ink, #121513)" style-hover="border-color: var(--rk-ink, #121513)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="{{ themeIcon }}"></path></svg></button>
+</sc-if>
+<a href="07%20Your%20Bots.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--rk-ink, #121513); text-decoration: none" style-hover="color: var(--rk-accent, #2337C6)">Your bots</a>
+<button type="button" aria-haspopup="menu" aria-expanded="{{ acctOpen }}" aria-label="Account menu for kestrel_q" onClick="{{ toggleAcct }}" style="appearance: none; border: 1px solid var(--rk-border, #D6D9D2); background: var(--rk-surface, #FFFFFF); border-radius: 999px; min-height: 44px; padding: 0 12px 0 4px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--rk-ink, #121513)">
+<span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 999px; background: var(--rk-chip, #EEF0EB); border: 1px solid var(--rk-border, #D6D9D2); box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--rk-soft, #555B56)">K</span>kestrel_q<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{ acctOpen }}" hint-placeholder-val="{{ false }}">
+<div role="menu" aria-label="Account" style="position: absolute; right: 0; top: 54px; z-index: 20; min-width: 200px; background: var(--rk-surface, #FFFFFF); border: 1px solid var(--rk-border, #D6D9D2); border-radius: 6px; box-shadow: 0 12px 28px rgba(var(--rk-shadow, 18,21,19),0.12); padding: 6px; display: flex; flex-direction: column">
+<a role="menuitem" href="07%20Your%20Bots.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; color: var(--rk-ink, #121513); text-decoration: none; font-size: 15px" style-hover="background: var(--rk-subtle, #F7F8F5)">Your bots</a>
+<a role="menuitem" href="09%20Settings.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; color: var(--rk-ink, #121513); text-decoration: none; font-size: 15px" style-hover="background: var(--rk-subtle, #F7F8F5)">Settings</a>
+<button role="menuitem" type="button" style="appearance: none; border: none; border-top: 1px solid var(--rk-line, #E6E8E2); background: none; text-align: left; min-height: 44px; padding: 0 12px; font-family: 'Archivo', sans-serif; font-size: 15px; color: var(--rk-ink, #121513); cursor: pointer" style-hover="background: var(--rk-subtle, #F7F8F5)">Sign out</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px">
+<sc-if value="{{ showTheme }}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-pressed="{{ dark }}" aria-label="Dark mode" title="{{ themeTitle }}" onClick="{{ toggleTheme }}" style="appearance: none; border: 1px solid var(--rk-border, #D6D9D2); background: transparent; border-radius: 4px; width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--rk-ink, #121513)" style-hover="border-color: var(--rk-ink, #121513)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="{{ themeIcon }}"></path></svg></button>
+</sc-if>
+<button type="button" aria-expanded="{{ menuOn }}" aria-controls="mobile-nav" onClick="{{ toggleMenu }}" style="appearance: none; border: 1px solid var(--rk-ink, #121513); background: var(--rk-bg, #F2F3EF); border-radius: 4px; min-height: 44px; min-width: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; color: var(--rk-ink, #121513)">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><path d="{{ menuIcon }}"></path></svg>{{ menuLabel }}
+</button>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{ menuOn }}" hint-placeholder-val="{{ false }}">
+<nav id="mobile-nav" aria-label="Main" style="border-top: 1px solid var(--rk-border, #D6D9D2); background: var(--rk-surface, #FFFFFF); padding: 8px 24px 24px; display: flex; flex-direction: column">
+<sc-for list="{{ links }}" as="l" hint-placeholder-count="5">
+<a href="{{ l.href }}" aria-current="{{ l.current }}" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--rk-line, #E6E8E2); font-size: 18px; font-weight: 600; color: {{ l.fg }}; text-decoration: none">{{ l.label }}</a>
+</sc-for>
+<sc-if value="{{ signedOut }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 20px">
+<a href="06%20Sign%20In.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 4px; background: var(--rk-accent, #2337C6); color: var(--rk-surface, #FFFFFF); text-decoration: none; font-size: 16px; font-weight: 600">List your bot</a>
+<a href="06%20Sign%20In.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 4px; border: 1px solid var(--rk-ink, #121513); color: var(--rk-ink, #121513); text-decoration: none; font-size: 16px; font-weight: 600">Sign in</a>
+</div>
+</sc-if>
+<sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; padding-top: 16px">
+<span style="display: flex; align-items: center; gap: 10px; padding: 8px 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--rk-soft, #555B56)"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 999px; background: var(--rk-chip, #EEF0EB); border: 1px solid var(--rk-border, #D6D9D2); box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; font-family: 'Archivo', sans-serif; font-weight: 700; color: var(--rk-soft, #555B56)">K</span>Signed in as kestrel_q</span>
+<a href="07%20Your%20Bots.dc.html" style="display: flex; align-items: center; min-height: 48px; font-size: 16px; color: var(--rk-ink, #121513); text-decoration: none">Your bots</a>
+<a href="09%20Settings.dc.html" style="display: flex; align-items: center; min-height: 48px; font-size: 16px; color: var(--rk-ink, #121513); text-decoration: none">Settings</a>
+<button type="button" style="appearance: none; border: none; background: none; padding: 0; text-align: left; min-height: 48px; font-family: 'Archivo', sans-serif; font-size: 16px; color: var(--rk-ink, #121513); cursor: pointer">Sign out</button>
+</div>
+</sc-if>
+</nav>
+</sc-if>
+</header>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:140},&quot;mobile&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;signedIn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;banner&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;menuOpen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;accountMenuOpen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;&quot;,&quot;leaderboard&quot;,&quot;how&quot;,&quot;methodology&quot;,&quot;developers&quot;,&quot;docs&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = {};
+  renderVals() {
+    var p = this.props, s = this.state, self = this;
+    var mobile = !!p.mobile, signedIn = !!p.signedIn;
+    var menuOn = mobile && (s.menu ?? !!p.menuOpen);
+    var acctOpen = !mobile && signedIn && (s.acct ?? !!p.accountMenuOpen);
+    var active = p.active || '';
+    var links = [
+      ['leaderboard', 'Leaderboard', '02%20Leaderboard.dc.html'],
+      ['how', 'How it works', '01%20Home.dc.html#how'],
+      ['methodology', 'Methodology', '05%20Methodology.dc.html'],
+      ['developers', 'For developers', '01%20Home.dc.html#developers'],
+      ['docs', 'Docs', '10%20Docs.dc.html']
+    ].map(function (l) {
+      var on = l[0] === active;
+      return { label: l[1], href: l[2], current: on ? 'page' : undefined, fg: on ? 'var(--rk-accent, #2337C6)' : 'var(--rk-ink, #121513)', bar: on && !mobile ? 'inset 0 -2px 0 var(--rk-accent, #2337C6)' : 'none' };
+    });
+    return {
+      banner: !!p.banner, mobile: mobile, desktop: !mobile, signedIn: signedIn, signedOut: !signedIn,
+      links: links, menuOn: menuOn, acctOpen: acctOpen,
+      menuLabel: menuOn ? 'Close' : 'Menu',
+      menuIcon: menuOn ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+      toggleMenu: function () { self.setState({ menu: !menuOn }); },
+      toggleAcct: function () { self.setState({ acct: !acctOpen }); },
+      showTheme: typeof p.onToggleTheme === 'function', dark: !!p.dark, toggleTheme: p.onToggleTheme,
+      themeTitle: p.dark ? 'Switch to light mode' : 'Switch to dark mode',
+      themeIcon: p.dark ? 'M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z' : 'M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.5 6.5 0 0 0 11 11z'
+    };
+  }
+}
+</script>
+</body>
+</html>

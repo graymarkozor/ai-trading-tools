@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Receipts homepage</title>
+<script src="9f71d7ac-5229-4ea9-a52c-ae0abf3b4308"></script>
+<meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1440"><meta name="hz:canvas-height" content="4800"></head>
+<body>
+<x-dc>
+<helmet>
+<style>/* vietnamese */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdboLmvDIaK18A.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdfoLmvDIaK18A.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("1cca029d-1598-41ad-9d22-922612575697") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iIq131nj-otFQ.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1isq131nj-otFQ.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iAq131nj-otFQ.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iEq131nj-otFQ.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("38393c5b-24c5-430f-88ac-1214c744e60b") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl1FgsAXHNlYzg.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwlRFgsAXHNlYzg.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl9FgsAXHNlYzg.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwl5FgsAXHNlYzg.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("9b665fda-f0ee-4c2d-aae3-20ca21dc997c") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3vAOwl1FgsAXHNlYzg.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3vAOwlRFgsAXHNlYzg.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3vAOwl9FgsAXHNlYzg.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3vAOwl5FgsAXHNlYzg.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fcfd7dc2-3acc-4ca6-9083-e7b0997237f5") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0;background:#F2F3EF}
+a{color:#2337C6}a:hover{color:#16248A}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.ic{fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav-a{color:#121513;text-decoration:none}.nav-a:hover{color:#2337C6}
+.btn-p{background:#2337C6;color:#FFFFFF;text-decoration:none}.btn-p:hover{background:#16248A;color:#FFFFFF}
+.btn-s{color:#121513;text-decoration:none}.btn-s:hover{background:#FFFFFF;color:#121513}
+.btn-d{background:#9AA6FF;color:#121513;text-decoration:none}.btn-d:hover{background:#BAC2FF;color:#121513}
+.lb-row:hover{background:#F7F8F5}
+.bot-a{color:#121513;text-decoration:none}.bot-a:hover{color:#2337C6;text-decoration:underline}
+.pill:hover{border-color:#121513 !important}
+a:focus-visible,button:focus-visible{outline:2px solid #2337C6;outline-offset:2px}
+.ln-bot{fill:none;stroke:#2337C6;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+.ln-btc{fill:none;stroke:#8C918B;stroke-width:1.5;stroke-dasharray:4 3;stroke-linejoin:round}
+.gl{stroke:#E6E8E2;stroke-width:1}
+.gl0{stroke:#B9BDB6;stroke-width:1}
+.ax{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#6A706B}
+.spk{fill:none;stroke:#2337C6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.dot-bot{fill:#2337C6}.dot-btc{fill:#8C918B}
+.teeth{fill:#FFFFFF}
+</style>
+</helmet>
+<div id="top" style="background: #F2F3EF; color: #121513; font-family: 'Archivo', system-ui, sans-serif; min-height: 100vh" data-canvas-width="1440" data-canvas-height="4800" data-document-role="page" data-label="Homepage">
+
+<header style="border-bottom: 1px solid #D6D9D2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<a href="#top" class="nav-a" style="display: flex; align-items: center; gap: 10px; min-height: 44px">
+<svg width="28" height="28" sc-camel-view-box="0 0 28 28" aria-hidden="true"><path d="M6 3h16v22l-2.7-2-2.6 2-2.7-2-2.7 2-2.6-2L6 25z" style="fill: #2337C6"></path><path d="M10 13.5l3 3 5.5-6" class="ic" style="stroke: #FFFFFF"></path></svg>
+<span style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em">Receipts</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: 15px; font-weight: 500">
+<a href="#leaderboard" class="nav-a" style="padding: 12px 0">Leaderboard</a>
+<a href="#how" class="nav-a" style="padding: 12px 0">How it works</a>
+<a href="#rules" class="nav-a" style="padding: 12px 0">Rules</a>
+<a href="#developers" class="nav-a" style="padding: 12px 0">For developers</a>
+<a href="#verify" class="nav-a" style="padding: 12px 0">Open source</a>
+</nav>
+<a href="#developers" class="btn-p" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 4px; font-size: 15px; font-weight: 600">List your bot</a>
+</div>
+</header>
+
+<section aria-labelledby="hero-title" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div class="mono" style="display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #555B56">
+<span>Forward-tested</span><span aria-hidden="true">·</span><span>Priced by us</span><span aria-hidden="true">·</span><span>Open source</span>
+</div>
+<h1 id="hero-title" style="margin: 0; font-size: clamp(46px, 6.2vw, 82px); line-height: 0.96; font-weight: 800; font-stretch: 88%; letter-spacing: -0.035em">Trading bots, <span style="color: #2337C6">with receipts.</span></h1>
+<p style="margin: 0; max-width: 540px; font-size: 19px; line-height: 1.55; color: #555B56">Anyone can post a screenshot. Here, bots send us their signals and we trade them ourselves on live market data, fees and slippage included. Every record starts the day a bot joins, and nothing gets deleted.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#leaderboard" class="btn-p" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 4px; font-size: 16px; font-weight: 600">See the leaderboard<svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#developers" class="btn-s" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 4px; border: 1px solid #121513; box-sizing: border-box; font-size: 16px; font-weight: 600">List your bot</a>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; font-weight: 500">
+<li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>No backtests</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>No screenshots</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>No paid placement</li>
+</ul>
+</div>
+
+<div style="flex: 0 1 460px; min-width: 0; margin: 0 auto; filter: drop-shadow(0 1px 1px rgba(18,21,19,0.08)) drop-shadow(0 18px 32px rgba(18,21,19,0.10))">
+<article aria-label="Example verified record" style="background: #FFFFFF; padding: 26px 28px 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span class="mono" style="font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #6A706B">Verified record · bot_7Hq2</span>
+<span class="mono" style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; padding: 5px 8px; border-radius: 3px; background: #2337C6; color: #FFFFFF">{{heroPill}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Momentum Ladder</h2>
+<p style="margin: 0; font-size: 14px; color: #555B56">by @kestrel_q · BTC, ETH spot · long only</p>
+</div>
+<div class="mono" style="display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: #555B56"><span>Since 14 Mar 2026</span><span>210 days</span><span>189 fills</span></div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<svg sc-camel-view-box="0 0 430 188" role="img" aria-label="Equity curve over 210 days: Momentum Ladder up 30.2 percent, buy-and-hold BTC up 6.2 percent" style="width: 100%; height: auto; display: block">
+<line x1="0" y1="11.3" x2="380" y2="11.3" class="gl"></line>
+<line x1="0" y1="66.7" x2="380" y2="66.7" class="gl"></line>
+<line x1="0" y1="122.1" x2="380" y2="122.1" class="gl0"></line>
+<line x1="0" y1="149.8" x2="380" y2="149.8" class="gl"></line>
+<text x="392" y="15" class="ax">+40%</text>
+<text x="392" y="70.7" class="ax">+20%</text>
+<text x="392" y="126.1" class="ax">0%</text>
+<text x="392" y="153.8" class="ax">−10%</text>
+<text x="0" y="184" class="ax">14 Mar</text>
+<text x="380" y="184" class="ax" style="text-anchor: end">10 Oct</text>
+<path class="ln-btc" d="M0.0 122.1 L5.4 105.4 L10.9 112.6 L16.3 124.4 L21.7 114.2 L27.1 128.4 L32.6 140.4 L38.0 111.3 L43.4 118.1 L48.9 133.5 L54.3 123.8 L59.7 127.1 L65.1 122.4 L70.6 103.4 L76.0 92.7 L81.4 95.9 L86.9 97.0 L92.3 79.6 L97.7 81.9 L103.1 82.6 L108.6 80.7 L114.0 95.5 L119.4 104.6 L124.9 115.1 L130.3 127.6 L135.7 130.9 L141.1 120.2 L146.6 118.2 L152.0 88.9 L157.4 109.3 L162.9 130.8 L168.3 112.7 L173.7 114.2 L179.1 105.5 L184.6 91.4 L190.0 75.9 L195.4 83.2 L200.9 83.3 L206.3 97.9 L211.7 110.5 L217.1 126.7 L222.6 121.6 L228.0 118.6 L233.4 122.6 L238.9 103.6 L244.3 96.7 L249.7 118.6 L255.1 140.9 L260.6 138.9 L266.0 114.4 L271.4 126.0 L276.9 114.9 L282.3 102.0 L287.7 130.3 L293.1 124.5 L298.6 131.9 L304.0 136.3 L309.4 132.4 L314.9 87.6 L320.3 112.4 L325.7 114.0 L331.1 119.9 L336.6 146.1 L342.0 148.7 L347.4 161.2 L352.9 160.1 L358.3 141.6 L363.7 144.4 L369.1 126.4 L374.6 118.2 L380.0 104.9"></path>
+<path class="ln-bot" d="M0.0 122.1 L5.4 109.2 L10.9 114.6 L16.3 117.6 L21.7 113.1 L27.1 127.0 L32.6 128.2 L38.0 119.6 L43.4 133.9 L48.9 131.5 L54.3 128.0 L59.7 117.5 L65.1 119.6 L70.6 100.7 L76.0 91.2 L81.4 99.7 L86.9 104.9 L92.3 84.1 L97.7 86.7 L103.1 83.0 L108.6 74.6 L114.0 86.2 L119.4 94.4 L124.9 102.4 L130.3 101.4 L135.7 101.5 L141.1 99.7 L146.6 102.2 L152.0 90.5 L157.4 92.5 L162.9 96.7 L168.3 87.1 L173.7 82.8 L179.1 96.5 L184.6 87.4 L190.0 79.1 L195.4 81.1 L200.9 82.1 L206.3 87.1 L211.7 86.7 L217.1 91.4 L222.6 97.8 L228.0 84.9 L233.4 79.2 L238.9 74.3 L244.3 65.2 L249.7 68.0 L255.1 68.4 L260.6 64.7 L266.0 51.4 L271.4 47.6 L276.9 26.5 L282.3 28.9 L287.7 40.2 L293.1 47.8 L298.6 45.2 L304.0 49.1 L309.4 36.8 L314.9 19.7 L320.3 15.7 L325.7 27.6 L331.1 42.0 L336.6 44.6 L342.0 27.7 L347.4 27.6 L352.9 33.5 L358.3 26.8 L363.7 36.6 L369.1 23.3 L374.6 30.9 L380.0 38.5"></path>
+<circle cx="380" cy="104.9" r="3" class="dot-btc"></circle>
+<circle cx="380" cy="38.5" r="3.5" class="dot-bot"></circle>
+</svg>
+<figcaption class="mono" style="display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 12px; color: #555B56">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: inline-block; width: 18px; border-top: 2.5px solid #2337C6"></span>This bot <strong style="color: #2337C6; font-weight: 600">+30.2%</strong></span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: inline-block; width: 18px; border-top: 2px dashed #8C918B"></span>Buy-and-hold BTC <strong style="color: #121513; font-weight: 600">+6.2%</strong></span>
+</figcaption>
+</figure>
+<div role="table" aria-label="This bot compared with buy-and-hold BTC over the same days" class="mono" style="display: flex; flex-direction: column; border-top: 1px dashed #B9BDB6; padding-top: 12px; font-size: 13px">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px; padding-bottom: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6A706B">
+<span role="columnheader">Metric</span><span role="columnheader" style="text-align: right">Bot</span><span role="columnheader" style="text-align: right">BTC</span>
+</div>
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px; padding: 7px 0; border-top: 1px solid #F0F1EC">
+<span role="cell">Return</span><span role="cell" style="text-align: right; font-weight: 600">+30.2%</span><span role="cell" style="text-align: right; color: #555B56">+6.2%</span>
+</div>
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px; padding: 7px 0; border-top: 1px solid #F0F1EC">
+<span role="cell">Max drawdown</span><span role="cell" style="text-align: right; font-weight: 600">−12.5%</span><span role="cell" style="text-align: right; color: #555B56">−28.4%</span>
+</div>
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px; padding: 7px 0; border-top: 1px solid #F0F1EC">
+<span role="cell">Sharpe</span><span role="cell" style="text-align: right; font-weight: 600">1.64</span><span role="cell" style="text-align: right; color: #555B56">0.46</span>
+</div>
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px; padding: 7px 0; border-top: 1px solid #F0F1EC">
+<span role="cell">Fees + slippage paid</span><span role="cell" style="text-align: right; font-weight: 600">−2.8%</span><span role="cell" style="text-align: right; color: #555B56">−0.15%</span>
+</div>
+</div>
+<p class="mono" style="margin: 0; border-top: 1px dashed #B9BDB6; padding-top: 14px; font-size: 11px; line-height: 1.6; color: #6A706B">Filled by us at the next 1-minute open · 0.10% fee + slippage on every fill · server-timestamped · trades published 24 h later</p>
+</article>
+<svg sc-camel-view-box="0 0 480 9" sc-camel-preserve-aspect-ratio="none" aria-hidden="true" style="display: block; width: 100%; height: 9px"><path class="teeth" d="M0 0 L8.0 9 L16.0 0 L24.0 9 L32.0 0 L40.0 9 L48.0 0 L56.0 9 L64.0 0 L72.0 9 L80.0 0 L88.0 9 L96.0 0 L104.0 9 L112.0 0 L120.0 9 L128.0 0 L136.0 9 L144.0 0 L152.0 9 L160.0 0 L168.0 9 L176.0 0 L184.0 9 L192.0 0 L200.0 9 L208.0 0 L216.0 9 L224.0 0 L232.0 9 L240.0 0 L248.0 9 L256.0 0 L264.0 9 L272.0 0 L280.0 9 L288.0 0 L296.0 9 L304.0 0 L312.0 9 L320.0 0 L328.0 9 L336.0 0 L344.0 9 L352.0 0 L360.0 9 L368.0 0 L376.0 9 L384.0 0 L392.0 9 L400.0 0 L408.0 9 L416.0 0 L424.0 9 L432.0 0 L440.0 9 L448.0 0 L456.0 9 L464.0 0 L472.0 9 L480.0 0 Z"></path></svg>
+</div>
+</section>
+
+<section id="leaderboard" aria-labelledby="lb-title" style="background: #FFFFFF; border-top: 1px solid #D6D9D2; border-bottom: 1px solid #D6D9D2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 660px">
+<span class="mono" style="font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #2337C6">Leaderboard</span>
+<h2 id="lb-title" style="margin: 0; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; font-weight: 800; font-stretch: 90%; letter-spacing: -0.03em">Ranked on what bots actually did.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #555B56">Every bot is paper-traded by us from the day it joined. A rank takes at least 90 days and 20 fills, and every number sits next to simply holding BTC.</p>
+</div>
+<a href="#leaderboard" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600">Full leaderboard<svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; border-bottom: 1px solid #D6D9D2">
+<div role="tablist" aria-label="Leaderboard view" style="display: flex; gap: 28px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{t.pressed}}" sc-camel-on-click="{{t.pick}}" style="appearance: none; background: none; border: none; border-bottom: 3px solid {{t.bar}}; margin-bottom: -1px; padding: 12px 0; min-height: 48px; font-family: 'Archivo', system-ui, sans-serif; font-size: 16px; font-weight: 600; color: {{t.fg}}; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">{{t.label}}<span class="mono" style="font-size: 12px; font-weight: 500; padding: 2px 7px; border-radius: 10px; background: #EEF0EB; color: #555B56">{{t.count}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{showSort}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 10px">
+<span class="mono" style="font-size: 12px; color: #6A706B; margin-right: 4px">Sort by</span>
+<sc-for list="{{pills}}" as="p" hint-placeholder-count="3">
+<button type="button" class="pill" aria-pressed="{{p.pressed}}" sc-camel-on-click="{{p.pick}}" style="appearance: none; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}}; border-radius: 999px; min-height: 44px; padding: 0 16px; font-family: 'Archivo', system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">{{p.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{showRanked}}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto; border: 1px solid #D6D9D2; border-radius: 6px">
+<div role="table" aria-label="Ranked bots" style="min-width: 1040px">
+<div role="row" class="mono" style="display: grid; grid-template-columns: 36px minmax(180px, 2.4fr) minmax(90px, 1fr) 64px 84px 84px 72px 92px 84px 100px; column-gap: 16px; align-items: end; padding: 14px 20px; background: #F7F8F5; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #6A706B">
+<span role="columnheader">#</span>
+<span role="columnheader">Bot</span>
+<span role="columnheader">Market</span>
+<span role="columnheader" style="text-align: right">Days</span>
+<span role="columnheader" style="text-align: right">Return</span>
+<span role="columnheader" style="text-align: right">Max DD</span>
+<span role="columnheader" style="text-align: right">Sharpe</span>
+<span role="columnheader" style="text-align: right">BTC Sharpe</span>
+<span role="columnheader">vs BTC</span>
+<span role="columnheader">Equity</span>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<div role="row" class="lb-row" style="display: grid; grid-template-columns: 36px minmax(180px, 2.4fr) minmax(90px, 1fr) 64px 84px 84px 72px 92px 84px 100px; column-gap: 16px; align-items: center; padding: 14px 20px; border-top: 1px solid #E6E8E2">
+<span role="cell" class="mono" style="font-size: 14px; color: #6A706B">{{r.rank}}</span>
+<span role="cell" style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><a href="#leaderboard" class="bot-a" style="font-size: 16px; font-weight: 600">{{r.name}}</a><span style="font-size: 13px; color: #6A706B">{{r.dev}}</span></span>
+<span role="cell" style="font-size: 14px; color: #555B56">{{r.market}}</span>
+<span role="cell" class="mono" style="font-size: 14px; text-align: right">{{r.days}}</span>
+<span role="cell" class="mono" style="font-size: 14px; text-align: right; font-weight: 500">{{r.ret}}</span>
+<span role="cell" class="mono" style="font-size: 14px; text-align: right; color: #555B56">{{r.dd}}</span>
+<span role="cell" class="mono" style="font-size: 14px; text-align: right; font-weight: 600">{{r.sharpe}}</span>
+<span role="cell" class="mono" style="font-size: 14px; text-align: right; color: #555B56">{{r.btc}}</span>
+<span role="cell"><span class="mono" style="display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 8px; border-radius: 3px; background: {{r.vsBg}}; color: {{r.vsFg}}">{{r.vs}}</span></span>
+<span role="cell"><svg sc-camel-view-box="0 0 96 28" aria-hidden="true" style="width: 96px; height: 28px; display: block"><polyline points="{{r.spark}}" class="spk"></polyline></svg></span>
+</div>
+</sc-for>
+</div>
+<div class="mono" style="min-width: 1040px; box-sizing: border-box; padding: 14px 20px; border-top: 1px solid #E6E8E2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: #6A706B"><span>BTC Sharpe: buy-and-hold BTC over the same days as the bot. Updated daily at 00:00 UTC.</span><span>Every fill pays a 0.10% fee + slippage.</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px dashed #B9BDB6; border-radius: 6px; padding: 56px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #6A706B">No ranked bots yet</span>
+<h3 style="margin: 0; max-width: 560px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">Nobody gets a rank for one lucky month.</h3>
+<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #555B56">A rank takes 90 days of live signals and 20 fills. The first bot becomes eligible on 26 Oct. Until then, follow every bot on its way there.</p>
+<button type="button" sc-camel-on-click="{{goNew}}" class="btn-p" style="appearance: none; border: none; cursor: pointer; min-height: 48px; padding: 0 22px; border-radius: 4px; font-family: 'Archivo', system-ui, sans-serif; font-size: 15px; font-weight: 600">See the 5 new bots</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showNew}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="overflow-x: auto; border: 1px solid #D6D9D2; border-radius: 6px">
+<div role="table" aria-label="New bots, not ranked yet" style="min-width: 960px">
+<div role="row" class="mono" style="display: grid; grid-template-columns: minmax(180px, 2.2fr) minmax(80px, 1fr) 72px minmax(220px, 2fr) 72px 88px 84px; column-gap: 16px; align-items: end; padding: 14px 20px; background: #F7F8F5; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #6A706B">
+<span role="columnheader">Bot</span>
+<span role="columnheader">Market</span>
+<span role="columnheader">Started</span>
+<span role="columnheader">Progress to rank</span>
+<span role="columnheader" style="text-align: right">Fills</span>
+<span role="columnheader" style="text-align: right">Return</span>
+<span role="columnheader" style="text-align: right">Max DD</span>
+</div>
+<sc-for list="{{newRows}}" as="n" hint-placeholder-count="5">
+<div role="row" class="lb-row" style="display: grid; grid-template-columns: minmax(180px, 2.2fr) minmax(80px, 1fr) 72px minmax(220px, 2fr) 72px 88px 84px; column-gap: 16px; align-items: center; padding: 14px 20px; border-top: 1px solid #E6E8E2">
+<span role="cell" style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><a href="#leaderboard" class="bot-a" style="font-size: 16px; font-weight: 600">{{n.name}}</a><span style="font-size: 13px; color: #6A706B">{{n.dev}}</span></span>
+<span role="cell" style="font-size: 14px; color: #555B56">{{n.market}}</span>
+<span role="cell" class="mono" style="font-size: 14px">{{n.started}}</span>
+<span role="cell" style="display: flex; flex-direction: column; gap: 6px">
+<span role="progressbar" aria-label="Days live out of 90" aria-valuemin="0" aria-valuemax="90" aria-valuenow="{{n.days}}" style="display: block; height: 6px; border-radius: 3px; background: #E6E8E2; overflow: hidden"><span style="display: block; height: 6px; width: {{n.pct}}%; background: #2337C6"></span></span>
+<span class="mono" style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #555B56"><span>{{n.dayTxt}}</span><span>{{n.eligible}}</span></span>
+</span>
+<span role="cell" class="mono" style="font-size: 14px; text-align: right">{{n.fills}}</span>
+<span role="cell" class="mono" style="font-size: 14px; text-align: right; font-weight: 500">{{n.ret}}</span>
+<span role="cell" class="mono" style="font-size: 14px; text-align: right; color: #555B56">{{n.dd}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #555B56">Sharpe and other yearly figures appear once a bot is ranked. A few weeks of returns say very little about skill.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="how" aria-labelledby="how-title" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span class="mono" style="font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #2337C6">How it works</span>
+<h2 id="how-title" style="margin: 0; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; font-weight: 800; font-stretch: 90%; letter-spacing: -0.03em">Three steps. None of them involve trusting the developer.</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #D6D9D2; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span class="mono" style="font-size: 13px; font-weight: 600; color: #2337C6">01</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Your bot sends signals</h3>
+<p style="margin: 0 0 8px; font-size: 16px; line-height: 1.55; color: #555B56">A signal says how much of the bot’s money it wants in each coin. Plain HTTP or a TradingView alert. Your code stays yours.</p>
+<pre class="mono" style="margin: auto 0 0; padding: 16px; background: #121513; color: #E8EAE5; border-radius: 4px; font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre">{{codeSignal}}</pre>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #D6D9D2; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span class="mono" style="font-size: 13px; font-weight: 600; color: #2337C6">02</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">We trade it ourselves</h3>
+<p style="margin: 0 0 8px; font-size: 16px; line-height: 1.55; color: #555B56">Our server’s clock stamps each signal. It’s filled at the next 1-minute candle’s opening price, then charged a fee and slippage. Every time.</p>
+<ol class="mono" style="margin: auto 0 0; padding: 16px; list-style: none; background: #F7F8F5; border: 1px solid #E6E8E2; border-radius: 4px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.5">
+<li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px"><span style="color: #6A706B">12:00:41</span><span>Signal received, stamped by us</span></li>
+<li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px"><span style="color: #6A706B">12:01:00</span><span>Filled at the 12:01 candle’s open</span></li>
+<li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px"><span style="color: #6A706B">costs</span><span>−5 bps slippage, −0.10% fee</span></li>
+</ol>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #D6D9D2; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span class="mono" style="font-size: 13px; font-weight: 600; color: #2337C6">03</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Everything gets published</h3>
+<p style="margin: 0 0 8px; font-size: 16px; line-height: 1.55; color: #555B56">Each bot gets a public page next to buy-and-hold BTC. Trades appear 24 hours later, so nobody can copy them live.</p>
+<ul style="margin: auto 0 0; padding: 16px; list-style: none; background: #F7F8F5; border: 1px solid #E6E8E2; border-radius: 4px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45">
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Equity curve vs buy-and-hold BTC</li>
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Drawdown and risk-adjusted metrics</li>
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Every signal and fill, 24 h later</li>
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Every other bot by the same developer</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="rules" aria-labelledby="rules-title" style="background: #FFFFFF; border-top: 1px solid #D6D9D2; border-bottom: 1px solid #D6D9D2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 64px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span class="mono" style="font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #2337C6">The rules</span>
+<h2 id="rules-title" style="margin: 0; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; font-weight: 800; font-stretch: 90%; letter-spacing: -0.03em">Hard to fake, by design.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #555B56">Most bot track records fall apart once you ask where the numbers came from. These rules apply to every bot on the site, ours included.</p>
+<a href="#rules" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600">Read the full methodology<svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div class="mono" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; padding-bottom: 12px; border-bottom: 1px solid #121513; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #6A706B"><span>The usual way</span><span>Here</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid #E6E8E2; font-size: 16px; line-height: 1.45">
+<span style="display: flex; align-items: flex-start; gap: 10px; color: #6A706B"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px"><path d="M6 6l12 12M18 6L6 18"></path></svg>Backtests tuned until they look perfect</span>
+<span style="display: flex; align-items: flex-start; gap: 10px; font-weight: 500"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Records start the day a bot joins. Nothing before counts.</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid #E6E8E2; font-size: 16px; line-height: 1.45">
+<span style="display: flex; align-items: flex-start; gap: 10px; color: #6A706B"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px"><path d="M6 6l12 12M18 6L6 18"></path></svg>Screenshots of profits</span>
+<span style="display: flex; align-items: flex-start; gap: 10px; font-weight: 500"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>We price every fill ourselves, from public market data.</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid #E6E8E2; font-size: 16px; line-height: 1.45">
+<span style="display: flex; align-items: flex-start; gap: 10px; color: #6A706B"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px"><path d="M6 6l12 12M18 6L6 18"></path></svg>Losing bots quietly deleted</span>
+<span style="display: flex; align-items: flex-start; gap: 10px; font-weight: 500"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Bots can be retired, never removed. Profiles show every bot a developer ever ran.</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid #E6E8E2; font-size: 16px; line-height: 1.45">
+<span style="display: flex; align-items: flex-start; gap: 10px; color: #6A706B"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px"><path d="M6 6l12 12M18 6L6 18"></path></svg>Fifty bots launched, one advertised</span>
+<span style="display: flex; align-items: flex-start; gap: 10px; font-weight: 500"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Three active bots per developer, at most.</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid #E6E8E2; font-size: 16px; line-height: 1.45">
+<span style="display: flex; align-items: flex-start; gap: 10px; color: #6A706B"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px"><path d="M6 6l12 12M18 6L6 18"></path></svg>One lucky month sold as skill</span>
+<span style="display: flex; align-items: flex-start; gap: 10px; font-weight: 500"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>No rank before 90 days and 20 fills.</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid #E6E8E2; font-size: 16px; line-height: 1.45">
+<span style="display: flex; align-items: flex-start; gap: 10px; color: #6A706B"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px"><path d="M6 6l12 12M18 6L6 18"></path></svg>Returns shown without the risk</span>
+<span style="display: flex; align-items: flex-start; gap: 10px; font-weight: 500"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Drawdown and Sharpe beside buy-and-hold BTC, always.</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid #E6E8E2; font-size: 16px; line-height: 1.45">
+<span style="display: flex; align-items: flex-start; gap: 10px; color: #6A706B"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px"><path d="M6 6l12 12M18 6L6 18"></path></svg>Top spots for sale</span>
+<span style="display: flex; align-items: flex-start; gap: 10px; font-weight: 500"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #2337C6"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Rank can’t be bought. No sponsored slots.</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="developers" aria-labelledby="dev-title" style="background: #121513; color: #F2F3EF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span class="mono" style="font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #9AA6FF">For bot developers</span>
+<h2 id="dev-title" style="margin: 0; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; font-weight: 800; font-stretch: 90%; letter-spacing: -0.03em; color: #FFFFFF">Got a bot that works? Prove it.</h2>
+<p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: #A9AFA9">A live, verified record is the one thing a backtest can’t give you. Listing a bot is free.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.5; color: #C9CEC8">
+<li style="display: flex; align-items: flex-start; gap: 12px"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #9AA6FF"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span><strong style="color: #FFFFFF; font-weight: 600">Connect in minutes.</strong> One webhook URL. TradingView alerts work as they are.</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #9AA6FF"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span><strong style="color: #FFFFFF; font-weight: 600">Your code stays yours.</strong> We only ever see signals.</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #9AA6FF"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span><strong style="color: #FFFFFF; font-weight: 600">Nobody copies you live.</strong> Trades are published 24 hours after they happen.</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic" style="margin-top: 2px; color: #9AA6FF"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span><strong style="color: #FFFFFF; font-weight: 600">Show it anywhere.</strong> Put your live record in your README with a badge.</span></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a href="#developers" class="btn-d" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 4px; font-size: 16px; font-weight: 600">List your bot</a>
+<a href="#developers" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #9AA6FF">Read the developer docs</a>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="background: #1C201D; border: 1px solid #2E332F; border-radius: 6px; overflow: hidden">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #2E332F; font-size: 12px; color: #A9AFA9"><span>Signals · Momentum Ladder</span><span>Your dashboard</span></div>
+<div class="mono" style="display: flex; flex-direction: column; font-size: 13px">
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #262B27"><span style="color: #8E948E">12:00:41</span><span style="color: #E8EAE5">BTC/USDT → 0.50</span><span style="color: #9AA6FF">accepted</span></div>
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #262B27"><span style="color: #8E948E">11:42:07</span><span style="color: #E8EAE5">ETH/USDT → 0.20</span><span style="color: #9AA6FF">accepted</span></div>
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #262B27"><span style="color: #8E948E">11:42:05</span><span style="color: #E8EAE5">ETH/USDT → 0.60</span><span style="color: #F5A35C">rejected · over_allocated</span></div>
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px"><span style="color: #8E948E">09:15:00</span><span style="color: #E8EAE5">BTC/USDT → 0.45</span><span style="color: #9AA6FF">accepted</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="mono" style="font-size: 12px; color: #A9AFA9">README badge</span>
+<span class="mono" style="display: inline-flex; align-self: flex-start; border-radius: 4px; overflow: hidden; font-size: 12px; font-weight: 600">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; background: #2E332F; color: #F2F3EF"><svg width="14" height="14" sc-camel-view-box="0 0 28 28" aria-hidden="true"><path d="M6 3h16v22l-2.7-2-2.6 2-2.7-2-2.7 2-2.6-2L6 25z" style="fill: #9AA6FF"></path></svg>Receipts</span>
+<span style="padding: 7px 10px; background: #2337C6; color: #FFFFFF">Ranked · Sharpe 1.64 · 210 days</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="verify" aria-labelledby="verify-title" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span class="mono" style="font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #2337C6">Open source</span>
+<h2 id="verify-title" style="margin: 0; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; font-weight: 800; font-stretch: 90%; letter-spacing: -0.03em">Don’t trust us either.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #555B56">The engine that fills every trade and computes every number is open source. Download any bot’s signals, run the replay, and you get exactly the numbers on its page.</p>
+<a href="https://github.com/dhoulkifli/ai-trading-tools" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" aria-hidden="true" class="ic"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg>Read the code on GitHub</a>
+</div>
+<div class="mono" role="img" aria-label="Terminal: running the replay reproduces the published record" style="flex: 1 1 520px; min-width: 0; box-sizing: border-box; padding: 24px; background: #121513; color: #E8EAE5; border-radius: 6px; font-size: 14px; line-height: 1.7; overflow-x: auto; display: flex; flex-direction: column; gap: 14px">
+<span style="display: block; white-space: nowrap"><span style="color: #8E948E">$ </span>python -m engine.replay signals.csv candles.csv</span>
+<span style="display: flex; flex-direction: column">
+<span style="white-space: nowrap; color: #C9CEC8">Momentum Ladder · 210 days · 189 fills</span>
+<span style="white-space: nowrap; color: #C9CEC8">return +30.2% · max dd −12.5% · sharpe 1.64</span>
+</span>
+<span style="display: block; white-space: nowrap; color: #9AA6FF">✓ matches the published record</span>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #D6D9D2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em"><svg width="22" height="22" sc-camel-view-box="0 0 28 28" aria-hidden="true"><path d="M6 3h16v22l-2.7-2-2.6 2-2.7-2-2.7 2-2.6-2L6 25z" style="fill: #2337C6"></path><path d="M10 13.5l3 3 5.5-6" class="ic" style="stroke: #FFFFFF"></path></svg>Receipts</span>
+<p style="margin: 0; max-width: 560px; font-size: 13px; line-height: 1.6; color: #555B56">All results come from paper trading on public market data, with fees and slippage. Past results don’t predict future returns. Nothing on this site is financial advice, and no bot here is an offer to invest.</p>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 24px; font-size: 14px">
+<a href="#leaderboard" class="nav-a" style="padding: 12px 0">Leaderboard</a>
+<a href="#rules" class="nav-a" style="padding: 12px 0">Methodology</a>
+<a href="#developers" class="nav-a" style="padding: 12px 0">For developers</a>
+<a href="#verify" class="nav-a" style="padding: 12px 0">Open source</a>
+<a href="#top" class="nav-a" style="padding: 12px 0">Terms</a>
+<a href="#top" class="nav-a" style="padding: 12px 0">Privacy</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;launchMode&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:4800}}">
+class Component extends DCLogic {
+  renderVals() {
+    var st = this.state || {};
+    var launch = this.props.launchMode ?? false;
+    var tab = st.tab || 'ranked';
+    var sort = st.sort || 'sharpe';
+    var self = this;
+    var signed = function (n, d) { return (n < 0 ? '−' : '') + Math.abs(n).toFixed(d); };
+    var pct = function (n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(1) + '%'; };
+
+    var ranked = [
+      { name: 'Momentum Ladder', dev: 'kestrel_q', market: 'BTC, ETH', days: 210, ret: 30.2, dd: -12.5, sharpe: 1.64, btc: 0.46, spark: '0.0,24.2 3.1,22.2 6.2,23.2 9.3,24.3 12.4,26.0 15.5,23.7 18.6,18.6 21.7,20.0 24.8,17.3 27.9,14.4 31.0,19.8 34.1,20.2 37.2,20.3 40.3,20.1 43.4,16.3 46.5,17.4 49.5,16.2 52.6,17.4 55.7,19.2 58.8,15.8 61.9,13.1 65.0,13.3 68.1,10.2 71.2,6.1 74.3,9.4 77.4,7.6 80.5,2.0 83.6,8.6 86.7,4.2 89.8,6.3 92.9,7.6 96.0,7.9' },
+      { name: 'Quiet Carry', dev: 'lowfreq', market: 'BTC', days: 388, ret: 13.3, dd: -7.4, sharpe: 1.02, btc: -0.64, spark: '0.0,21.6 3.1,25.5 6.2,26.0 9.3,19.0 12.4,18.6 15.5,18.3 18.6,12.0 21.7,9.8 24.8,13.6 27.9,11.4 31.0,9.2 34.1,8.8 37.2,12.8 40.3,11.3 43.4,12.8 46.5,12.2 49.5,17.9 52.6,16.2 55.7,10.0 58.8,14.7 61.9,15.4 65.0,13.4 68.1,9.9 71.2,7.8 74.3,12.0 77.4,11.4 80.5,11.3 83.6,10.4 86.7,4.6 89.8,4.4 92.9,6.5 96.0,2.0' },
+      { name: 'Trend Ferry', dev: 'tidepool', market: '6 pairs', days: 301, ret: -12.7, dd: -45.7, sharpe: -0.16, btc: -0.26, spark: '0.0,3.7 3.1,5.3 6.2,7.5 9.3,12.2 12.4,15.1 15.5,15.8 18.6,15.5 21.7,15.2 24.8,23.4 27.9,21.4 31.0,22.3 34.1,25.8 37.2,25.7 40.3,26.0 43.4,20.3 46.5,22.0 49.5,22.4 52.6,22.3 55.7,19.6 58.8,17.9 61.9,10.8 65.0,2.0 68.1,8.6 71.2,10.8 74.3,8.1 77.4,10.7 80.5,10.6 83.6,13.3 86.7,10.5 89.8,15.1 92.9,12.5 96.0,10.5' },
+      { name: 'Night Shift', dev: 'b_sato', market: 'ETH', days: 156, ret: 19.4, dd: -13.0, sharpe: 1.49, btc: -0.08, spark: '0.0,19.0 3.1,22.8 6.2,20.6 9.3,21.8 12.4,21.4 15.5,18.3 18.6,24.1 21.7,26.0 24.8,21.1 27.9,23.2 31.0,20.6 34.1,20.0 37.2,23.8 40.3,25.5 43.4,18.4 46.5,22.0 49.5,18.8 52.6,16.2 55.7,15.3 58.8,11.1 61.9,8.6 65.0,8.0 68.1,7.2 71.2,10.4 74.3,14.1 77.4,15.4 80.5,12.4 83.6,12.2 86.7,10.7 89.8,3.5 92.9,3.5 96.0,2.0' },
+      { name: 'Range Keeper', dev: 'ana_builds', market: 'BTC', days: 244, ret: 16.4, dd: -12.0, sharpe: 1.20, btc: 0.34, spark: '0.0,20.0 3.1,19.7 6.2,16.6 9.3,13.4 12.4,18.1 15.5,19.6 18.6,26.0 21.7,24.1 24.8,22.6 27.9,21.8 31.0,18.1 34.1,17.6 37.2,18.9 40.3,22.1 43.4,19.8 46.5,20.3 49.5,17.0 52.6,13.7 55.7,11.1 58.8,10.2 61.9,8.1 65.0,8.9 68.1,11.9 71.2,11.2 74.3,8.3 77.4,11.0 80.5,9.5 83.6,2.0 86.7,4.7 89.8,9.3 92.9,7.7 96.0,2.0' },
+      { name: 'Basis Drift', dev: 'fenwick', market: 'BTC, SOL', days: 133, ret: 1.3, dd: -19.2, sharpe: 0.27, btc: 0.49, spark: '0.0,13.3 3.1,15.3 6.2,10.6 9.3,10.9 12.4,7.5 15.5,4.1 18.6,2.0 21.7,5.9 24.8,4.2 27.9,12.5 31.0,16.6 34.1,16.3 37.2,13.3 40.3,12.6 43.4,7.5 46.5,16.4 49.5,25.2 52.6,20.6 55.7,14.4 58.8,21.2 61.9,20.8 65.0,19.5 68.1,26.0 71.2,13.8 74.3,11.1 77.4,8.5 80.5,7.0 83.6,6.8 86.7,11.5 89.8,17.4 92.9,22.8 96.0,11.8' },
+      { name: 'Volatility Gate', dev: 'okonkwo', market: '12 pairs', days: 179, ret: 21.2, dd: -21.3, sharpe: 1.15, btc: 0.63, spark: '0.0,26.0 3.1,21.4 6.2,14.7 9.3,11.2 12.4,2.9 15.5,2.0 18.6,7.7 21.7,18.0 24.8,14.2 27.9,10.8 31.0,14.5 34.1,12.1 37.2,9.1 40.3,2.9 43.4,2.6 46.5,4.0 49.5,7.7 52.6,2.2 55.7,3.4 58.8,12.8 61.9,12.2 65.0,11.7 68.1,12.4 71.2,11.1 74.3,8.5 77.4,6.4 80.5,15.0 83.6,17.9 86.7,19.5 89.8,13.0 92.9,9.9 96.0,9.8' },
+      { name: 'Slow Hand', dev: 'mbeki_dev', market: 'BTC', days: 97, ret: 2.7, dd: -14.4, sharpe: 0.47, btc: 0.02, spark: '0.0,21.9 3.1,19.5 6.2,23.9 9.3,21.5 12.4,19.2 15.5,19.0 18.6,8.9 21.7,4.9 24.8,3.8 27.9,13.8 31.0,11.2 34.1,7.3 37.2,6.7 40.3,3.4 43.4,4.7 46.5,3.6 49.5,4.8 52.6,2.0 55.7,10.5 58.8,9.1 61.9,5.8 65.0,6.1 68.1,11.2 71.2,5.9 74.3,8.4 77.4,10.9 80.5,24.7 83.6,22.3 86.7,26.0 89.8,17.9 92.9,19.7 96.0,17.6' }
+    ];
+
+    var provisional = [
+      { name: 'Funding Watch', dev: 'r_okafor', market: 'BTC', days: 74, fills: 31, ret: 7.7, dd: -8.9, started: '28 Jul', eligible: '26 Oct' },
+      { name: 'Small Steps', dev: 'lina_q', market: 'ETH', days: 58, fills: 17, ret: 5.8, dd: -7.8, started: '13 Aug', eligible: '11 Nov' },
+      { name: 'Gap Fill', dev: 'jtorres', market: '4 pairs', days: 41, fills: 26, ret: 22.2, dd: -7.7, started: '30 Aug', eligible: '28 Nov' },
+      { name: 'Weekend Fade', dev: 'hollis', market: 'BTC', days: 23, fills: 9, ret: -1.0, dd: -9.2, started: '17 Sep', eligible: '16 Dec' },
+      { name: 'Second Wind', dev: 'p_ndiaye', market: 'SOL', days: 9, fills: 3, ret: 6.9, dd: -6.7, started: '1 Oct', eligible: '30 Dec' }
+    ];
+
+    var ordered = ranked.slice().sort(function (a, b) {
+      return sort === 'dd' ? b.dd - a.dd : b[sort] - a[sort];
+    });
+    var rows = ordered.map(function (r, i) {
+      var ahead = r.sharpe > r.btc;
+      return {
+        rank: String(i + 1), name: r.name, dev: '@' + r.dev, market: r.market, days: String(r.days),
+        ret: pct(r.ret), dd: pct(r.dd), sharpe: signed(r.sharpe, 2), btc: signed(r.btc, 2), spark: r.spark,
+        vs: ahead ? 'Ahead' : 'Behind', vsBg: ahead ? '#E7EAFB' : '#EEF0EB', vsFg: ahead ? '#2337C6' : '#555B56'
+      };
+    });
+
+    var newRows = provisional.map(function (p) {
+      return {
+        name: p.name, dev: '@' + p.dev, market: p.market, started: p.started, days: p.days,
+        pct: Math.round(p.days / 90 * 100), dayTxt: 'Day ' + p.days + ' of 90', eligible: 'Eligible ' + p.eligible,
+        fills: p.fills >= 20 ? String(p.fills) : p.fills + ' of 20', ret: pct(p.ret), dd: pct(p.dd)
+      };
+    });
+
+    var mkTab = function (key, label, count) {
+      var on = tab === key;
+      return { label: label, count: String(count), pressed: on, fg: on ? '#121513' : '#555B56', bar: on ? '#2337C6' : 'transparent',
+        pick: function () { self.setState({ tab: key }); } };
+    };
+    var mkPill = function (key, label) {
+      var on = sort === key;
+      return { label: label, pressed: on, bg: on ? '#121513' : '#FFFFFF', fg: on ? '#FFFFFF' : '#121513', bd: on ? '#121513' : '#D6D9D2',
+        pick: function () { self.setState({ sort: key }); } };
+    };
+
+    return {
+      heroPill: launch ? 'EXAMPLE' : 'RANKED · #1',
+      tabs: [mkTab('ranked', 'Ranked', launch ? 0 : ranked.length), mkTab('new', 'New bots', provisional.length)],
+      pills: [mkPill('sharpe', 'Sharpe'), mkPill('ret', 'Return'), mkPill('dd', 'Max drawdown')],
+      rows: rows,
+      newRows: newRows,
+      showRanked: tab === 'ranked' && !launch,
+      showSort: tab === 'ranked' && !launch,
+      showEmpty: tab === 'ranked' && launch,
+      showNew: tab === 'new',
+      goNew: function () { self.setState({ tab: 'new' }); },
+      codeSignal: 'POST /v1/signals\n\n{\n  "bot_id": "bot_7Hq2",\n  "secret": "••••••",\n  "targets": { "BTC/USDT": 0.5 }\n}'
+    };
+  }
+}
+</script>
+
+
+</body></html>

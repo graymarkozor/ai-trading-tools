@@ -17,12 +17,19 @@ import re
 import sys
 import traceback
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 PASS_TOKEN = "  " + "PASS" + "  "
 FAIL_TOKEN = "  " + "FAIL" + "  "
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", ".cache", "__pycache__"}
-LINK = re.compile(r"\[[^\]\n]*\]\(([^)\s]+)\)")
+# A Markdown link target: plain, or <in angle brackets> when it holds spaces.
+LINK = re.compile(r"\[[^\]\n]*\]\((<[^>\n]+>|[^)\s]+)\)")
+
+
+def link_targets(text: str) -> list[str]:
+    """Link targets as file paths: brackets removed, %20 and friends decoded."""
+    return [unquote(target.strip("<>")) for target in LINK.findall(text)]
 
 CHECKS = []
 
@@ -48,7 +55,7 @@ def without_code_blocks(text: str) -> str:
 def relative_markdown_links_resolve():
     broken = []
     for path in markdown_files():
-        for target in LINK.findall(without_code_blocks(path.read_text())):
+        for target in link_targets(without_code_blocks(path.read_text())):
             if re.match(r"^[a-z]+:", target) or target.startswith("#"):
                 continue  # web, mail and same-page links
             if not (path.parent / target.split("#")[0]).exists():
@@ -109,9 +116,9 @@ def template_index_lists_every_template():
 @check
 def design_index_lists_every_brief_and_the_data_parses():
     folder = ROOT / "designs"
-    index = (folder / "README.md").read_text()
+    linked = set(link_targets((folder / "README.md").read_text()))
     files = [p.name for p in folder.iterdir() if p.is_file() and p.name != "README.md"]
-    missing = [name for name in files if f"({name})" not in index]
+    missing = [name for name in files if name not in linked]
     assert not missing, "designs/README.md does not link: " + ", ".join(missing)
     data = json.loads((folder / "donnees-exemple.json").read_text())
     ranks = [bot["rank_by_sharpe"] for bot in data["ranked_bots"]]

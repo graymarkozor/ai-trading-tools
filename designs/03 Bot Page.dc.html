@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<script src="receipts-kit.js"></script>
+<style>body{margin:0;background:#DCDFD8}a{color:#2337C6}a:hover{color:#16248A}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #2337C6;outline-offset:2px}</style>
+</helmet>
+<div style="padding: 72px; display: flex; flex-direction: column; gap: 88px; font-family: 'Archivo', system-ui, sans-serif; color: #121513; width: max-content">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 900px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #555B56">Receipts · fiche 03-page-bot · /bots/momentum-ladder</span>
+<h1 style="margin: 0; font-size: 44px; font-weight: 800; font-stretch: 88%; letter-spacing: -0.03em">03 Bot page</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #555B56">Charts are drawn from bot_detail.equity_daily. Hover the equity chart for date, both values and the gap; 1M, 3M, All and Log scale work. BTC annualized figures are computed from the same series with the methodology's formulas. Funding Watch and Ladder v1 have no daily series in the sample data, so their charts are placeholders.</p>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="1">
+<section style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid #B9BDB6; padding-bottom: 12px">{{ g.title }}</h2>
+<div style="display: flex; gap: 72px; align-items: flex-start">
+<sc-for list="{{ g.frames }}" as="f" hint-placeholder-count="2">
+<div id="{{ f.id }}" style="flex: none; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; max-width: {{ f.w }}px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; padding: 4px 8px; border-radius: 3px; background: #121513; color: #FFFFFF">{{ f.label }}</span>
+<span style="font-size: 15px; color: #555B56">{{ f.note }}</span>
+</div>
+<div data-screen-label="{{ f.label }}" style="position: relative; width: {{ f.w }}px; container-type: inline-size; background: #F2F3EF; color: #121513; font-family: 'Archivo', system-ui, sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 1px 2px rgba(18,21,19,0.10), 0 12px 40px rgba(18,21,19,0.10)">
+<dc-import name="Site Header" mobile="{{ f.mobile }}" hint-size="100%,69px"></dc-import>
+<main style="max-width: 1200px; margin: 0 auto; padding: clamp(28px, 3.3cqw, 48px) 24px clamp(56px, 6.1cqw, 88px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(28px, 2.8cqw, 40px)">
+
+<sc-if value="{{ f.loading }}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" aria-label="Loading bot record" style="display: flex; flex-direction: column; gap: 24px">
+<span style="width: 50%; max-width: 420px; height: 44px; border-radius: 4px; background: #E6E8E2"></span>
+<span style="width: 70%; max-width: 560px; height: 14px; border-radius: 3px; background: #EEF0EB"></span>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
+<sc-for list="{{ f.skelTiles }}" as="k" hint-placeholder-count="6"><span style="height: {{ k.h }}px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E6E8E2; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 16px"><span style="width: 50%; height: 10px; border-radius: 3px; background: #EEF0EB"></span><span style="width: 70%; height: 20px; border-radius: 3px; background: #E6E8E2"></span></span></sc-for>
+</div>
+<div style="height: {{ f.skelChart }}px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E6E8E2; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="width: 30%; height: 14px; border-radius: 3px; background: #EEF0EB"></span>
+<span style="height: 60%; border-radius: 3px; background: #F7F8F5"></span>
+<span style="width: 100%; height: 10px; border-radius: 3px; background: #EEF0EB"></span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ f.s.head }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{ f.b.retired }}" hint-placeholder-val="{{ false }}">
+<div role="note" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid #B9BDB6; border-radius: 6px; background: #EEF0EB; font-size: 15px; line-height: 1.5; color: #121513">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 1px; fill: none; stroke: #555B56; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="4" y="10" width="16" height="10" rx="1.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+<span><strong style="font-weight: 600">Retired on 20 Feb 2026.</strong> Positions were closed at the next candle open. This record is frozen and stays public.</span>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px 40px">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px">
+<h1 style="margin: 0; font-size: clamp(40px, 4.4cqw, 64px); line-height: 1; font-weight: 800; font-stretch: 88%; letter-spacing: -0.035em">{{ f.b.name }}</h1>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 9px; border-radius: 3px; background: {{ f.b.tagBg }}; color: {{ f.b.tagFg }}; border: 1px solid {{ f.b.tagBd }}">{{ f.b.tag }}</span>
+</div>
+<p style="margin: 0; font-size: 16px; color: #555B56">by <a href="04%20Developer%20Profile.dc.html" style="color: #2337C6; font-weight: 600">@{{ f.b.dev }}</a> · {{ f.b.market }}</p>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555B56">{{ f.b.live }}</p>
+<sc-if value="{{ f.b.progress }}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 520px; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid #D6D9D2; border-radius: 6px; background: #FFFFFF">
+<span role="progressbar" aria-label="Day 74 of 90 days needed for a rank" aria-valuemin="0" aria-valuemax="90" aria-valuenow="74" style="display: block; height: 8px; border-radius: 4px; background: #E6E8E2; overflow: hidden"><span style="display: block; height: 8px; width: 82%; background: #2337C6"></span></span>
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px"><span>Day 74 of 90 · Eligible 26 Oct</span><span style="color: #555B56">31 fills · 20 needed, done</span></span>
+</div>
+</sc-if>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.55; text-wrap: pretty">{{ f.b.desc }}</p>
+<sc-if value="{{ f.b.hasLink }}" hint-placeholder-val="{{ true }}">
+<a href="https://example.com/momentum-ladder" rel="nofollow noopener" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 600; color: #2337C6">Developer's link<svg width="16" height="16" viewBox="0 0 24 24" aria-label="(opens an external site)" role="img" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 400; color: #555B56">example.com</span></a>
+</sc-if>
+</div>
+<sc-if value="{{ f.desktop }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; display: flex; gap: 8px">
+<button type="button" onClick="{{ f.copy }}" style="appearance: none; min-height: 44px; padding: 0 16px; border: 1px solid #121513; border-radius: 4px; background: #F2F3EF; display: inline-flex; align-items: center; gap: 8px; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; color: #121513; cursor: pointer" style-hover="background: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>{{ f.copyLabel }}</button>
+<button type="button" aria-expanded="{{ f.embedOpen }}" onClick="{{ f.toggleEmbed }}" style="appearance: none; min-height: 44px; padding: 0 16px; border: 1px solid #121513; border-radius: 4px; background: #F2F3EF; display: inline-flex; align-items: center; gap: 8px; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; color: #121513; cursor: pointer" style-hover="background: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg>Embed badge</button>
+<sc-if value="{{ f.embedOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Embed badge" style="position: absolute; right: 0; top: 54px; z-index: 10; width: 420px; background: #FFFFFF; border: 1px solid #D6D9D2; border-radius: 6px; box-shadow: 0 12px 32px rgba(18,21,19,0.14); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 17px; font-weight: 700">Embed badge</span>
+<span style="display: inline-flex; align-self: flex-start; border-radius: 4px; overflow: hidden; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; background: #121513; color: #F2F3EF">Receipts</span><span style="padding: 7px 10px; background: #2337C6; color: #FFFFFF">Ranked · Sharpe 1.64 · 210 days</span></span>
+<pre style="margin: 0; padding: 12px; background: #121513; color: #E8EAE5; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-all">[![Receipts](https://[DOMAIN]/badge/momentum-ladder.svg)](https://[DOMAIN]/bots/momentum-ladder)</pre>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 14px; color: #555B56">Markdown, for a README.</span><button type="button" style="appearance: none; min-height: 44px; padding: 0 16px; border: none; border-radius: 4px; background: #2337C6; color: #FFFFFF; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer" style-hover="background: #16248A">Copy</button></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ f.mobile }}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; width: 100%">
+<button type="button" aria-haspopup="menu" aria-expanded="{{ f.shareOpen }}" onClick="{{ f.toggleShare }}" style="appearance: none; width: 100%; min-height: 48px; border: 1px solid #121513; border-radius: 4px; background: #F2F3EF; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 600; color: #121513; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"></path></svg>Share</button>
+<sc-if value="{{ f.shareOpen }}" hint-placeholder-val="{{ false }}">
+<div role="menu" aria-label="Share" style="margin-top: 8px; background: #FFFFFF; border: 1px solid #D6D9D2; border-radius: 6px; box-shadow: 0 12px 28px rgba(18,21,19,0.12); padding: 6px; display: flex; flex-direction: column">
+<button role="menuitem" type="button" onClick="{{ f.copy }}" style="appearance: none; border: none; background: none; text-align: left; min-height: 48px; padding: 0 12px; font-family: 'Archivo', sans-serif; font-size: 16px; color: #121513; cursor: pointer">{{ f.copyLabel }}</button>
+<button role="menuitem" type="button" style="appearance: none; border: none; border-top: 1px solid #E6E8E2; background: none; text-align: left; min-height: 48px; padding: 0 12px; font-family: 'Archivo', sans-serif; font-size: 16px; color: #121513; cursor: pointer">Embed badge</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ f.s.tiles }}" hint-placeholder-val="{{ true }}">
+<section aria-label="Metrics, each next to buy-and-hold BTC over the same days" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: {{ f.g1 }}; gap: 12px">
+<sc-for list="{{ f.b.tiles1 }}" as="t" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border: 1px solid #D6D9D2; border-radius: 6px; padding: clamp(14px, 1.4cqw, 20px); display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #6A706B">{{ t.label }}</span>
+<sc-if value="{{ t.shown }}" hint-placeholder-val="{{ true }}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(26px, 2.5cqw, 36px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{ t.val }}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555B56">{{ t.btc }}</span></sc-if>
+<sc-if value="{{ t.hidden }}" hint-placeholder-val="{{ false }}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(26px, 2.5cqw, 36px); font-weight: 600; line-height: 1.1; color: #B9BDB6" aria-hidden="true">—</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555B56">Shown after 90 days</span></sc-if>
+<sc-if value="{{ t.ph }}" hint-placeholder-val="{{ false }}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(26px, 2.5cqw, 36px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{ t.val }}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A706B">BTC [NOT IN SAMPLE DATA]</span></sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ f.b.hasTiles2 }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: {{ f.g2 }}; gap: 12px">
+<sc-for list="{{ f.b.tiles2 }}" as="t" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border: 1px solid #D6D9D2; border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #6A706B">{{ t.label }}</span>
+<sc-if value="{{ t.shown }}" hint-placeholder-val="{{ true }}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600">{{ t.val }}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555B56">{{ t.btc }}</span></sc-if>
+<sc-if value="{{ t.hidden }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600; color: #B9BDB6">—</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555B56">Shown after 90 days</span></sc-if>
+<sc-if value="{{ t.ph }}" hint-placeholder-val="{{ false }}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.5; color: #6A706B; padding-top: 4px">[NOT IN SAMPLE DATA]</span></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ f.b.tilesNote }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A706B">Annualized figures, fees + slippage and time in market: [NOT IN SAMPLE DATA]</p>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ f.s.charts }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="eq-{{ f.id }}" style="background: #FFFFFF; border: 1px solid #D6D9D2; border-radius: 6px; padding: clamp(16px, 1.7cqw, 24px); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="eq-{{ f.id }}" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Equity vs buy-and-hold BTC</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555B56">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: inline-block; width: 18px; border-top: 2.5px solid #2337C6"></span>{{ f.b.name }}</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: inline-block; width: 18px; border-top: 2px dashed #8C918B"></span>Buy-and-hold BTC</span>
+<span>Both start at 10,000 USDT (virtual)</span>
+</div>
+</div>
+<sc-if value="{{ f.b.realChart }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; width: {{ f.ctrlW }}">
+<div role="group" aria-label="Period" style="display: flex; border: 1px solid #D6D9D2; border-radius: 4px; overflow: hidden; flex: {{ f.ctrlFlex }}">
+<sc-for list="{{ f.periods }}" as="p" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" style="flex: 1 1 0; appearance: none; border: none; border-left: 1px solid #D6D9D2; margin-left: -1px; min-height: 44px; min-width: 52px; padding: 0 14px; background: {{ p.bg }}; color: {{ p.fg }}; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; cursor: pointer">{{ p.label }}</button>
+</sc-for>
+</div>
+<button type="button" role="switch" aria-checked="{{ f.log }}" onClick="{{ f.toggleLog }}" style="appearance: none; border: none; background: none; min-height: 44px; padding: 0; display: inline-flex; align-items: center; gap: 10px; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 500; color: #121513; cursor: pointer">
+<span aria-hidden="true" style="position: relative; width: 36px; height: 20px; border-radius: 10px; background: {{ f.logTrack }}; box-sizing: border-box; border: 1px solid {{ f.logBd }}"><span style="position: absolute; top: 2px; left: {{ f.logKnob }}px; width: 14px; height: 14px; border-radius: 7px; background: {{ f.logKnobBg }}"></span></span>Log scale</button>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ f.b.realChart }}" hint-placeholder-val="{{ true }}">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<p aria-live="polite" style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 8px 12px; border-radius: 4px; background: #F7F8F5; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555B56"><strong style="color: #121513; font-weight: 600">{{ f.c.r.date }}</strong><span>This bot <strong style="color: #2337C6; font-weight: 600">{{ f.c.r.bot }}</strong> {{ f.c.r.botUsd }}</span><span>BTC <strong style="color: #121513; font-weight: 600">{{ f.c.r.btc }}</strong> {{ f.c.r.btcUsd }}</span><span>Gap {{ f.c.r.gap }}</span></p>
+<svg viewBox="0 0 {{ f.c.vw }} {{ f.c.vh }}" aria-hidden="true" style="width: 100%; height: auto; display: block; overflow: visible">
+<sc-for list="{{ f.c.ticks }}" as="t" hint-placeholder-count="5">
+<line x1="0" x2="{{ f.c.W }}" y1="{{ t.y }}" y2="{{ t.y }}" stroke="{{ t.stroke }}" stroke-width="1"></line>
+<text x="{{ f.c.lx }}" y="{{ t.ty }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; fill: #6A706B">{{ t.label }}</text>
+</sc-for>
+<sc-for list="{{ f.c.xl }}" as="m" hint-placeholder-count="6">
+<text x="{{ m.x }}" y="{{ f.c.xy }}" text-anchor="{{ m.anchor }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; fill: #6A706B">{{ m.label }}</text>
+</sc-for>
+<path d="{{ f.c.btc }}" style="fill: none; stroke: #8C918B; stroke-width: 1.5; stroke-dasharray: 4 3; stroke-linejoin: round"></path>
+<path d="{{ f.c.bot }}" style="fill: none; stroke: #2337C6; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round"></path>
+<line x1="{{ f.c.hx }}" x2="{{ f.c.hx }}" y1="0" y2="{{ f.c.H }}" stroke="#121513" stroke-width="1" stroke-dasharray="2 3" opacity="{{ f.c.hOp }}"></line>
+<circle cx="{{ f.c.hx }}" cy="{{ f.c.hyc }}" r="3.5" style="fill: #FFFFFF; stroke: #8C918B; stroke-width: 2"></circle>
+<circle cx="{{ f.c.hx }}" cy="{{ f.c.hyb }}" r="4" style="fill: #2337C6; stroke: #FFFFFF; stroke-width: 1.5"></circle>
+<rect x="0" y="0" width="{{ f.c.W }}" height="{{ f.c.H }}" fill="transparent" onMouseMove="{{ f.c.move }}" onMouseLeave="{{ f.c.leave }}" style="cursor: crosshair"></rect>
+</svg>
+<figcaption style="font-size: 15px; line-height: 1.55; color: #555B56">{{ f.c.summary }}</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #E6E8E2; padding-top: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px"><span style="font-size: 17px; font-weight: 700">Drawdown</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555B56">Fall from the previous peak, same dates as above</span></div>
+<svg viewBox="0 0 {{ f.c.vw }} {{ f.c.dvh }}" aria-hidden="true" style="width: 100%; height: auto; display: block; overflow: visible">
+<sc-for list="{{ f.c.dticks }}" as="t" hint-placeholder-count="3">
+<line x1="0" x2="{{ f.c.W }}" y1="{{ t.y }}" y2="{{ t.y }}" stroke="#E6E8E2" stroke-width="1"></line>
+<text x="{{ f.c.lx }}" y="{{ t.ty }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; fill: #6A706B">{{ t.label }}</text>
+</sc-for>
+<sc-for list="{{ f.c.xl }}" as="m" hint-placeholder-count="6">
+<text x="{{ m.x }}" y="{{ f.c.dxy }}" text-anchor="{{ m.anchor }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; fill: #6A706B">{{ m.label }}</text>
+</sc-for>
+<path d="{{ f.c.ddArea }}" style="fill: #E7EAFB"></path>
+<path d="{{ f.c.ddBtc }}" style="fill: none; stroke: #8C918B; stroke-width: 1.5; stroke-dasharray: 4 3; stroke-linejoin: round"></path>
+<path d="{{ f.c.ddBot }}" style="fill: none; stroke: #2337C6; stroke-width: 2; stroke-linejoin: round"></path>
+<line x1="{{ f.c.hx }}" x2="{{ f.c.hx }}" y1="0" y2="{{ f.c.DH }}" stroke="#121513" stroke-width="1" stroke-dasharray="2 3" opacity="{{ f.c.hOp }}"></line>
+</svg>
+<figcaption style="font-size: 15px; line-height: 1.55; color: #555B56">{{ f.c.ddSummary }}</figcaption>
+</figure>
+<sc-if value="{{ f.s.daily }}" hint-placeholder-val="{{ false }}">
+<details style="border-top: 1px solid #E6E8E2; padding-top: 4px">
+<summary style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #2337C6; cursor: pointer">Chart data as a table (211 days)</summary>
+<div style="max-height: 320px; overflow: auto; border: 1px solid #E6E8E2; border-radius: 4px">
+<div role="table" aria-label="Daily equity and drawdown, newest first" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; min-width: 520px">
+<div role="row" style="display: grid; grid-template-columns: 110px repeat(4, minmax(0, 1fr)); column-gap: 12px; padding: 8px 12px; position: sticky; top: 0; background: #F7F8F5; color: #6A706B; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase"><span role="columnheader">Date</span><span role="columnheader" style="text-align: right">Bot equity</span><span role="columnheader" style="text-align: right">BTC equity</span><span role="columnheader" style="text-align: right">Bot DD</span><span role="columnheader" style="text-align: right">BTC DD</span></div>
+<sc-for list="{{ daily }}" as="d" hint-placeholder-count="5"><div role="row" style="display: grid; grid-template-columns: 110px repeat(4, minmax(0, 1fr)); column-gap: 12px; padding: 8px 12px; border-top: 1px solid #E6E8E2"><span role="cell">{{ d.date }}</span><span role="cell" style="text-align: right">{{ d.bot }}</span><span role="cell" style="text-align: right; color: #555B56">{{ d.btc }}</span><span role="cell" style="text-align: right">{{ d.bdd }}</span><span role="cell" style="text-align: right; color: #555B56">{{ d.cdd }}</span></div></sc-for>
+</div>
+</div>
+</details>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ f.b.phChart }}" hint-placeholder-val="{{ false }}">
+<div role="img" aria-label="{{ f.b.phText }}" style="height: {{ f.phH }}px; border: 1px solid #D6D9D2; border-radius: 4px; background: repeating-linear-gradient(135deg, #F7F8F5 0 10px, #EEF0EB 10px 20px); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; text-align: center">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; color: #555B56; background: #FFFFFF; padding: 8px 12px; border-radius: 4px; border: 1px solid #D6D9D2">{{ f.b.phText }}</span>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ f.s.mid }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-labelledby="mo-{{ f.id }}" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 id="mo-{{ f.id }}" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Monthly returns</h2>
+<div style="border: 1px solid #D6D9D2; border-radius: 6px; overflow: hidden; background: #FFFFFF">
+<div role="table" aria-label="Monthly returns, bot and buy-and-hold BTC" style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 96px 96px; column-gap: 12px; align-items: center; padding: 12px 16px; background: #F7F8F5; color: #6A706B; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase"><span role="columnheader">Month</span><span role="columnheader" style="text-align: right">Bot</span><span role="columnheader" style="text-align: right">BTC</span></div>
+<sc-for list="{{ months }}" as="m" hint-placeholder-count="8">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 96px 96px; column-gap: 12px; align-items: center; padding: 10px 16px; border-top: 1px solid #E6E8E2"><span role="rowheader" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px">{{ m.label }}<sc-if value="{{ m.partial }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #555B56; padding: 1px 6px; border-radius: 3px; background: #EEF0EB">partial · {{ m.span }}</span></sc-if></span><span role="cell" style="text-align: right; font-weight: 600">{{ m.bot }}</span><span role="cell" style="text-align: right; color: #555B56">{{ m.btc }}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+<section aria-labelledby="how-{{ f.id }}" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 id="how-{{ f.id }}" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">How these numbers are made</h2>
+<div style="border: 1px solid #D6D9D2; border-radius: 6px; background: #F7F8F5; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: #2337C6; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Each fill uses the open of the next 1-minute candle after the signal arrives.</li>
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: #2337C6; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Every fill pays a 0.10% fee and 5 bps of slippage (BTC and ETH).</li>
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: #2337C6; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Signals are timestamped by our server. The bot's own clock is ignored.</li>
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: #2337C6; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Signals and fills can't be edited or deleted, by the developer or by us.</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; border-top: 1px solid #D6D9D2; padding-top: 12px">
+<a href="05%20Methodology.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #2337C6">Methodology</a>
+<a href="05%20Methodology.dc.html#check" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #2337C6">Replay this bot yourself</a>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #555B56">Download its signals and the candles, then run the open-source engine. You get the numbers on this page.</p>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ f.s.log }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="log-{{ f.id }}" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<h2 id="log-{{ f.id }}" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Trade log</h2>
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 600; color: #2337C6"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download CSV</a>
+</div>
+<p role="note" style="margin: 0; display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: 6px; background: #E7EAFB; color: #121513; font-size: 15px; line-height: 1.5"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: #2337C6; stroke-width: 2.25; stroke-linecap: round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Trades are published 24 hours after they happen, so nobody can copy them live.</p>
+<sc-if value="{{ f.desktop }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto; border: 1px solid #D6D9D2; border-radius: 6px; background: #FFFFFF">
+<div role="table" aria-label="Recent fills, published 24 hours later" style="min-width: 1100px; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+<div role="row" style="display: grid; grid-template-columns: 150px 150px 92px 104px 52px minmax(80px, 1fr) minmax(96px, 1fr) minmax(96px, 1fr) 72px 88px; column-gap: 14px; align-items: center; padding: 11px 16px; background: #F7F8F5; color: #6A706B; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; align-items: end"><span role="columnheader">Signal received (server, UTC)</span><span role="columnheader">Filled</span><span role="columnheader">Symbol</span><span role="columnheader">Weight</span><span role="columnheader">Side</span><span role="columnheader" style="text-align: right">Quantity</span><span role="columnheader" style="text-align: right">Reference open</span><span role="columnheader" style="text-align: right">Fill price</span><span role="columnheader" style="text-align: right">Slippage</span><span role="columnheader" style="text-align: right">Fee</span></div>
+<sc-for list="{{ fills }}" as="x" hint-placeholder-count="8">
+<div role="row" style="display: grid; grid-template-columns: 150px 150px 92px 104px 52px minmax(80px, 1fr) minmax(96px, 1fr) minmax(96px, 1fr) 72px 88px; column-gap: 14px; align-items: center; padding: 11px 16px; border-top: 1px solid #E6E8E2"><span role="cell">{{ x.recv }}</span><span role="cell" style="color: #555B56">{{ x.filled }}</span><span role="cell">{{ x.symbol }}</span><span role="cell">{{ x.weight }}</span><span role="cell">{{ x.side }}</span><span role="cell" style="text-align: right">{{ x.qty }}</span><span role="cell" style="text-align: right; color: #555B56">{{ x.ref }}</span><span role="cell" style="text-align: right; font-weight: 600">{{ x.price }}</span><span role="cell" style="text-align: right">{{ x.slip }}</span><span role="cell" style="text-align: right">{{ x.fee }}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ f.mobile }}" hint-placeholder-val="{{ false }}">
+<ul aria-label="Recent fills" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ f.fillCards }}" as="x" hint-placeholder-count="3">
+<li style="background: #FFFFFF; border: 1px solid #D6D9D2; border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-weight: 600; font-size: 14px">{{ x.side }} {{ x.symbol }}</strong><span>{{ x.weight }}</span></div>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px">
+<dt style="color: #6A706B">Signal</dt><dd style="margin: 0; text-align: right">{{ x.recv }}</dd>
+<dt style="color: #6A706B">Filled</dt><dd style="margin: 0; text-align: right">{{ x.filled }}</dd>
+<dt style="color: #6A706B">Quantity</dt><dd style="margin: 0; text-align: right">{{ x.qty }}</dd>
+<dt style="color: #6A706B">Ref. open</dt><dd style="margin: 0; text-align: right">{{ x.ref }}</dd>
+<dt style="color: #6A706B">Fill price</dt><dd style="margin: 0; text-align: right; font-weight: 600">{{ x.price }}</dd>
+<dt style="color: #6A706B">Costs</dt><dd style="margin: 0; text-align: right">{{ x.slip }} · fee {{ x.fee }}</dd>
+</dl>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555B56">{{ f.logCount }}</span>
+<div style="display: flex; gap: 8px">
+<button type="button" disabled="" style="appearance: none; min-height: 44px; padding: 0 16px; border: 1px solid #D6D9D2; border-radius: 4px; background: #F2F3EF; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; color: #6A706B; cursor: not-allowed">Newer</button>
+<button type="button" style="appearance: none; min-height: 44px; padding: 0 16px; border: 1px solid #121513; border-radius: 4px; background: #F2F3EF; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; color: #121513; cursor: pointer" style-hover="background: #FFFFFF">Older</button>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ f.s.others }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="ot-{{ f.id }}" style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #D6D9D2; padding-top: clamp(28px, 2.8cqw, 40px)">
+<h2 id="ot-{{ f.id }}" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Other bots by @{{ f.b.dev }}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #555B56">Every bot this developer has run is listed here, including retired ones.</p>
+<sc-if value="{{ f.b.noOthers }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 20px; border: 1px dashed #B9BDB6; border-radius: 6px; font-size: 15px; color: #555B56">This developer has no other bot with a public record.</p>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px">
+<sc-for list="{{ f.b.others }}" as="o" hint-placeholder-count="1">
+<article style="position: relative; background: {{ o.bg }}; border: 1px solid #D6D9D2; border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 2px"><a href="{{ o.href }}" style="font-size: 18px; font-weight: 700; color: {{ o.fg }}; text-decoration: none" style-hover="text-decoration: underline" style-after="content: ''; position: absolute; inset: 0">{{ o.name }}</a><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555B56">{{ o.sub }}</span></span>
+<span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 7px; border-radius: 3px; background: {{ o.tagBg }}; color: {{ o.tagFg }}; border: 1px solid {{ o.tagBd }}">{{ o.tag }}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-family: 'IBM Plex Mono', monospace">
+<sc-for list="{{ o.m }}" as="mm" hint-placeholder-count="3">
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #6A706B">{{ mm.label }}</span><span style="font-size: 16px; font-weight: 600; color: #121513">{{ mm.val }}</span><span style="font-size: 11px; color: #555B56">{{ mm.btc }}</span></span>
+</sc-for>
+</div>
+</article>
+</sc-for>
+</div>
+<a href="04%20Developer%20Profile.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #2337C6">See @{{ f.b.dev }}'s profile</a>
+</section>
+</sc-if>
+</main>
+<sc-if value="{{ f.s.footer }}" hint-placeholder-val="{{ true }}">
+<dc-import name="Site Footer" hint-size="100%,220px"></dc-import>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {};
+  componentDidMount() {
+    if (!window.RK) { this._h = () => this.forceUpdate(); window.addEventListener('rk-ready', this._h); }
+  }
+  componentWillUnmount() { if (this._h) window.removeEventListener('rk-ready', this._h); }
+  renderVals() {
+    var RK = window.RK;
+    if (!RK) return { groups: [] };
+    var D = RK.D, self = this, S = D.bot_detail.equity_daily, BD = D.bot_detail, A = RK.BTC_ANN;
+    var ML = D.ranked_bots[0], FW = D.provisional_bots[0], LV = D.retired_bots[0];
+    var usd = function (v) { return Math.round(v).toLocaleString('en-US') + ' USDT'; };
+    var T = function (label, val, btc) { return { label: label, val: val, btc: 'BTC ' + btc, shown: true, hidden: false, ph: false }; };
+    var H = function (label) { return { label: label, shown: false, hidden: true, ph: false }; };
+    var P = function (label, val) { return { label: label, val: val || '', shown: false, hidden: false, ph: true }; };
+    var tag = { ranked: ['#2337C6', '#FFFFFF', '#2337C6'], prov: ['#EEF0EB', '#555B56', '#D6D9D2'], ret: ['#F2F3EF', '#555B56', '#8C918B'] };
+    var card = function (b, kind) {
+      var t = kind === 'ret' ? tag.ret : tag.ranked, ret = kind === 'ret';
+      var bt = ret ? null : b.btc_same_period;
+      return { name: b.name, href: '03%20Bot%20Page.dc.html' + (ret ? '#retired' : ''), bg: ret ? '#F7F8F5' : '#FFFFFF', fg: ret ? '#555B56' : '#121513',
+        sub: b.market + ' · ' + (ret ? RK.date(b.started) + ' → ' + RK.date(b.retired_on) : 'since ' + RK.date(b.started)) + ' · ' + b.days_live + ' days',
+        tag: ret ? 'Retired' : 'Ranked · #' + b.rank_by_sharpe, tagBg: t[0], tagFg: t[1], tagBd: t[2],
+        m: [{ label: 'Return', val: RK.pct(b.return_pct), btc: bt ? 'BTC ' + RK.pct(bt.return_pct) : 'BTC [NOT IN SAMPLE]' },
+            { label: 'Max DD', val: RK.pct(b.max_drawdown_pct), btc: bt ? 'BTC ' + RK.pct(bt.max_drawdown_pct) : 'BTC [NOT IN SAMPLE]' },
+            { label: 'Sharpe', val: RK.num(b.sharpe), btc: bt ? 'BTC ' + RK.num(bt.sharpe) : 'BTC [NOT IN SAMPLE]' }] };
+    };
+    var fwB = RK.btcWindow(FW.started);
+    var V = {
+      ranked: { name: ML.name, dev: ML.developer, tag: 'Ranked · #1 by Sharpe', t: tag.ranked, market: 'BTC, ETH spot · long only',
+        live: 'Live since ' + RK.date(ML.started) + ' · ' + ML.days_live + ' days · ' + ML.fills + ' fills', desc: BD.description, hasLink: true, progress: false, retired: false,
+        realChart: true, phChart: false,
+        tiles1: [T('Return', RK.pct(ML.return_pct), RK.pct(ML.btc_same_period.return_pct)), T('Max drawdown', RK.pct(ML.max_drawdown_pct), RK.pct(ML.btc_same_period.max_drawdown_pct)), T('Sharpe', RK.num(ML.sharpe), RK.num(ML.btc_same_period.sharpe))],
+        tiles2: [T('Annualized return', RK.pct(BD.annualized.return_pct), RK.pct(A.return_pct)), T('Volatility', BD.annualized.volatility_pct.toFixed(1) + '%', A.volatility_pct.toFixed(1) + '%'),
+          T('Sortino', RK.num(BD.annualized.sortino), RK.num(A.sortino)), T('Calmar', RK.num(BD.annualized.calmar), RK.num(A.calmar)),
+          T('Fees + slippage paid', RK.pct(BD.fees_and_slippage_paid_pct), RK.pct(BD.btc_fees_and_slippage_paid_pct, 2)), T('Time in market', BD.time_in_market_pct + '%', A.time_in_market_pct + '%')],
+        hasTiles2: true, tilesNote: false, others: [card(LV, 'ret')], noOthers: false },
+      provisional: { name: FW.name, dev: FW.developer, tag: 'Provisional', t: tag.prov, market: 'BTC spot · long only',
+        live: 'Live since ' + RK.date(FW.started) + ' · ' + FW.days_live + ' days · ' + FW.fills + ' fills', desc: "[DEVELOPER'S DESCRIPTION, NOT IN SAMPLE DATA]", hasLink: false, progress: true, retired: false,
+        realChart: false, phChart: true, phText: 'Equity and drawdown charts · Funding Watch vs BTC since 28 Jul 2026 · daily series not in sample data',
+        tiles1: [T('Return', RK.pct(FW.return_pct), RK.pct(fwB.return_pct)), T('Max drawdown', RK.pct(FW.max_drawdown_pct), RK.pct(fwB.max_drawdown_pct)), H('Sharpe')],
+        tiles2: [H('Annualized return'), H('Volatility'), H('Sortino'), H('Calmar'), P('Fees + slippage paid'), P('Time in market')],
+        hasTiles2: true, tilesNote: false, others: [], noOthers: true },
+      retired: { name: LV.name, dev: LV.developer, tag: 'Retired', t: tag.ret, market: 'BTC spot · long only',
+        live: 'Ran ' + RK.date(LV.started) + ' → ' + RK.date(LV.retired_on) + ' · ' + LV.days_live + ' days · ' + LV.fills + ' fills', desc: "[DEVELOPER'S DESCRIPTION, NOT IN SAMPLE DATA]", hasLink: false, progress: false, retired: true,
+        realChart: false, phChart: true, phText: 'Equity and drawdown charts · 23 Oct 2025 → 20 Feb 2026, stopped at retirement · daily series not in sample data',
+        tiles1: [P('Return', RK.pct(LV.return_pct)), P('Max drawdown', RK.pct(LV.max_drawdown_pct)), P('Sharpe', RK.num(LV.sharpe))],
+        tiles2: [], hasTiles2: false, tilesNote: true, others: [card(ML, 'ranked')], noOthers: false }
+    };
+    Object.keys(V).forEach(function (k) { var v = V[k]; v.tagBg = v.t[0]; v.tagFg = v.t[1]; v.tagBd = v.t[2]; });
+
+    function chart(mobile, period, log, hover, set) {
+      var W = mobile ? 262 : 1046, Hh = mobile ? 190 : 300, DH = mobile ? 90 : 120, last = period === '1M' ? 30 : period === '3M' ? 90 : null;
+      var e = RK.equity({ last: last, log: log, W: W, H: Hh }), d = RK.drawdown({ last: last, W: W, H: DH });
+      var n = e.hover.length, i = hover == null ? n - 1 : Math.max(0, Math.min(n - 1, hover)), h = e.hover[i], si = S.length - n + i;
+      var xl = [{ x: 0, label: e.start, anchor: 'start' }];
+      e.months.forEach(function (m) { if (m.x > (mobile ? 46 : 70) && m.x < W - (mobile ? 46 : 60)) xl.push({ x: m.x, label: m.label, anchor: 'middle' }); });
+      xl.push({ x: W, label: e.end, anchor: 'end' });
+      var sgn = function (v) { return (v > 0 ? '+' : v < 0 ? RK.MINUS : '') + Math.abs(v).toFixed(1); };
+      var all = period === 'All';
+      var first = S[S.length - n], lastP = S[S.length - 1];
+      return {
+        W: W, H: Hh, DH: DH, vw: W + (mobile ? 40 : 54), vh: Hh + 24, dvh: DH + 24, lx: W + 10, xy: Hh + 20, dxy: DH + 20,
+        ticks: e.ticks.map(function (t) { return { y: t.y, ty: t.ty, label: t.label, stroke: t.zero ? '#B9BDB6' : '#E6E8E2' }; }),
+        dticks: d.ticks, xl: xl, bot: e.bot, btc: e.btc, ddBot: d.bot, ddArea: d.botArea, ddBtc: d.btc,
+        hx: +h.x.toFixed(1), hyb: +h.yb.toFixed(1), hyc: +h.yc.toFixed(1), hOp: hover == null ? 0 : 0.6,
+        r: { date: h.date, bot: RK.pct(h.bot), btc: RK.pct(h.btc), gap: sgn(h.bot - h.btc) + ' pts', botUsd: all ? '(' + usd(S[si].bot_equity) + ')' : '', btcUsd: all ? '(' + usd(S[si].btc_equity) + ')' : '' },
+        summary: 'From ' + RK.date(first.date) + ' to ' + RK.date(lastP.date) + ', Momentum Ladder went ' + (all ? RK.pct(ML.return_pct) : e.botRet) + ' and buy-and-hold BTC went ' + (all ? RK.pct(ML.btc_same_period.return_pct) : e.btcRet) + (all ? ': 10,000 USDT became ' + usd(lastP.bot_equity) + ' for the bot and ' + usd(lastP.btc_equity) + ' for BTC.' : '.') + ' Daily values are in the table below.',
+        ddSummary: 'Deepest fall over this period: Momentum Ladder ' + (all ? RK.pct(ML.max_drawdown_pct) : d.botMax) + ', buy-and-hold BTC ' + (all ? RK.pct(ML.btc_same_period.max_drawdown_pct) : d.btcMax) + '.',
+        move: function (ev) { var r = ev.currentTarget.getBoundingClientRect(); var k = Math.round((ev.clientX - r.left) / r.width * (n - 1)); if (k !== hover) set({ hover: k }); },
+        leave: function () { set({ hover: null }); }
+      };
+    }
+
+    var fills = BD.recent_fills_public.map(function (x) {
+      var f2 = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+      return { recv: x.signal_received_utc, filled: x.filled_utc, symbol: x.symbol, weight: x.target_weight_before.toFixed(2) + ' → ' + x.target_weight_after.toFixed(2),
+        side: x.side === 'buy' ? 'Buy' : 'Sell', qty: String(x.quantity), ref: f2(x.reference_open), price: f2(x.fill_price), slip: x.slippage_bps + ' bps', fee: x.fee_usdt.toFixed(2) + ' USDT' };
+    });
+
+    function frame(id, label, note, mobile, o) {
+      var st = Object.assign({ period: 'All', log: false, hover: o.hover == null ? null : o.hover, embed: !!o.embed, share: !!o.share, copied: false }, self.state[id] || {});
+      var set = function (patch) { var n = {}; n[id] = Object.assign({}, st, patch); self.setState(n); };
+      var b = V[o.v || 'ranked'], only = o.only, has = function (k) { return !o.loading && (!only || only.indexOf(k) > -1); };
+      return {
+        id: id, label: label, note: note, w: mobile ? 390 : 1440, mobile: mobile, desktop: !mobile, b: b, loading: !!o.loading,
+        s: { head: has('head'), tiles: has('tiles'), charts: has('charts'), mid: has('mid') && b.realChart, log: has('log') && b.realChart, others: has('others'), footer: !only, daily: !only },
+        g1: mobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))', g2: mobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(6, minmax(0, 1fr))',
+        skelTiles: [96, 96, 96, 72, 72, 72].map(function (h) { return { h: h }; }), skelChart: mobile ? 300 : 460,
+        copyLabel: st.copied ? 'Link copied' : 'Copy link', copy: function () { set({ copied: true }); },
+        embedOpen: st.embed, toggleEmbed: function () { set({ embed: !st.embed }); },
+        shareOpen: st.share, toggleShare: function () { set({ share: !st.share }); },
+        ctrlW: mobile ? '100%' : 'auto', ctrlFlex: mobile ? '1 1 auto' : 'none', phH: mobile ? 220 : 380,
+        periods: ['1M', '3M', 'All'].map(function (p) { var on = st.period === p; return { label: p, on: on, bg: on ? '#121513' : '#FFFFFF', fg: on ? '#FFFFFF' : '#121513', pick: function () { set({ period: p, hover: null }); } }; }),
+        log: st.log, toggleLog: function () { set({ log: !st.log }); },
+        logTrack: st.log ? '#2337C6' : '#FFFFFF', logBd: st.log ? '#2337C6' : '#8C918B', logKnob: st.log ? 18 : 2, logKnobBg: st.log ? '#FFFFFF' : '#6A706B',
+        c: b.realChart ? chart(mobile, st.period, st.log, st.hover, set) : {},
+        fillCards: mobile ? fills.slice(0, 4) : fills, logCount: (mobile ? '1–4' : '1–8') + ' of 189 fills · newest first'
+      };
+    }
+    var months = BD.monthly_returns.map(function (m) {
+      var partial = m.month === '2026-03' || m.month === '2026-10';
+      return { label: RK.month(m.month + '-01'), partial: partial, span: m.month === '2026-03' ? 'from 14 Mar' : 'to 10 Oct', bot: RK.pct(m.bot_pct), btc: RK.pct(m.btc_pct) };
+    });
+    var daily = S.map(function (p) { return { date: p.date, bot: Math.round(p.bot_equity).toLocaleString('en-US'), btc: Math.round(p.btc_equity).toLocaleString('en-US'), bdd: RK.pct(p.bot_drawdown_pct, 2), cdd: RK.pct(p.btc_drawdown_pct, 2) }; }).reverse();
+    return {
+      months: months, fills: fills, daily: daily,
+      groups: [
+        { title: 'Ranked · Momentum Ladder', frames: [
+          frame('bot-desktop', 'Desktop · 1440', 'Full page', false, {}),
+          frame('bot-mobile', 'Mobile · 390', 'Tiles in two columns, period selector above the charts, fills as cards, Share menu', true, {})
+        ] },
+        { title: 'Interactions', frames: [
+          frame('hover-desktop', 'Chart hover + embed badge', 'Hover readout on 15 Aug 2026', false, { hover: 154, embed: true, only: ['head', 'tiles', 'charts'] }),
+          frame('share-mobile', 'Share menu · mobile', '', true, { share: true, only: ['head', 'tiles'] })
+        ] },
+        { title: 'Variants', frames: [
+          frame('prov-desktop', 'Provisional · Funding Watch', 'No rank, no annualized figures', false, { v: 'provisional', only: ['head', 'tiles', 'charts', 'others'] }),
+          frame('prov-mobile', 'Provisional · mobile', '', true, { v: 'provisional', only: ['head', 'tiles', 'charts'] }),
+          frame('ret-desktop', 'Retired · Ladder v1', 'Frozen record, charts stop on 20 Feb 2026', false, { v: 'retired', only: ['head', 'tiles', 'charts', 'others'] }),
+          frame('ret-mobile', 'Retired · mobile', '', true, { v: 'retired', only: ['head', 'tiles', 'charts'] })
+        ] },
+        { title: 'Loading', frames: [
+          frame('load-desktop', 'Loading · desktop', 'Skeleton tiles and charts', false, { loading: true, only: [] }),
+          frame('load-mobile', 'Loading · mobile', '', true, { loading: true, only: [] })
+        ] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

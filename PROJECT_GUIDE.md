@@ -82,7 +82,7 @@ dans requirements.txt ; `python3 tools/project.py setup` les installe dans
 | LICENSE | Licence MIT de tout le dépôt |
 | tools/project.py, tests/ | Commandes communes et batterie de tests |
 | CHANGELOG.md, ROADMAP.md | Notes de version ; points ouverts et décisions du propriétaire |
-| DESIGN_CONTRACT.md, designs/ | Règles de design du site ; fiches de pages, données d'exemple et maquettes |
+| DESIGN_CONTRACT.md, designs/ | Règles de design du site ; fiches de pages, données d'exemple, maquettes Claude Design (.dc.html) et leurs aperçus |
 | .github/ | CI de la batterie (workflows/battery.yml) et modèle de pull request |
 | .claude/ | Hook SessionStart qui lance `setup` dans les sessions Claude Code dans le cloud |
 | docs/templates/ | Fichiers de méthode à adopter plus tard ; voir Faire grandir la méthode |
@@ -183,7 +183,9 @@ ligne ni nombre de tests cité dans un document n'est une cible à préserver.
   que les plages correspondantes. Élargir quand les dépendances ou un doute
   l'exigent.
 - Ne jamais charger dans le contexte les fichiers générés ou très volumineux
-  ([lesquels]). Lire plutôt leur source, ou chercher un nom précis.
+  (designs/support.js, designs/receipts-kit.js, les planches .dc.html et les
+  images de designs/previews/). Lire plutôt leur source, ou chercher un nom
+  précis.
 - Pour un gros fichier de code, le cartographier par ses déclarations de
   premier niveau, puis lire par plages :
 

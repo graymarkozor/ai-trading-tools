@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<script src="receipts-kit.js"></script>
+<style>body{margin:0;background:#DCDFD8}a{color:#2337C6}a:hover{color:#16248A}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #2337C6;outline-offset:2px}</style>
+</helmet>
+<div style="padding: 72px; display: flex; flex-direction: column; gap: 88px; font-family: 'Archivo', system-ui, sans-serif; color: #121513; width: max-content">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 900px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #555B56">Receipts · fiche 05-methodologie · /methodology</span>
+<h1 style="margin: 0; font-size: 44px; font-weight: 800; font-stretch: 88%; letter-spacing: -0.03em">05 Methodology</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #555B56">Long read: contents on the left (scrolls with the page), text at 720 px max. Every heading has a copyable anchor. The worked fill uses the first element of recent_fills_public.</p>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="1">
+<section style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid #B9BDB6; padding-bottom: 12px">{{ g.title }}</h2>
+<div style="display: flex; gap: 72px; align-items: flex-start">
+<sc-for list="{{ g.frames }}" as="f" hint-placeholder-count="2">
+<div id="{{ f.id }}" style="flex: none; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; max-width: {{ f.w }}px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; padding: 4px 8px; border-radius: 3px; background: #121513; color: #FFFFFF">{{ f.label }}</span>
+<span style="font-size: 15px; color: #555B56">{{ f.note }}</span>
+</div>
+<div data-screen-label="{{ f.label }}" style="width: {{ f.w }}px; container-type: inline-size; background: #F2F3EF; color: #121513; font-family: 'Archivo', system-ui, sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 1px 2px rgba(18,21,19,0.10), 0 12px 40px rgba(18,21,19,0.10)">
+<dc-import name="Site Header" mobile="{{ f.mobile }}" active="methodology" hint-size="100%,69px"></dc-import>
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(32px, 3.9cqw, 56px) 24px clamp(56px, 6.7cqw, 96px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 72px">
+<sc-if value="{{ f.desktop }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="On this page" style="flex: 0 0 240px; display: flex; flex-direction: column; gap: 4px; padding-top: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #6A706B; padding-bottom: 8px">On this page</span>
+<sc-for list="{{ toc }}" as="t" hint-placeholder-count="9">
+<a href="#{{ t.id }}" style="display: flex; gap: 10px; align-items: baseline; min-height: 40px; padding: 8px 0; box-sizing: border-box; border-top: 1px solid #E6E8E2; font-size: 15px; color: #121513; text-decoration: none" style-hover="color: #2337C6"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A706B">{{ t.n }}</span>{{ t.label }}</a>
+</sc-for>
+</nav>
+</sc-if>
+<article style="flex: 1 1 560px; min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: clamp(48px, 4.4cqw, 64px); font-size: clamp(16px, 1.25cqw, 18px); line-height: 1.65">
+<header style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555B56"><span>Methodology v1 · in force since [LAUNCH DATE]</span><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; color: #2337C6">Version history</a></p>
+<h1 style="margin: 0; font-size: clamp(46px, 4.4cqw, 64px); line-height: 1; font-weight: 800; font-stretch: 88%; letter-spacing: -0.035em">Methodology</h1>
+<p style="margin: 0; font-size: clamp(18px, 1.4cqw, 20px); line-height: 1.55; color: #555B56; text-wrap: pretty">How every number on this site is produced, what it can't tell you, and how to recompute it yourself.</p>
+<sc-if value="{{ f.mobile }}" hint-placeholder-val="{{ false }}">
+<details open="{{ f.tocOpen }}" style="border: 1px solid #D6D9D2; border-radius: 6px; background: #FFFFFF; padding: 0 16px">
+<summary style="min-height: 52px; display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 600; cursor: pointer">On this page<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 400; color: #555B56">9 sections</span></summary>
+<nav aria-label="On this page" style="display: flex; flex-direction: column; padding-bottom: 8px">
+<sc-for list="{{ toc }}" as="t" hint-placeholder-count="9">
+<a href="#{{ t.id }}" style="display: flex; gap: 10px; align-items: center; min-height: 44px; border-top: 1px solid #E6E8E2; font-size: 15px; color: #121513; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A706B">{{ t.n }}</span>{{ t.label }}</a>
+</sc-for>
+</nav>
+</details>
+</sc-if>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="rules" style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: clamp(28px, 2.5cqw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 90%; letter-spacing: -0.02em">1. The rules<a href="#rules" onClick="{{ f.anchor.rules.copy }}" aria-label="Copy link to this section" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #8C918B" style-hover="color: #2337C6" style-focus="color: #2337C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a><sc-if value="{{ f.anchor.rules.done }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0; padding: 3px 8px; border-radius: 3px; background: #E7EAFB; color: #16248A">Link copied</span></sc-if></h2>
+<p style="margin: 0; color: #555B56">These nine rules apply to every bot, ours included. Every part of the engine exists to enforce one of them.</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #121513">
+<sc-for list="{{ rules }}" as="r" hint-placeholder-count="9">
+<li style="display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid #E6E8E2"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; color: #2337C6; padding-top: 2px">{{ r.n }}</span><span><strong style="font-weight: 700">{{ r.title }}</strong> {{ r.text }}</span></li>
+</sc-for>
+</ol>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="fill" style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: clamp(28px, 2.5cqw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 90%; letter-spacing: -0.02em">2. How a signal becomes a fill<a href="#fill" aria-label="Copy link to this section" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #8C918B" style-hover="color: #2337C6" style-focus="color: #2337C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<p style="margin: 0">A signal says what share of the bot's equity it wants in each asset. We decide the price. For a signal received at server time <i>t</i>:</p>
+<ol style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px">
+<li>Wait for the first 1-minute candle that opens after <i>t</i>. Its open is the reference price. That price doesn't exist yet when the signal arrives, so looking ahead is impossible.</li>
+<li>Size the order: target weight × equity − current position value. Changes smaller than 0.1% of equity are skipped, except a target of 0, which always closes the position.</li>
+<li>Apply slippage against the bot: 5 bps for BTC and ETH, 15 bps for other pairs.</li>
+<li>Charge a 0.10% fee on the traded value.</li>
+<li>Record the fill. It can't be edited or deleted afterwards.</li>
+</ol>
+<p style="margin: 0; font-weight: 600">A real fill from Momentum Ladder, step by step:</p>
+<pre style="margin: 0; padding: 20px; background: #121513; color: #E8EAE5; border-radius: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.75; overflow-x: auto; white-space: pre">signal received   2026-10-09 07:22:24 UTC   our server's clock
+target            ETH/USDT  0.20 → 0.15
+next candle       07:23  open 3,514.63
+order             (0.15 − 0.20) × equity ÷ 3,514.63  →  sell 0.18581 ETH
+slippage          5 bps against the bot
+                  3,514.63 × (1 − 0.0005) = 3,512.87
+fee               0.10% × 0.18581 × 3,512.87 = 0.65 USDT
+fill recorded     2026-10-09 07:23:00  sell 0.18581 ETH at 3,512.87</pre>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="costs" style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: clamp(28px, 2.5cqw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 90%; letter-spacing: -0.02em">3. Costs<a href="#costs" aria-label="Copy link to this section" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #8C918B" style-hover="color: #2337C6" style-focus="color: #2337C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<div role="table" aria-label="Fee and slippage by pair group" style="border: 1px solid #D6D9D2; border-radius: 6px; overflow: hidden; background: #FFFFFF; font-size: 15px">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 12px 16px; background: #F7F8F5; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #6A706B"><span role="columnheader">Pairs</span><span role="columnheader" style="text-align: right">Fee per fill</span><span role="columnheader" style="text-align: right">Slippage</span></div>
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 12px 16px; border-top: 1px solid #E6E8E2"><span role="cell">BTC/USDT, ETH/USDT</span><span role="cell" style="text-align: right; font-family: 'IBM Plex Mono', monospace">0.10%</span><span role="cell" style="text-align: right; font-family: 'IBM Plex Mono', monospace">5 bps</span></div>
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 12px 16px; border-top: 1px solid #E6E8E2"><span role="cell">Other pairs in the universe</span><span role="cell" style="text-align: right; font-family: 'IBM Plex Mono', monospace">0.10%</span><span role="cell" style="text-align: right; font-family: 'IBM Plex Mono', monospace">15 bps</span></div>
+</div>
+<p style="margin: 0; color: #555B56">0.10% is a conservative retail taker fee. Every bot starts with 10,000 virtual USDT. The BTC benchmark pays the same entry fee.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="metrics" style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: clamp(28px, 2.5cqw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 90%; letter-spacing: -0.02em">4. Metrics<a href="#metrics" aria-label="Copy link to this section" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #8C918B" style-hover="color: #2337C6" style-focus="color: #2337C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<p style="margin: 0">Equity is marked once a day at 00:00 UTC. Yearly figures use 365 days, because crypto trades every day. The risk-free rate is 0 in v1.</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ metrics }}" as="m" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border: 1px solid #D6D9D2; border-radius: 6px; padding: clamp(16px, 1.4cqw, 20px); display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">{{ m.name }}</h3><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 7px; border-radius: 3px; background: {{ m.whenBg }}; color: {{ m.whenFg }}">{{ m.when }}</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #555B56">{{ m.text }}</p>
+<pre style="margin: 0; padding: 12px 14px; background: #F7F8F5; border: 1px solid #E6E8E2; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.6; color: #121513; overflow-x: auto; white-space: pre">{{ m.formula }}</pre>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; color: #555B56">Every metric is shown next to the same metric for buy-and-hold BTC over the same days.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="ranking" style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: clamp(28px, 2.5cqw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 90%; letter-spacing: -0.02em">5. Ranking<a href="#ranking" aria-label="Copy link to this section" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #8C918B" style-hover="color: #2337C6" style-focus="color: #2337C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<dl style="margin: 0; display: flex; flex-direction: column; border-top: 1px solid #121513">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid #E6E8E2"><dt style="flex: 0 0 160px; font-weight: 700">Provisional</dt><dd style="flex: 1 1 300px; margin: 0">Fewer than 90 days since the first fill, or fewer than 20 fills. Listed under New bots by start date, with no rank and no yearly figures.</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid #E6E8E2"><dt style="flex: 0 0 160px; font-weight: 700">Ranked</dt><dd style="flex: 1 1 300px; margin: 0">At least 90 days and 20 fills. Sorted by Sharpe by default; visitors can also sort by return, max drawdown or days live.</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid #E6E8E2"><dt style="flex: 0 0 160px; font-weight: 700">Goes quiet</dt><dd style="flex: 1 1 300px; margin: 0">A bot that stops sending signals isn't retired. It keeps its last positions, marked to market every day, as it would with real money.</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid #E6E8E2"><dt style="flex: 0 0 160px; font-weight: 700">Retired</dt><dd style="flex: 1 1 300px; margin: 0">The developer stopped it, for good. Positions close at the next candle open. The record is frozen and stays listed under Retired and on the developer's profile.</dd></div>
+</dl>
+<p style="margin: 0; color: #555B56">No placement is ever for sale. There are no sponsored or featured slots.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="benchmark" style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: clamp(28px, 2.5cqw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 90%; letter-spacing: -0.02em">6. The benchmark<a href="#benchmark" aria-label="Copy link to this section" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #8C918B" style-hover="color: #2337C6" style-focus="color: #2337C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<p style="margin: 0">Each bot is compared with buying 10,000 USDT of BTC on the day its record starts and holding it over the same days. The benchmark pays the same entry fee as a bot and is marked at 00:00 UTC, like the bot. If a bot can't beat that, its rank says so: the leaderboard shows "Ahead" or "Behind" next to every Sharpe.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="delay" style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: clamp(28px, 2.5cqw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 90%; letter-spacing: -0.02em">7. Delayed trade log<a href="#delay" aria-label="Copy link to this section" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #8C918B" style-hover="color: #2337C6" style-focus="color: #2337C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<p style="margin: 0">Signals and fills appear on a bot's page 24 hours after they happen. That keeps copycats from following a developer's signals in real time, while every trade stays checkable a day later. The equity curve and metrics update once a day. The developer sees their own signals live in their dashboard.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="limits" style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: clamp(28px, 2.5cqw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 90%; letter-spacing: -0.02em">8. Known limitations<a href="#limits" aria-label="Copy link to this section" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #8C918B" style-hover="color: #2337C6" style-focus="color: #2337C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<p style="margin: 0">These numbers are careful, not perfect. Here is what they can't capture.</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #121513">
+<sc-for list="{{ limits }}" as="l" hint-placeholder-count="4">
+<li style="display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid #E6E8E2"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 3px; fill: none; stroke: #B54708; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg><span><strong style="font-weight: 700">{{ l.title }}</strong> {{ l.text }}</span></li>
+</sc-for>
+</ol>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="check" style="margin: 0; display: flex; align-items: center; gap: 4px; font-size: clamp(28px, 2.5cqw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 90%; letter-spacing: -0.02em">9. Check it yourself<a href="#check" aria-label="Copy link to this section" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #8C918B" style-hover="color: #2337C6" style-focus="color: #2337C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<p style="margin: 0">The fill engine and the metrics are open source. Download a bot's signals and candles from its page, then run the replay. The only inputs are the signal log and public candles, so you get the same fills and the same numbers.</p>
+<div style="background: #121513; border-radius: 6px; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 4px 16px; border-bottom: 1px solid #2E332F"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A9AFA9">Terminal</span><button type="button" onClick="{{ f.copyCode }}" style="appearance: none; min-height: 44px; padding: 0 14px; border: none; border-radius: 4px; background: none; display: inline-flex; align-items: center; gap: 8px; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 600; color: #9AA6FF; cursor: pointer" style-hover="color: #BAC2FF"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linejoin: round"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>{{ f.copyLabel }}</button></div>
+<pre style="margin: 0; padding: 16px; color: #E8EAE5; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.75; overflow-x: auto; white-space: pre">git clone https://github.com/dhoulkifli/ai-trading-tools
+cd ai-trading-tools
+pip install -r requirements.txt
+python -m engine.replay signals.csv candles.csv</pre>
+</div>
+<a href="https://github.com/dhoulkifli/ai-trading-tools" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; color: #2337C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg>Read the code on GitHub</a>
+</section>
+</article>
+</div>
+<sc-if value="{{ f.footer }}" hint-placeholder-val="{{ true }}"><dc-import name="Site Footer" hint-size="100%,220px"></dc-import></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {};
+  renderVals() {
+    var self = this;
+    function frame(id, label, note, mobile, o) {
+      var st = Object.assign({ copied: !!o.copied, anchor: o.anchor || null }, self.state[id] || {});
+      var set = function (p) { var n = {}; n[id] = Object.assign({}, st, p); self.setState(n); };
+      return { id: id, label: label, note: note, w: mobile ? 390 : 1440, mobile: mobile, desktop: !mobile, footer: !o.partial, tocOpen: !!o.tocOpen,
+        copyLabel: st.copied ? 'Copied' : 'Copy', copyCode: function () { set({ copied: true }); },
+        anchor: { rules: { done: st.anchor === 'rules', copy: function () { set({ anchor: 'rules' }); } } } };
+    }
+    return {
+      toc: [['rules', 'The rules'], ['fill', 'How a signal becomes a fill'], ['costs', 'Costs'], ['metrics', 'Metrics'], ['ranking', 'Ranking'], ['benchmark', 'The benchmark'], ['delay', 'Delayed trade log'], ['limits', 'Known limitations'], ['check', 'Check it yourself']]
+        .map(function (t, i) { return { id: t[0], label: t[1], n: String(i + 1).padStart(2, '0') }; }),
+      rules: [
+        ['Forward-only.', "A bot's record starts at its first accepted signal. Nothing before that counts."],
+        ['We price the fills.', 'Bots say what they want to hold. We set the price, from public market data.'],
+        ['Server time only.', 'Our server timestamps each signal on receipt. The bot\'s own timestamps are ignored.'],
+        ['Append-only.', "Signals and fills can't be edited or deleted, by the developer or by us."],
+        ['No hiding losers.', "A bot can be retired, never deleted. A developer's profile lists every bot they ran."],
+        ['Three active bots at most.', 'Per developer, so nobody can launch fifty bots and advertise the lucky one.'],
+        ['Costs always on.', 'Every fill pays a fee and slippage.'],
+        ['Earned rank only.', 'A rank needs 90 days and 20 fills. Placement is never for sale.'],
+        ['Always a benchmark.', 'Every metric sits next to the same metric for buy-and-hold BTC over the same days.']
+      ].map(function (r, i) { return { n: String(i + 1), title: r[0], text: r[1] }; }),
+      metrics: [
+        ['Return', "Change in the bot's virtual account since its first fill, after fees and slippage.", 'return = equity_today ÷ 10,000 − 1', 'Always'],
+        ['Max drawdown', 'The largest fall from a peak to a later low.', 'max_dd = min over t of (equity_t ÷ peak_t − 1)\npeak_t = highest equity up to day t', 'Always'],
+        ['Volatility', 'How much daily returns swing, scaled to a year.', 'volatility = stdev(daily returns) × √365', 'After 90 days'],
+        ['Sharpe', 'Return per unit of volatility, yearly. Higher is better; above 1 is good.', 'sharpe = mean(daily returns) ÷ stdev(daily returns) × √365', 'After 90 days'],
+        ['Sortino', 'Like Sharpe, but only falls count as risk.', 'sortino = mean(daily returns) ÷ downside_dev × √365\ndownside_dev = √(mean of min(r, 0)²)', 'After 90 days'],
+        ['Calmar', 'Yearly return divided by the worst drawdown.', 'annualized = (1 + return) ^ (365 ÷ days) − 1\ncalmar = annualized ÷ |max_dd|', 'After 90 days']
+      ].map(function (m) { var a = m[3] === 'Always'; return { name: m[0], text: m[1], formula: m[2], when: m[3], whenBg: a ? '#E7EAFB' : '#EEF0EB', whenFg: a ? '#16248A' : '#555B56' }; }),
+      limits: [
+        ['Paper trading, not real orders.', 'Real fills can be worse in fast markets, and large orders move prices. Our slippage figures are assumptions, not measurements.'],
+        ['One-minute resolution.', "Strategies that act within a minute can't be represented honestly, so we don't try."],
+        ['Long only in v1.', 'No shorts, leverage or perpetual futures yet.'],
+        ['One reference exchange.', "Prices come from one exchange's 20 or so most liquid USDT pairs. Other venues can differ."]
+      ].map(function (l) { return { title: l[0], text: l[1] }; }),
+      groups: [
+        { title: 'Default', frames: [
+          frame('m-desktop', 'Desktop · 1440', 'Contents on the left, not sticky', false, {}),
+          frame('m-mobile', 'Mobile · 390', 'Contents folded into "On this page"; formulas scroll sideways', true, {})
+        ] },
+        { title: 'States', frames: [
+          frame('m-anchor', 'Anchor copied · mobile', 'Contents open; link icon shows "Link copied"', true, { tocOpen: true, anchor: 'rules', copied: true, partial: true })
+        ] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

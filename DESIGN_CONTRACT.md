@@ -17,27 +17,32 @@ Adopté le 2026-10-11 depuis docs/templates/DESIGN_CONTRACT.md.
 
 ## Jetons
 
-Thème clair uniquement pour l'instant (thème sombre : ROADMAP.md, R9).
+Thème clair uniquement pour l'instant (thème sombre : ROADMAP.md, R9). La
+colonne « Variable » donne le nom que les maquettes de Claude Design utilisent
+(designs/receipts-kit.js) ; le code du site reprendra ces noms.
 
-| Rôle | Valeur | Usage |
-| --- | --- | --- |
-| Fond | `#F2F3EF` | Fond de page |
-| Surface | `#FFFFFF` | Cartes, tableaux, sections alternées |
-| Surface douce | `#F7F8F5` | En-têtes de tableau, encadrés, survol de ligne |
-| Encre | `#121513` | Texte principal, boutons secondaires, bande sombre |
-| Texte secondaire | `#555B56` | Paragraphes, valeurs de comparaison |
-| Texte tertiaire | `#6A706B` | Légendes, en-têtes de colonnes, axes |
-| Filet | `#D6D9D2` | Bordures de cartes et de sections |
-| Filet léger | `#E6E8E2` | Séparateurs de lignes |
-| Filet pointillé | `#B9BDB6` | Séparateurs du « ticket » (carte de résultat vérifié) |
-| Accent | `#2337C6` | Liens, bouton principal, courbe du bot, onglet actif |
-| Accent survol | `#16248A` | Survol des liens et du bouton principal |
-| Accent doux | `#E7EAFB` | Fond de l'étiquette « Ahead » |
-| Neutre doux | `#EEF0EB` | Fond de l'étiquette « Behind », compteurs |
-| Référence BTC | `#8C918B` | Courbe pointillée du buy-and-hold BTC |
-| Alerte | `#B54708` sur `#FBEFE6` | Signal rejeté, avertissement (thème clair) |
-| Bande sombre | `#121513`, panneau `#1C201D`, filet `#2E332F` | Section développeurs |
-| Sur sombre | texte `#F2F3EF`, secondaire `#A9AFA9`, accent `#9AA6FF`, alerte `#F5A35C` | Section développeurs |
+| Rôle | Valeur | Variable | Usage |
+| --- | --- | --- | --- |
+| Fond | `#F2F3EF` | `--rk-bg` | Fond de page |
+| Surface | `#FFFFFF` | `--rk-surface` | Cartes, tableaux, sections alternées |
+| Surface douce | `#F7F8F5` | `--rk-subtle` | En-têtes de tableau, encadrés, survol de ligne |
+| Encre | `#121513` | `--rk-ink` | Texte principal, boutons secondaires, bande sombre |
+| Texte secondaire | `#555B56` | `--rk-soft` | Paragraphes, valeurs de comparaison |
+| Texte tertiaire | `#6A706B` | `--rk-muted` | Légendes, en-têtes de colonnes, axes |
+| Filet | `#D6D9D2` | `--rk-border` | Bordures de cartes et de sections |
+| Filet léger | `#E6E8E2` | `--rk-line` | Séparateurs de lignes |
+| Filet pointillé | `#B9BDB6` | `--rk-dash` | Séparateurs du « ticket » (carte de résultat vérifié) |
+| Accent | `#2337C6` | `--rk-accent` | Liens, bouton principal, courbe du bot, onglet actif |
+| Accent survol | `#16248A` | `--rk-accent-h` | Survol des liens et du bouton principal |
+| Accent doux | `#E7EAFB` | `--rk-tint` | Fond de l'étiquette « Ahead » |
+| Neutre doux | `#EEF0EB` | `--rk-chip` | Fond de l'étiquette « Behind », compteurs |
+| Référence BTC | `#8C918B` | `--rk-gray` | Courbe pointillée du buy-and-hold BTC |
+| Négatif | `#B42318` | `--rk-neg` | Valeurs négatives (drawdown, coûts), toujours avec le signe moins ; ajouté par les maquettes v1 |
+| Alerte | `#B54708` sur `#FBEFE6`, bord `#EBCBB4` | `--rk-warn`, `--rk-warn-bg`, `--rk-warn-line` | Signal rejeté, avertissement, bandeau système (le bord est ajouté par les maquettes v1) |
+| Bloc de code | `#121513` | `--rk-code` | Fond des blocs de code |
+| Ombre | `rgb(18, 21, 19)` à faible opacité | `--rk-shadow` | Ombre du ticket et des menus |
+| Bande sombre | `#121513`, panneau `#1C201D`, filet `#2E332F` | | Section développeurs |
+| Sur sombre | texte `#F2F3EF`, secondaire `#A9AFA9`, accent `#9AA6FF`, alerte `#F5A35C` | | Section développeurs |
 
 Typographie (Google Fonts) :
 
@@ -119,9 +124,10 @@ de marché en retard (bandeau qui dit depuis quand et pour quelle paire).
 ## Processus
 
 1. Une fiche de designs/ décrit la page ; designs/README.md dit comment
-   l'envoyer à Claude Design.
-2. La maquette reçue est rangée dans designs/, dans un dossier au nom de la
-   fiche (par exemple designs/03-page-bot/).
+   itérer avec Claude Design.
+2. La maquette reçue est rangée à la racine de designs/, sous le nom que lui
+   donne Claude Design (par exemple « 03 Bot Page.dc.html »), avec son aperçu
+   dans designs/previews/.
 3. Le propriétaire valide ; les choix retenus (nouveaux jetons, composants)
    entrent dans ce contrat.
 4. Le code suit la maquette validée ; un écart passe par ROADMAP.md.

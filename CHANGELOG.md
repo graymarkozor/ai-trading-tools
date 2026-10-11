@@ -39,3 +39,11 @@ encore numérotée.
   tourne que dans le cloud.
 - Nouveau : LICENSE (MIT, pour tout le dépôt), signalée dans README.md et
   PROJECT_GUIDE.md ; ferme R1 de ROADMAP.md.
+- Nouveau : maquettes v1 de Claude Design dans designs/ (planches .dc.html des
+  pages 01 à 11, en-tête et pied de page, kit et moteur d'affichage) et leurs
+  aperçus dans designs/previews/ ; designs/README.md les relie aux fiches.
+- DESIGN_CONTRACT.md : noms des variables `--rk-*`, jetons Négatif et bord
+  d'alerte ajoutés par les maquettes ; rangement des maquettes mis à jour.
+- tests/test_method_files.py comprend les liens vers des noms de fichiers
+  avec espaces (`%20` ou `<…>`), ceux des planches de Claude Design.
+- ROADMAP.md : R8 fermée, R14 ouverte (« Receipts » écarté comme nom).

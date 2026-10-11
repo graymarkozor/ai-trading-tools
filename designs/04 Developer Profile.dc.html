@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<script src="receipts-kit.js"></script>
+<style>body{margin:0;background:#DCDFD8}a{color:#2337C6}a:hover{color:#16248A}a:focus-visible,button:focus-visible{outline:2px solid #2337C6;outline-offset:2px}</style>
+</helmet>
+<div style="padding: 72px; display: flex; flex-direction: column; gap: 88px; font-family: 'Archivo', system-ui, sans-serif; color: #121513; width: max-content">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 900px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #555B56">Receipts · fiche 04-profil-developpeur · /developers/kestrel_q</span>
+<h1 style="margin: 0; font-size: 44px; font-weight: 800; font-stretch: 88%; letter-spacing: -0.03em">04 Developer profile</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #555B56">Every bot with a public record, retired ones included, at the same size and weight. Ladder Lab is absent: it has no accepted signal yet.</p>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="1">
+<section style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid #B9BDB6; padding-bottom: 12px">{{ g.title }}</h2>
+<div style="display: flex; gap: 72px; align-items: flex-start">
+<sc-for list="{{ g.frames }}" as="f" hint-placeholder-count="2">
+<div id="{{ f.id }}" style="flex: none; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; max-width: {{ f.w }}px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; padding: 4px 8px; border-radius: 3px; background: #121513; color: #FFFFFF">{{ f.label }}</span>
+<span style="font-size: 15px; color: #555B56">{{ f.note }}</span>
+</div>
+<div data-screen-label="{{ f.label }}" style="width: {{ f.w }}px; container-type: inline-size; background: #F2F3EF; color: #121513; font-family: 'Archivo', system-ui, sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 1px 2px rgba(18,21,19,0.10), 0 12px 40px rgba(18,21,19,0.10)">
+<dc-import name="Site Header" mobile="{{ f.mobile }}" hint-size="100%,69px"></dc-import>
+<main style="max-width: 1200px; margin: 0 auto; padding: clamp(32px, 3.9cqw, 56px) 24px clamp(56px, 6.1cqw, 88px); box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<sc-if value="{{ f.suspended }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border-radius: 6px; background: #FBEFE6; border: 1px solid #EBCBB4; color: #B54708; font-size: 15px; line-height: 1.5; font-weight: 500">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round"><circle cx="12" cy="12" r="9"></circle><path d="M6 18L18 6"></path></svg>This account is suspended. Its records stay public.</div>
+</sc-if>
+<section aria-label="Developer" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: {{ f.idJustify }}; text-align: {{ f.idAlign }}; gap: 20px 24px">
+<span aria-hidden="true" style="flex: none; width: 96px; height: 96px; border-radius: 999px; background: repeating-linear-gradient(135deg, #EEF0EB 0 8px, #E6E8E2 8px 16px); border: 1px solid #D6D9D2; display: inline-flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #6A706B">avatar</span>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: {{ f.idItems }}">
+<h1 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: clamp(32px, 3.3cqw, 48px); font-weight: 600; letter-spacing: -0.02em">{{ f.login }}</h1>
+<p style="margin: 0; font-size: 18px; font-weight: 500">{{ f.name }}</p>
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: {{ f.idJustify }}; gap: 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555B56"><span style="display: inline-flex; align-items: center; min-height: 44px">{{ f.since }}</span><a href="https://github.com/" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600; color: #2337C6">GitHub profile<svg width="15" height="15" viewBox="0 0 24 24" aria-label="(opens GitHub)" role="img" style="fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a></p>
+</div>
+</section>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #D6D9D2; padding-top: 24px; align-items: {{ f.idItems }}; text-align: {{ f.idAlign }}">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 500">{{ f.summary }}</p>
+<p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.55; color: #555B56; text-wrap: pretty">Every bot this developer has run is listed here, including retired ones. Bots can't be deleted once they have a fill.</p>
+</div>
+<sc-if value="{{ f.empty }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px dashed #B9BDB6; border-radius: 6px; padding: 48px 24px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center">
+<p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.5; font-weight: 600; text-wrap: balance">This developer has no bot with a public record yet. A record starts with the bot's first accepted signal.</p>
+</div>
+</sc-if>
+<sc-if value="{{ f.hasBots }}" hint-placeholder-val="{{ true }}">
+<ul aria-label="Bots by this developer, active first" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ bots }}" as="b" hint-placeholder-count="2">
+<li style="position: relative; background: {{ b.bg }}; border: 1px solid #D6D9D2; border-radius: 6px; padding: clamp(16px, 1.7cqw, 24px); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px"><a href="{{ b.href }}" style="font-size: 20px; font-weight: 700; color: #121513; text-decoration: none" style-hover="color: #2337C6; text-decoration: underline" style-after="content: ''; position: absolute; inset: 0">{{ b.name }}</a><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 7px; border-radius: 3px; background: {{ b.tagBg }}; color: {{ b.tagFg }}; border: 1px solid {{ b.tagBd }}">{{ b.tag }}</span></div>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555B56">{{ b.market }} · {{ b.dates }} · {{ b.days }} days · {{ b.fills }} fills</span>
+</div>
+<div style="flex: 2 1 420px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-family: 'IBM Plex Mono', monospace">
+<sc-for list="{{ b.m }}" as="m" hint-placeholder-count="3">
+<span style="display: flex; flex-direction: column; gap: 3px; text-align: {{ f.mAlign }}"><span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #6A706B">{{ m.label }}</span><span style="font-size: 18px; font-weight: 600">{{ m.val }}</span><span style="font-size: 12px; color: #555B56">{{ m.btc }}</span></span>
+</sc-for>
+</div>
+<div style="flex: 0 0 {{ f.sparkW }}">
+<sc-if value="{{ b.hasSpark }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 96 28" preserveAspectRatio="none" aria-hidden="true" style="width: 100%; height: 36px; display: block"><polyline points="{{ b.spark }}" vector-effect="non-scaling-stroke" style="fill: none; stroke: #2337C6; stroke-width: 1.75; stroke-linejoin: round"></polyline></svg></sc-if>
+<sc-if value="{{ b.noSpark }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; justify-content: center; height: 36px; border: 1px dashed #B9BDB6; border-radius: 3px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #6A706B">curve not in sample</span></sc-if>
+</div>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+</main>
+<sc-if value="{{ f.footer }}" hint-placeholder-val="{{ true }}"><dc-import name="Site Footer" hint-size="100%,220px"></dc-import></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    if (!window.RK) { this._h = () => this.forceUpdate(); window.addEventListener('rk-ready', this._h); }
+  }
+  componentWillUnmount() { if (this._h) window.removeEventListener('rk-ready', this._h); }
+  renderVals() {
+    var RK = window.RK;
+    if (!RK) return { groups: [] };
+    var D = RK.D, A = D.signed_in_account, ML = D.ranked_bots[0], LV = D.retired_bots[0], b = ML.btc_same_period;
+    var bots = [
+      { name: ML.name, href: '03%20Bot%20Page.dc.html', bg: '#FFFFFF', tag: 'Ranked · #' + ML.rank_by_sharpe, tagBg: '#2337C6', tagFg: '#FFFFFF', tagBd: '#2337C6',
+        market: ML.market, dates: 'since ' + RK.date(ML.started), days: ML.days_live, fills: ML.fills, hasSpark: true, noSpark: false, spark: RK.spark(ML.slug),
+        m: [{ label: 'Return', val: RK.pct(ML.return_pct), btc: 'BTC ' + RK.pct(b.return_pct) }, { label: 'Max DD', val: RK.pct(ML.max_drawdown_pct), btc: 'BTC ' + RK.pct(b.max_drawdown_pct) }, { label: 'Sharpe', val: RK.num(ML.sharpe), btc: 'BTC ' + RK.num(b.sharpe) }] },
+      { name: LV.name, href: '03%20Bot%20Page.dc.html#retired', bg: '#F7F8F5', tag: 'Retired ' + RK.date(LV.retired_on), tagBg: '#F2F3EF', tagFg: '#555B56', tagBd: '#8C918B',
+        market: LV.market, dates: RK.date(LV.started) + ' → ' + RK.date(LV.retired_on), days: LV.days_live, fills: LV.fills, hasSpark: false, noSpark: true, spark: '',
+        m: [{ label: 'Return', val: RK.pct(LV.return_pct), btc: 'BTC [NOT IN SAMPLE]' }, { label: 'Max DD', val: RK.pct(LV.max_drawdown_pct), btc: 'BTC [NOT IN SAMPLE]' }, { label: 'Sharpe', val: RK.num(LV.sharpe), btc: 'BTC [NOT IN SAMPLE]' }] }
+    ];
+    function frame(id, label, note, mobile, o) {
+      var empty = !!o.empty;
+      return { id: id, label: label, note: note, w: mobile ? 390 : 1440, mobile: mobile, footer: !o.partial,
+        suspended: !!o.suspended, empty: empty, hasBots: !empty,
+        login: empty ? '[github_login]' : A.github_login, name: empty ? '[Display name]' : A.display_name, since: 'Member since ' + (empty ? '[DATE]' : RK.date(A.joined)),
+        summary: empty ? '0 bots with a public record' : '2 bots with a public record · 1 ranked · 1 retired',
+        idJustify: mobile ? 'center' : 'flex-start', idAlign: mobile ? 'center' : 'left', idItems: mobile ? 'center' : 'flex-start',
+        mAlign: mobile ? 'left' : 'right', sparkW: mobile ? '100%' : '140px' };
+    }
+    return {
+      bots: bots,
+      groups: [
+        { title: 'Default', frames: [
+          frame('dev-desktop', 'Desktop · 1440', 'Active first, then retired', false, {}),
+          frame('dev-mobile', 'Mobile · 390', 'Identity centred, bots as stacked cards', true, {})
+        ] },
+        { title: 'States', frames: [
+          frame('empty-desktop', 'No public bot · desktop', '', false, { empty: true, partial: true }),
+          frame('susp-desktop', 'Suspended · desktop', 'Records stay public', false, { suspended: true, partial: true }),
+          frame('susp-mobile', 'Suspended · mobile', '', true, { suspended: true, partial: true })
+        ] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

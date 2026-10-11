@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>body{margin:0;background:#DCDFD8}a{color:#2337C6}a:hover{color:#16248A}a:focus-visible,button:focus-visible{outline:2px solid #2337C6;outline-offset:2px}</style>
+</helmet>
+<div style="padding: 72px; display: flex; flex-direction: column; gap: 88px; font-family: 'Archivo', system-ui, sans-serif; color: #121513; width: max-content">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 900px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #555B56">Receipts · fiche 11-pages-legales · /legal/disclaimer, /legal/terms, /legal/privacy</span>
+<h1 style="margin: 0; font-size: 44px; font-weight: 800; font-stretch: 88%; letter-spacing: -0.03em">11 Legal pages</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #555B56">One reading template for all three. No legal wording is invented: every paragraph is a marked slot. No cookie banner.</p>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="1">
+<section style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid #B9BDB6; padding-bottom: 12px">{{ g.title }}</h2>
+<div style="display: flex; gap: 72px; align-items: flex-start">
+<sc-for list="{{ g.frames }}" as="f" hint-placeholder-count="2">
+<div id="{{ f.id }}" style="flex: none; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; max-width: {{ f.w }}px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; padding: 4px 8px; border-radius: 3px; background: #121513; color: #FFFFFF">{{ f.label }}</span>
+<span style="font-size: 15px; color: #555B56">{{ f.note }}</span>
+</div>
+<div data-screen-label="{{ f.label }}" style="width: {{ f.w }}px; container-type: inline-size; background: #F2F3EF; color: #121513; font-family: 'Archivo', system-ui, sans-serif; box-shadow: 0 1px 2px rgba(18,21,19,0.10), 0 12px 40px rgba(18,21,19,0.10)">
+<dc-import name="Site Header" mobile="{{ f.mobile }}" hint-size="100%,69px"></dc-import>
+<main style="max-width: 768px; margin: 0 auto; padding: clamp(32px, 3.9cqw, 64px) 24px clamp(56px, 6.7cqw, 96px); box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; font-size: clamp(16px, 1.25cqw, 18px); line-height: 1.75">
+<nav aria-label="Legal pages" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ f.pages }}" as="p" hint-placeholder-count="3">
+<a href="{{ p.href }}" aria-current="{{ p.current }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{ p.bd }}; background: {{ p.bg }}; color: {{ p.fg }}; text-decoration: none; font-size: 15px; font-weight: 500; line-height: 1">{{ p.label }}</a>
+</sc-for>
+</nav>
+<header style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-size: clamp(46px, 4.4cqw, 64px); line-height: 1; font-weight: 800; font-stretch: 88%; letter-spacing: -0.035em">{{ f.p.title }}</h1>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555B56">Last updated [DATE]</p>
+</header>
+<sc-if value="{{ f.p.hasSummary }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 20px 24px; border: 1px solid #D6D9D2; border-radius: 6px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #2337C6">In short</span>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.6">
+<li>All results come from paper trading on public market data, with simulated fees and slippage.</li>
+<li>Past results don't predict future returns.</li>
+<li>Nothing here is financial advice, and no bot is an offer to invest.</li>
+<li>We don't manage money and you can't copy trades here.</li>
+</ul>
+</div>
+</sc-if>
+<nav aria-label="On this page" style="display: flex; flex-direction: column; border-top: 1px solid #121513">
+<sc-for list="{{ f.p.sections }}" as="s" hint-placeholder-count="5">
+<a href="#{{ s.id }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid #E6E8E2; font-size: 16px; color: #121513; text-decoration: none" style-hover="color: #2337C6"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A706B">{{ s.n }}</span>{{ s.title }}</a>
+</sc-for>
+</nav>
+<sc-for list="{{ f.p.sections }}" as="s" hint-placeholder-count="5">
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="{{ s.id }}" style="margin: 0; font-size: clamp(24px, 2cqw, 30px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">{{ s.n }}. {{ s.title }}</h2>
+<p style="margin: 0; padding: 14px 16px; border: 1px dashed #B9BDB6; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; color: #555B56">[LEGAL TEXT PENDING]</p>
+</section>
+</sc-for>
+</main>
+<dc-import name="Site Footer" hint-size="100%,220px"></dc-import>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    var mk = function (arr) { return arr.map(function (t, i) { return { n: String(i + 1), title: t, id: t.toLowerCase().replace(/[^a-z]+/g, '-') }; }); };
+    var P = {
+      disclaimer: { title: 'Disclaimer', hasSummary: true, sections: mk(['Paper trading on public data', 'Past results', 'Not financial advice', 'No money managed, no copy trading']) },
+      terms: { title: 'Terms', hasSummary: false, sections: mk(['Accounts', 'Bots and signals', 'Records are permanent', 'Acceptable use', 'Liability', 'Changes']) },
+      privacy: { title: 'Privacy', hasSummary: false, sections: mk(['What we collect', 'What we never collect', 'Where it is stored', 'Your rights', 'Contact']) }
+    };
+    function frame(id, label, note, mobile, key) {
+      return { id: id, label: label, note: note, w: mobile ? 390 : 1440, mobile: mobile, p: P[key],
+        pages: ['disclaimer', 'terms', 'privacy'].map(function (k) { var on = k === key; return { label: P[k].title, href: '#' + k, current: on ? 'page' : undefined, bd: on ? '#121513' : '#D6D9D2', bg: on ? '#121513' : '#FFFFFF', fg: on ? '#FFFFFF' : '#121513' }; }) };
+    }
+    return {
+      groups: [
+        { title: 'Disclaimer · /legal/disclaimer', frames: [frame('disclaimer', 'Desktop · 1440', 'Known points as a plain summary; wording pending', false, 'disclaimer'), frame('disclaimer-m', 'Mobile · 390', '', true, 'disclaimer')] },
+        { title: 'Terms and Privacy', frames: [frame('terms', 'Terms · desktop', 'Section headings only', false, 'terms'), frame('privacy', 'Privacy · desktop', '', false, 'privacy'), frame('privacy-m', 'Privacy · mobile', '', true, 'privacy')] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
