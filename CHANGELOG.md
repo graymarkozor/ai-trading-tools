@@ -56,3 +56,8 @@ encore numérotée.
   d'accueil des maquettes ; R16 ouverte.
 - ROADMAP.md : nouvelle section « Avant la mise en ligne officielle », avec
   R17 (garder privés la spec, les maquettes et le plan commercial).
+- ROADMAP.md : R7, R14, R15 et R16 passent dans « Avant la mise en ligne
+  officielle », sur décision du propriétaire du 2026-10-11.
+- ROADMAP.md : R16 note les réglages faits dans le tableau de bord Vercel
+  (preset « Other », constructions de main ignorées) et qu'il faut retirer la
+  commande d'ignorance avant la mise en ligne.
