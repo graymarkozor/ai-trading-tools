@@ -64,7 +64,7 @@ sont écrites en CSV dans data/output/, et les éventuelles clés API restent
 dans .env ; git ignore les deux. Le README, les guides et les messages des
 scripts sont en anglais. Le futur classement vérifié de bots de trading
 (spécification, maquettes, site) se prépare dans le dépôt privé
-dhoulkifli/ai-trading-tools-private ; son moteur de calcul sera open source ici.
+graymarkozor/ai-trading-tools-private ; son moteur de calcul sera open source ici.
 
 Prérequis : Python 3.9 ou plus récent (le code reste compatible 3.9) et git.
 Node.js et bash ne servent qu'aux suites de tests .js et .sh, qui n'existent

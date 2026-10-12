@@ -19,7 +19,7 @@ More folders (screeners, alerts, backtests, bots) will be added as the project g
 First time? Follow the full guide: [docs/01-setup-mac.md](docs/01-setup-mac.md).
 
 ```bash
-git clone https://github.com/dhoulkifli/ai-trading-tools.git
+git clone https://github.com/graymarkozor/ai-trading-tools.git
 cd ai-trading-tools
 python3 -m venv .venv
 source .venv/bin/activate

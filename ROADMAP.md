@@ -13,7 +13,7 @@ paper trading) est dans README.md, section « Roadmap ».
 
 Les points du site (R3, R4, R7, R9, R14, R15, R16), dont ceux à faire avant
 la mise en ligne officielle, ont été déplacés le 2026-10-11 dans le
-ROADMAP.md du dépôt privé dhoulkifli/ai-trading-tools-private, avec les mêmes
+ROADMAP.md du dépôt privé graymarkozor/ai-trading-tools-private, avec les mêmes
 identifiants. Les nouveaux points de ce dépôt-ci continuent à partir de
 R18.
 
@@ -29,10 +29,10 @@ R18.
 
 | ID | Point | Fermé par |
 | --- | --- | --- |
-| R2 | Séparer la plateforme du classement dans un dépôt privé (modèle « open core » : le moteur reste ouvert ici, le site et l'API sont fermés). | Implémentation le 2026-10-11, à la demande du propriétaire : dépôt privé dhoulkifli/ai-trading-tools-private créé par le propriétaire ; la spec et les maquettes y sont ; le code du site y commencera. Le moteur sera open source ici. |
+| R2 | Séparer la plateforme du classement dans un dépôt privé (modèle « open core » : le moteur reste ouvert ici, le site et l'API sont fermés). | Implémentation le 2026-10-11, à la demande du propriétaire : dépôt privé graymarkozor/ai-trading-tools-private créé par le propriétaire ; la spec et les maquettes y sont ; le code du site y commencera. Le moteur sera open source ici. |
 | R1 | Choisir une licence. README.md parlait d'open source, mais le dépôt n'avait pas de fichier LICENSE. | Décision du propriétaire du 2026-10-11 : licence MIT pour tout le dépôt ; fichier LICENSE ajouté. |
 | R8 | Maquettes du site à faire produire par Claude Design à partir des fiches de designs/. | Implémentation : maquettes v1 des pages 01 à 11 reçues et intégrées dans designs/ le 2026-10-11, à la demande du propriétaire ; jetons reportés dans DESIGN_CONTRACT.md. |
 | R11 | Remplir « Ce projet » dans PROJECT_GUIDE.md. | Implémentation, commit eda5546, demande du propriétaire du 2026-10-11. |
 | R12 | Créer tools/project.py et la batterie de tests. | Implémentation, commit eda5546, demande du propriétaire du 2026-10-11. |
 | R13 | Hook SessionStart, CI, modèle de pull request, ROADMAP.md, docs/templates/, DESIGN_CONTRACT.md et designs/. | Implémentation, fusionnée dans main par 2e3679d (pull request #1), demande du propriétaire du 2026-10-11. |
-| R17 | Garder privés la spec, les maquettes et le plan commercial avant la mise en ligne officielle. | Implémentation le 2026-10-11, à la demande du propriétaire : docs/specs/, designs/, DESIGN_CONTRACT.md et vercel.json retirés de ce dépôt et déplacés dans dhoulkifli/ai-trading-tools-private. Les versions déjà publiées restent lisibles dans l'historique Git de ce dépôt. |
+| R17 | Garder privés la spec, les maquettes et le plan commercial avant la mise en ligne officielle. | Implémentation le 2026-10-11, à la demande du propriétaire : docs/specs/, designs/, DESIGN_CONTRACT.md et vercel.json retirés de ce dépôt et déplacés dans graymarkozor/ai-trading-tools-private. Les versions déjà publiées restent lisibles dans l'historique Git de ce dépôt. |
