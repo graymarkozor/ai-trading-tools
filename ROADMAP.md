@@ -23,6 +23,7 @@ paper trading) est dans README.md, section « Roadmap ».
 | R8 | Maquettes du site à faire produire par Claude Design à partir des fiches de designs/. | Envoyer les fiches (mode d'emploi dans designs/README.md), puis reporter les choix retenus dans DESIGN_CONTRACT.md et ranger les exports dans designs/. |
 | R9 | Thème sombre du site. | Décision du propriétaire : en v1 ou plus tard. La maquette d'accueil n'existe qu'en thème clair. |
 | R10 | Dependabot : requirements.txt (pip) existe déjà, le déclencheur « un gestionnaire de paquets est ajouté » est donc atteint. | Adopter docs/templates/dependabot.yml (pip et GitHub Actions) quand le propriétaire le souhaite. |
+| R15 | Logo et accroche de la page d'accueil pensés pour l'ancien nom de travail « Receipts » : le logo est un ticket avec une coche (designs/00-contexte.md) et le titre d'accueil dit « Trading bots, with receipts. » (designs/01-accueil.md). | Décision du propriétaire : les garder avec le nom MarginBots, ou en demander de nouveaux à Claude Design. Le « ticket » de résultat vérifié (DESIGN_CONTRACT.md) est un élément d'interface, pas le nom : il peut rester dans les deux cas. |
 
 ## Fermés
 
@@ -31,3 +32,4 @@ paper trading) est dans README.md, section « Roadmap ».
 | R11 | Remplir « Ce projet » dans PROJECT_GUIDE.md. | Implémentation, commit eda5546, demande du propriétaire du 2026-10-11. |
 | R12 | Créer tools/project.py et la batterie de tests. | Implémentation, commit eda5546, demande du propriétaire du 2026-10-11. |
 | R13 | Hook SessionStart, CI, modèle de pull request, ROADMAP.md, docs/templates/, DESIGN_CONTRACT.md et designs/. | Implémentation sur la branche claude/dazzling-cray-lqcrvk, demande du propriétaire du 2026-10-11. |
+| R14 | Nom du classement (docs/specs/leaderboard-mvp.md, § 10 « Name and domain »). | Décision du propriétaire du 2026-10-12 : MarginBots, qui remplace le nom de travail « Receipts » ; le propriétaire a acheté le domaine. |

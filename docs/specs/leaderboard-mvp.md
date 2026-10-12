@@ -1,6 +1,6 @@
-# Verified Bot Leaderboard: MVP spec
+# MarginBots: MVP spec
 
-*Status: draft · Last updated: 2026-10-10 · Working name*
+*Status: draft · Last updated: 2026-10-12*
 
 A neutral scoreboard for trading bots, starting with crypto. We don't trust anyone's numbers: we compute them ourselves.
 
@@ -280,7 +280,7 @@ Exchange ──ccxt──▶ candle collector ──▶ candles       │
 | Is 24 hours the right delay for the trade log? Ask beta developers. | User research | No |
 | How many beta developers run shorts or perps? Decides the order of P1 work. | User research | No |
 | Should the web app live in this repo or a separate one? (The engine stays here.) | You | Before Phase 1 |
-| Name and domain. | You | Before public launch |
+| ~~Name and domain.~~ Decided on 2026-10-12: the name is MarginBots, and the owner has bought the domain. | You | Answered |
 
 ## 11. Timeline and phasing
 

@@ -61,9 +61,10 @@ avec la bibliothèque ccxt (MEXC par défaut ; la variable `EXCHANGE` du fichier
 .env en choisit un autre). Il n'y a ni serveur, ni base de données, ni
 hébergement : les données téléchargées sont écrites en CSV dans data/output/,
 et les éventuelles clés API restent dans .env ; git ignore les deux. Le README,
-les guides et les messages des scripts sont en anglais. La spécification d'un
-futur classement vérifié de bots de trading est dans docs/specs/ ; rien n'en
-est encore construit, et ses maquettes se préparent dans designs/.
+les guides et les messages des scripts sont en anglais. La spécification de
+MarginBots, un futur classement vérifié de bots de trading, est dans
+docs/specs/ ; rien n'en est encore construit, et ses maquettes se préparent
+dans designs/.
 
 Prérequis : Python 3.9 ou plus récent (le code reste compatible 3.9) et git.
 Node.js et bash ne servent qu'aux suites de tests .js et .sh, qui n'existent

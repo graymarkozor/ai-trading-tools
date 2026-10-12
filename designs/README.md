@@ -1,8 +1,8 @@
 # designs/ - fiches et maquettes du site
 
 Les fiches de ce dossier décrivent, page par page, le site du classement
-vérifié de bots (nom de travail « Receipts »). Elles servent à faire produire
-les maquettes par Claude Design, puis à ranger ce qui revient. Les règles qui
+vérifié de bots, MarginBots. Elles servent à faire produire les maquettes par
+Claude Design, puis à ranger ce qui revient. Les règles qui
 priment sur toute maquette sont dans [DESIGN_CONTRACT.md](../DESIGN_CONTRACT.md).
 
 Les fiches sont en français ; les textes de l'interface qu'elles citent sont

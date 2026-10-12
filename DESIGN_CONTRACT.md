@@ -1,9 +1,9 @@
 # DESIGN_CONTRACT.md - le contrat de design
 
-Ce que toute interface du site respecte (le classement vérifié de bots,
-nom de travail « Receipts »), que l'écran vienne d'un designer, de Claude
-Design ou d'un agent de code. Le dossier designs/ contient les fiches de pages
-et les maquettes ; ce fichier contient les règles qui priment sur elles.
+Ce que toute interface du site respecte (MarginBots, le classement vérifié
+de bots), que l'écran vienne d'un designer, de Claude Design ou d'un agent de
+code. Le dossier designs/ contient les fiches de pages et les maquettes ; ce
+fichier contient les règles qui priment sur elles.
 Adopté le 2026-10-11 depuis docs/templates/DESIGN_CONTRACT.md.
 
 ## Source de vérité

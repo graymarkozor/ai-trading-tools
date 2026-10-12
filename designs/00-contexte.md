@@ -49,7 +49,7 @@ La confiance est le produit.
 
 En-tête :
 
-- À gauche : le logo (un ticket bleu avec une coche) et « Receipts ».
+- À gauche : le logo (un ticket bleu avec une coche) et « MarginBots ».
 - Au centre : Leaderboard, How it works, Methodology, For developers, Docs.
 - À droite, déconnecté : « Sign in » (lien) et « List your bot » (bouton
   principal).
