@@ -70,3 +70,5 @@ encore numérotée.
 - Le compte GitHub du propriétaire s'appelle désormais graymarkozor : les
   liens vers les deux dépôts (README.md, docs/01-setup-mac.md,
   PROJECT_GUIDE.md, ROADMAP.md) suivent.
+- LICENSE : le titulaire des droits est graymarkozor, le nouveau nom du compte
+  du propriétaire (décision du propriétaire du 2026-10-12).
