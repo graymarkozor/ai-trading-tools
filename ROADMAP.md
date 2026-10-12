@@ -32,4 +32,4 @@ paper trading) est dans README.md, section « Roadmap ».
 | R11 | Remplir « Ce projet » dans PROJECT_GUIDE.md. | Implémentation, commit eda5546, demande du propriétaire du 2026-10-11. |
 | R12 | Créer tools/project.py et la batterie de tests. | Implémentation, commit eda5546, demande du propriétaire du 2026-10-11. |
 | R13 | Hook SessionStart, CI, modèle de pull request, ROADMAP.md, docs/templates/, DESIGN_CONTRACT.md et designs/. | Implémentation sur la branche claude/dazzling-cray-lqcrvk, demande du propriétaire du 2026-10-11. |
-| R14 | Nom du classement (docs/specs/leaderboard-mvp.md, § 10 « Name and domain »). | Décision du propriétaire du 2026-10-12 : MarginBots, qui remplace le nom de travail « Receipts » ; le propriétaire a acheté le domaine. |
+| R14 | Nom du classement (docs/specs/leaderboard-mvp.md, § 10 « Name and domain »). | Décision du propriétaire du 2026-10-12 : MarginBots, qui remplace le nom de travail « Receipts » ; le propriétaire a acheté marginbots.com, et prévoit d'acheter aussi marginbots.app et marginbots.ai. |

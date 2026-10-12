@@ -8,8 +8,8 @@ encore numérotée.
 
 ## Unreleased
 
-- Le classement s'appelle MarginBots (décision du propriétaire du
-  2026-10-12) : le nom de travail « Receipts » est remplacé dans
+- Le classement s'appelle MarginBots, sur marginbots.com (décision du
+  propriétaire du 2026-10-12) : le nom de travail « Receipts » est remplacé dans
   DESIGN_CONTRACT.md, designs/README.md, designs/00-contexte.md,
   docs/specs/leaderboard-mvp.md et PROJECT_GUIDE.md ; ROADMAP.md note la
   décision (R14) et la question du logo et de l'accroche (R15).
