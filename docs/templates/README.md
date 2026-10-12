@@ -18,7 +18,7 @@ Pour adopter un modèle :
 | [VOCABULARY.md](VOCABULARY.md) | D'autres personnes utilisent l'app | racine du dépôt | Les mots des utilisateurs face aux nôtres. |
 | [ERRORS.md](ERRORS.md) | D'autres personnes utilisent l'app | racine du dépôt | Une référence stable par erreur affichée. |
 | [TELEMETRY.md](TELEMETRY.md) | L'app recueille des données d'usage | racine du dépôt | À écrire avant le code qui les recueille. |
-| [DESIGN_CONTRACT.md](DESIGN_CONTRACT.md) | Une refonte graphique, ou l'arrivée d'un designer | racine du dépôt, avec un dossier designs/ | Adopté le 2026-10-11 : voir DESIGN_CONTRACT.md à la racine. |
+| [DESIGN_CONTRACT.md](DESIGN_CONTRACT.md) | Une refonte graphique, ou l'arrivée d'un designer | racine du dépôt, avec un dossier designs/ | Adopté le 2026-10-11 dans le dépôt privé du site. |
 | [security.txt](security.txt) et [test_security_txt.py](test_security_txt.py) | L'app est servie depuis un domaine public | `.well-known/security.txt` du site publié, et `tests/test_security_txt.py` | Ajuster le chemin `SECURITY_TXT` du test si le site sert ses fichiers depuis un autre dossier. |
 | [dependabot.yml](dependabot.yml) | Un gestionnaire de paquets est ajouté | `.github/dependabot.yml` | `setup` installe déjà les dépendances déclarées ; ce fichier ne fait que surveiller leurs mises à jour. |
 | [catch-up.md](catch-up.md) | Plusieurs pull requests d'agents sont ouvertes en même temps | racine du dépôt, ou garder ici et y renvoyer depuis le guide | La procédure du coordinateur pour remettre les branches à jour. |

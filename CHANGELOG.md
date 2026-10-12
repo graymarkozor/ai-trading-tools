@@ -37,3 +37,38 @@ encore numérotée.
 - PROJECT_GUIDE.md : chemins de « Ce projet » et ligne « Interface et
   textes » mis à jour ; la phrase sur le hook SessionStart précise qu'il ne
   tourne que dans le cloud.
+- Nouveau : LICENSE (MIT, pour tout le dépôt), signalée dans README.md et
+  PROJECT_GUIDE.md ; ferme R1 de ROADMAP.md.
+- Nouveau : maquettes v1 de Claude Design dans designs/ (planches .dc.html des
+  pages 01 à 11, en-tête et pied de page, kit et moteur d'affichage) et leurs
+  aperçus dans designs/previews/ ; designs/README.md les relie aux fiches.
+- DESIGN_CONTRACT.md : noms des variables `--rk-*`, jetons Négatif et bord
+  d'alerte ajoutés par les maquettes ; rangement des maquettes mis à jour.
+- tests/test_method_files.py comprend les liens vers des noms de fichiers
+  avec espaces (`%20` ou `<…>`), ceux des planches de Claude Design.
+- ROADMAP.md : R8 fermée, R14 ouverte (« Receipts » écarté comme nom).
+- Nouveau : fiches designs/12 à 16 (drawdowns en argent et en temps,
+  chiffres de trading, points de vigilance, simulation personnelle, alertes
+  de suivi) et les données d'exemple qui vont avec ; renvois depuis les
+  fiches 00, 02, 03 et 05 ; règles 11 et 12 de DESIGN_CONTRACT.md ; R15 ouverte.
+- Nouveau : vercel.json, qui fait servir designs/ en statique par Vercel (le
+  projet cherchait une application Python), et designs/index.html, la page
+  d'accueil des maquettes ; R16 ouverte.
+- ROADMAP.md : nouvelle section « Avant la mise en ligne officielle », avec
+  R17 (garder privés la spec, les maquettes et le plan commercial).
+- ROADMAP.md : R7, R14, R15 et R16 passent dans « Avant la mise en ligne
+  officielle », sur décision du propriétaire du 2026-10-11.
+- ROADMAP.md : R16 note les réglages faits dans le tableau de bord Vercel
+  (preset « Other », constructions de main ignorées) et qu'il faut retirer la
+  commande d'ignorance avant la mise en ligne.
+- Retirés et déplacés dans le dépôt privé graymarkozor/ai-trading-tools-private :
+  docs/specs/, designs/, DESIGN_CONTRACT.md et vercel.json, avec les points
+  du site de ROADMAP.md (R3, R4, R7, R9, R14, R15, R16). R2 et R17 fermées.
+  PROJECT_GUIDE.md et docs/templates/README.md suivent ; le contrôle des
+  maquettes quitte tests/test_method_files.py, puisqu'il n'y a plus de
+  maquettes ici.
+- Le compte GitHub du propriétaire s'appelle désormais graymarkozor : les
+  liens vers les deux dépôts (README.md, docs/01-setup-mac.md,
+  PROJECT_GUIDE.md, ROADMAP.md) suivent.
+- LICENSE : le titulaire des droits est graymarkozor, le nouveau nom du compte
+  du propriétaire (décision du propriétaire du 2026-10-12).

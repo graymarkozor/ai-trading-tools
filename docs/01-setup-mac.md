@@ -7,7 +7,7 @@ This takes about 10 minutes, one time only. Every command goes into the **Termin
 
 ```bash
 cd ~/Documents
-git clone https://github.com/dhoulkifli/ai-trading-tools.git
+git clone https://github.com/graymarkozor/ai-trading-tools.git
 cd ai-trading-tools
 ```
 
