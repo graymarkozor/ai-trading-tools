@@ -23,13 +23,13 @@ R18.
 | --- | --- | --- |
 | R5 | Passages [entre crochets] encore à remplir dans PROJECT_GUIDE.md : domaine dans « À lire avant de modifier », gros fichiers partagés, tailles d'écran de « Vérification », fonction d'échappement de « Registre ». | À remplir quand le site existera. |
 | R6 | Invariant 3 (le code ne sort jamais d'argent) : la permission « retrait » d'une clé API se règle chez l'exchange, et aucun test du dépôt ne la voit. | Piste : quand une clé privée servira, lire ses permissions par l'API de l'exchange au démarrage et refuser une clé qui peut retirer. |
-| R18 | Moteur du classement (spec P0-4 et P0-5 du dépôt privé). Fait le 2026-10-13, à la demande du propriétaire : les fills, l'équité quotidienne, le buy-and-hold BTC et la commande `replay` (engine/, tests/test_engine.py). | Reste : les métriques de la spec 5.4 (rendement, drawdowns, volatilité, Sharpe, Sortino, Calmar), avec leurs exemples calculés à la main ; puis le serveur du dépôt privé fait tourner le moteur. La spec veut ce moteur dans un dépôt public, et ce dépôt est privé : voir S4 du dépôt privé. |
 | R10 | Dependabot : requirements.txt (pip) existe déjà, le déclencheur « un gestionnaire de paquets est ajouté » est donc atteint. | Adopter docs/templates/dependabot.yml (pip et GitHub Actions) quand le propriétaire le souhaite. |
 
 ## Fermés
 
 | ID | Point | Fermé par |
 | --- | --- | --- |
+| R18 | Moteur du classement (spec P0-4 et P0-5 du dépôt privé) : fills, équité quotidienne, buy-and-hold BTC, métriques et commande `replay`. | Implémentation le 2026-10-13, à la demande du propriétaire : engine/ (fills dans la pull request #3, métriques ensuite), tests/test_engine.py et tests/test_metrics.py. Le branchement au serveur se suit dans S2 du dépôt privé ; le caractère public du moteur, dans S4. |
 | R2 | Séparer la plateforme du classement dans un dépôt privé (modèle « open core » : le moteur reste ouvert ici, le site et l'API sont fermés). | Implémentation le 2026-10-11, à la demande du propriétaire : dépôt privé graymarkozor/ai-trading-tools-private créé par le propriétaire ; la spec et les maquettes y sont ; le code du site y commencera. Le moteur sera open source ici. |
 | R1 | Choisir une licence. README.md parlait d'open source, mais le dépôt n'avait pas de fichier LICENSE. | Décision du propriétaire du 2026-10-11 : licence MIT pour tout le dépôt ; fichier LICENSE ajouté. |
 | R8 | Maquettes du site à faire produire par Claude Design à partir des fiches de designs/. | Implémentation : maquettes v1 des pages 01 à 11 reçues et intégrées dans designs/ le 2026-10-11, à la demande du propriétaire ; jetons reportés dans DESIGN_CONTRACT.md. |

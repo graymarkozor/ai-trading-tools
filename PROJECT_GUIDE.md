@@ -79,7 +79,7 @@ dans requirements.txt ; `python3 tools/project.py setup` les installe dans
 | --- | --- |
 | core/exchange.py | Le seul point de connexion à un exchange : `get_exchange()`, public par défaut, privé (clés de .env) sur demande |
 | data/ | Scripts de données de marché : fetch_price.py (prix en direct), fetch_candles.py (historique en CSV dans data/output/) |
-| engine/ | Le moteur de fills du classement : rules.py (frais, slippage, seuils), candles.py, fills.py, replay.py (`python3 -m engine replay`) |
+| engine/ | Le moteur du classement : rules.py (frais, slippage, seuils), candles.py, fills.py, metrics.py (les chiffres d'une page de bot), replay.py (`python3 -m engine replay`) |
 | docs/ | Guides pour débutants (01-setup-mac.md) |
 | .env.example | Modèle des réglages secrets ; sa copie .env n'est jamais commitée |
 | requirements.txt | Dépendances Python |
@@ -127,9 +127,12 @@ nomme le test qui la fait respecter, ou indique qu'il n'en existe pas encore
    chiffre près, quel que soit l'ordre des fichiers ; ses règles (frais de
    0,10 %, slippage de 5 et 15 pb, seuil de 0,1 % de l'équité, 10 000 USDT au
    départ) vivent dans engine/rules.py, et il n'utilise que la bibliothèque
-   standard. Vérifié par tests/test_engine.py, sur des exemples calculés à la
-   main. Pour corriger : ne changer une règle qu'avec la page de méthode du
-   classement et les exemples du test, dans le même commit.
+   standard. Ses métriques (engine/metrics.py) suivent les formules de la
+   page de méthode, et les chiffres annualisés n'apparaissent qu'après 90
+   jours et 20 fills. Vérifié par tests/test_engine.py et
+   tests/test_metrics.py, sur des exemples calculés à la main. Pour corriger :
+   ne changer une règle ou une formule qu'avec la page de méthode du
+   classement et les exemples des tests, dans le même commit.
 
 Exemples de règles qui reviennent souvent : les fichiers générés ne se
 modifient jamais à la main ; les données des utilisateurs survivent aux mises

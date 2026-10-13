@@ -38,7 +38,7 @@ The MarginBots leaderboard prices every bot's signals with the code in `engine/`
 python3 -m engine replay signals.csv candles.csv
 ```
 
-It writes `fills.csv` (every fill, with its price, fee and slippage) and `equity.csv` (the bot's value at each 00:00 UTC, next to buy-and-hold BTC) to `data/output/replay/`. The rules are in [engine/rules.py](engine/rules.py): 10,000 USDT to start, fills at the open of the next 1-minute candle, 5 bps of slippage for BTC and ETH and 15 bps for other pairs, and a 0.10% fee. It needs nothing beyond Python itself.
+It writes `fills.csv` (every fill, with its price, fee and slippage), `equity.csv` (the bot's value at each 00:00 UTC, next to buy-and-hold BTC) and `metrics.json` (return, drawdowns, volatility, Sharpe, Sortino and Calmar, for the bot and for BTC, as in [engine/metrics.py](engine/metrics.py)) to `data/output/replay/`. The rules are in [engine/rules.py](engine/rules.py): 10,000 USDT to start, fills at the open of the next 1-minute candle, 5 bps of slippage for BTC and ETH and 15 bps for other pairs, and a 0.10% fee. It needs nothing beyond Python itself.
 
 `signals.csv` has the columns `signal_id`, `received_at` (server time, UTC) and `targets`, the bot's full target as JSON, for example `{"BTC/USDT": 0.5}`. Candle files have the columns `symbol, open_time, open, high, low, close`; files from `data.fetch_candles` work too, with the pair read from the file name.
 

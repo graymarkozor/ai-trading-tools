@@ -83,3 +83,13 @@ encore numérotée.
   uniquement, calculs en décimal à 28 chiffres. Nouvelle suite
   tests/test_engine.py ; invariant 6 dans PROJECT_GUIDE.md ; l'invariant 3
   couvre aussi engine/ ; README.md (« Replay a bot ») et R18 ouverte.
+- Nouveau : engine/metrics.py, les chiffres d'une page de bot (spec 5.4 et
+  P0-5 du dépôt privé, demande du propriétaire du 2026-10-13) avec les
+  formules de la page de méthode : rendement, drawdown maximal et actuel,
+  nombre de fills, frais et slippage payés, temps investi ; après 90 jours et
+  20 fills seulement, rendement annualisé, volatilité, Sharpe, Sortino et
+  Calmar (écart-type d'échantillon, 365 jours, taux sans risque nul ; un
+  ratio sans diviseur reste vide). Statut Provisional, Ranked ou Retired.
+  `replay` écrit aussi metrics.json, pour le bot et pour le buy-and-hold BTC,
+  qui part désormais du premier fill du bot. Nouvelle suite
+  tests/test_metrics.py ; invariant 6 étendu ; R18 fermée.
