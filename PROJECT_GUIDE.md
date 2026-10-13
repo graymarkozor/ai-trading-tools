@@ -64,7 +64,10 @@ sont écrites en CSV dans data/output/, et les éventuelles clés API restent
 dans .env ; git ignore les deux. Le README, les guides et les messages des
 scripts sont en anglais. Le futur classement vérifié de bots de trading
 (spécification, maquettes, site) se prépare dans le dépôt privé
-graymarkozor/ai-trading-tools-private ; son moteur de calcul sera open source ici.
+graymarkozor/ai-trading-tools-private ; son moteur de calcul est ici, dans
+engine/ : il transforme les signaux d'un bot en fills et en équité
+quotidienne à partir des seules bougies publiques, et n'utilise que la
+bibliothèque standard pour que chacun puisse refaire les calculs.
 
 Prérequis : Python 3.9 ou plus récent (le code reste compatible 3.9) et git.
 Node.js et bash ne servent qu'aux suites de tests .js et .sh, qui n'existent
@@ -76,6 +79,7 @@ dans requirements.txt ; `python3 tools/project.py setup` les installe dans
 | --- | --- |
 | core/exchange.py | Le seul point de connexion à un exchange : `get_exchange()`, public par défaut, privé (clés de .env) sur demande |
 | data/ | Scripts de données de marché : fetch_price.py (prix en direct), fetch_candles.py (historique en CSV dans data/output/) |
+| engine/ | Le moteur de fills du classement : rules.py (frais, slippage, seuils), candles.py, fills.py, replay.py (`python3 -m engine replay`) |
 | docs/ | Guides pour débutants (01-setup-mac.md) |
 | .env.example | Modèle des réglages secrets ; sa copie .env n'est jamais commitée |
 | requirements.txt | Dépendances Python |
@@ -104,8 +108,8 @@ nomme le test qui la fait respecter, ou indique qu'il n'en existe pas encore
    `get_exchange()` sans `private=True`, ou sortir le script de data/ s'il a
    vraiment besoin de clés.
 3. **Le code ne sort jamais d'argent d'un compte.** Aucun appel aux fonctions
-   de retrait ou de transfert de ccxt (`withdraw`, `transfer`) dans core/ et
-   data/. Vérifié par tests/test_invariants.py. La permission « retrait » d'une
+   de retrait ou de transfert de ccxt (`withdraw`, `transfer`) dans core/,
+   data/ et engine/. Vérifié par tests/test_invariants.py. La permission « retrait » d'une
    clé API, toujours désactivée, se règle chez l'exchange : aucun test du dépôt
    ne la voit.
 4. **Les commandes communes n'utilisent que la bibliothèque standard.**
@@ -118,6 +122,14 @@ nomme le test qui la fait respecter, ou indique qu'il n'en existe pas encore
    correspondent à ce que décrit ce guide. Vérifié par
    tests/test_method_files.py. Pour corriger : réparer le lien ou le fichier,
    ou corriger ce guide.
+6. **Le moteur rend toujours les mêmes chiffres.** Les mêmes signaux et les
+   mêmes bougies donnent les mêmes fills et la même équité, au dernier
+   chiffre près, quel que soit l'ordre des fichiers ; ses règles (frais de
+   0,10 %, slippage de 5 et 15 pb, seuil de 0,1 % de l'équité, 10 000 USDT au
+   départ) vivent dans engine/rules.py, et il n'utilise que la bibliothèque
+   standard. Vérifié par tests/test_engine.py, sur des exemples calculés à la
+   main. Pour corriger : ne changer une règle qu'avec la page de méthode du
+   classement et les exemples du test, dans le même commit.
 
 Exemples de règles qui reviennent souvent : les fichiers générés ne se
 modifient jamais à la main ; les données des utilisateurs survivent aux mises

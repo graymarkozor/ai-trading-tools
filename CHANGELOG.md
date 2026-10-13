@@ -72,3 +72,14 @@ encore numérotée.
   PROJECT_GUIDE.md, ROADMAP.md) suivent.
 - LICENSE : le titulaire des droits est graymarkozor, le nouveau nom du compte
   du propriétaire (décision du propriétaire du 2026-10-12).
+- Nouveau : engine/, le moteur de fills du classement MarginBots (spec 5.2 et
+  P0-4 du dépôt privé, demande du propriétaire du 2026-10-13). Un signal se
+  remplit à l'ouverture de la première bougie d'une minute qui s'ouvre après
+  lui ; slippage de 5 pb (BTC, ETH) ou 15 pb, frais de 0,10 %, changements
+  sous 0,1 % de l'équité ignorés, ventes avant achats, jamais d'emprunt ;
+  équité marquée chaque jour à 00:00 UTC, à côté du buy-and-hold BTC. La
+  commande `python3 -m engine replay` refait tout depuis des CSV, et lit
+  aussi les fichiers de data/fetch_candles.py. Bibliothèque standard
+  uniquement, calculs en décimal à 28 chiffres. Nouvelle suite
+  tests/test_engine.py ; invariant 6 dans PROJECT_GUIDE.md ; l'invariant 3
+  couvre aussi engine/ ; README.md (« Replay a bot ») et R18 ouverte.

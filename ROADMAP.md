@@ -23,6 +23,7 @@ R18.
 | --- | --- | --- |
 | R5 | Passages [entre crochets] encore à remplir dans PROJECT_GUIDE.md : domaine dans « À lire avant de modifier », gros fichiers partagés, tailles d'écran de « Vérification », fonction d'échappement de « Registre ». | À remplir quand le site existera. |
 | R6 | Invariant 3 (le code ne sort jamais d'argent) : la permission « retrait » d'une clé API se règle chez l'exchange, et aucun test du dépôt ne la voit. | Piste : quand une clé privée servira, lire ses permissions par l'API de l'exchange au démarrage et refuser une clé qui peut retirer. |
+| R18 | Moteur du classement (spec P0-4 et P0-5 du dépôt privé). Fait le 2026-10-13, à la demande du propriétaire : les fills, l'équité quotidienne, le buy-and-hold BTC et la commande `replay` (engine/, tests/test_engine.py). | Reste : les métriques de la spec 5.4 (rendement, drawdowns, volatilité, Sharpe, Sortino, Calmar), avec leurs exemples calculés à la main ; puis le serveur du dépôt privé fait tourner le moteur. La spec veut ce moteur dans un dépôt public, et ce dépôt est privé : voir S4 du dépôt privé. |
 | R10 | Dependabot : requirements.txt (pip) existe déjà, le déclencheur « un gestionnaire de paquets est ajouté » est donc atteint. | Adopter docs/templates/dependabot.yml (pip et GitHub Actions) quand le propriétaire le souhaite. |
 
 ## Fermés
