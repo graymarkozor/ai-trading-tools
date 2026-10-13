@@ -21,7 +21,7 @@ PASS_TOKEN = "  " + "PASS" + "  "
 FAIL_TOKEN = "  " + "FAIL" + "  "
 
 # Folders holding the trading code. tests/ and tools/ are not trading code.
-CODE_DIRS = ["core", "data"]
+CODE_DIRS = ["core", "data", "engine"]
 # ccxt methods that move money out of an exchange account.
 MONEY_OUT = {"withdraw", "transfer"}
 
