@@ -93,3 +93,17 @@ encore numérotée.
   `replay` écrit aussi metrics.json, pour le bot et pour le buy-and-hold BTC,
   qui part désormais du premier fill du bot. Nouvelle suite
   tests/test_metrics.py ; invariant 6 étendu ; R18 fermée.
+- Nouveau : engine/perps.py, la division Perps du classement (S8 du dépôt
+  privé, feu vert du propriétaire du 2026-10-14) : contrats perpétuels avec
+  ventes à découvert et levier, sur les bougies et les taux de financement
+  publics de Hyperliquid. Quantités signées, exposition brute de 3× au plus,
+  financement chaque heure, liquidation vérifiée sur chaque intervalle entre
+  deux événements (un fill, l'heure), donc au moins une fois par heure, au
+  pire prix atteint par chaque position (marge de maintenance de 5 %) ; la
+  table des bougies sait donner ces extrêmes (candles.py, `extremes`) ;
+  frais de 0,05 % ; repère :
+  1× long BTC-PERP. Les règles spot ne changent pas ; les nouvelles sont
+  dans engine/rules.py. Commande `python3 -m engine replay-perps`. Le temps
+  investi (metrics.py) compte aussi une position courte, sans rien changer
+  au spot. Nouvelle suite tests/test_perps.py ; invariant 6 et README.md
+  (« Replay a Perps bot ») suivent ; R19 fermée.
