@@ -107,3 +107,8 @@ encore numérotée.
   investi (metrics.py) compte aussi une position courte, sans rien changer
   au spot. Nouvelle suite tests/test_perps.py ; invariant 6 et README.md
   (« Replay a Perps bot ») suivent ; R19 fermée.
+- engine/perps.py : un intervalle n'est vérifié pour la liquidation qu'une
+  fois fini (à un fill ou à l'heure). Avant, le dernier intervalle s'arrêtait
+  où s'arrêtaient les données : deux calculs à quelques minutes d'écart
+  pouvaient donner deux liquidations différentes, et le serveur aurait vu un
+  record diverger. L'équité finale reste prise à la fin des données.
