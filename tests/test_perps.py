@@ -177,6 +177,7 @@ def the_benchmark_is_one_x_long_btc_perp_with_funding():
     assert [m.time for m in result.marks] == [T0 + 12 * H]
     assert len(result.payments) == 13 and result.funding_paid == D(-13)   # the short received 1 an hour
     assert result.benchmark[0].equity < result.marks[0].equity
+    assert result.benchmark_final.time == result.final.time == T0 + 13 * H
 
 
 @check

@@ -265,6 +265,7 @@ class PerpsResult:
     pending: list = field(default_factory=list)
     filled_signals: int = 0
     final: Mark | None = None
+    benchmark_final: Mark | None = None                # 1× long BTC-PERP at the same moment
     benchmark_fills: list = field(default_factory=list)
     metrics: Metrics | None = None
     benchmark_metrics: Metrics | None = None
@@ -349,6 +350,8 @@ def replay_perps(signals: list[Signal], candles: CandleBook, funding: FundingBoo
     # Liquidation fills are the bot's own record too.
     result.fills = list(bot.fills)
     result.final = bot.mark(min(cursor, end))
+    if benchmark is not None:
+        result.benchmark_final = benchmark.mark(min(cursor, end))
     result.payments, result.liquidations = bot.payments, bot.liquidations
     with localcontext(rules.DECIMAL_CONTEXT):
         result.funding_paid = sum((p.amount for p in bot.payments), ZERO)
