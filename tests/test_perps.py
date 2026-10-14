@@ -120,7 +120,7 @@ def three_x_long_is_liquidated_when_the_low_crosses_the_line():
     for low, liquidated in ((71, False), (70, True)):
         book = CandleBook(flat("BTC-PERP", 100, lows={hit: low}))
         result = replay_perps([sig(10, {"BTC-PERP": 3})], book, no_funding("BTC-PERP"), until=T0 + 60 * M)
-        assert bool(result.liquidations) == liquidated, (low, result.liquidations)
+        assert bool(result.liquidations) == liquidated, (low, result.liquidations)  # 13:00 ends the stretch
     # At 70: sold 300 at 70 × 0.9995 = 69.965, value 20,989.5, fee 10.49475.
     [buy, sell] = result.fills
     assert (sell.signal_id, sell.time, sell.side, sell.price, sell.value) == ("liquidation", hit, "sell", D("69.965"), D("20989.5"))
@@ -136,6 +136,17 @@ def a_loss_past_the_collateral_wipes_the_bot_out():
     # Sold at 59.97: −20,030.0075 + 17,991 − 8.9955 = −2,048.003, which ends at 0.
     assert result.wiped_out and result.final.equity == 0
     assert [f.signal_id for f in result.fills] == ["s", "liquidation"]  # the later signal can't trade
+
+
+@check
+def a_wiped_out_bot_still_gets_its_metrics():
+    # Wiped out on day one, then marked at 0 every midnight: the days after
+    # 0 return 0, they don't divide by it.
+    hit = T0 + 30 * M
+    book = CandleBook(flat("BTC-PERP", 100, minutes=3 * 1440, lows={hit: 60}))
+    result = replay_perps([sig(10, {"BTC-PERP": 3})], book, no_funding("BTC-PERP", hours=80), until=T0 + 60 * H)
+    assert [m.equity for m in result.marks] == [0, 0, 0]
+    assert result.metrics.total_return == -1 and result.metrics.max_drawdown == -1
 
 
 @check
@@ -164,6 +175,20 @@ def a_stretch_combines_each_positions_worst_price():
     [liquidation] = result.liquidations
     assert (liquidation.time, liquidation.equity) == (high_at, D(-2030))
     assert result.wiped_out and {f.time for f in result.fills if f.signal_id == "liquidation"} == {high_at}
+
+
+@check
+def a_stretch_is_checked_once_it_is_over():
+    # The low that liquidates comes at 12:30. Replayed at 12:45, the stretch
+    # from 12:01 isn't over yet: no liquidation. At 13:05 it is, and the
+    # earlier record is the start of the later one.
+    hit = T0 + 30 * M
+    book = CandleBook(flat("BTC-PERP", 100, minutes=90, lows={hit: 70}))
+    early = replay_perps([sig(10, {"BTC-PERP": 3})], book, no_funding("BTC-PERP"), until=T0 + 45 * M)
+    late = replay_perps([sig(10, {"BTC-PERP": 3})], book, no_funding("BTC-PERP"), until=T0 + 65 * M)
+    assert early.liquidations == [] and [l.time for l in late.liquidations] == [hit]
+    assert late.fills[:len(early.fills)] == early.fills
+    assert early.final.time == T0 + 45 * M   # valued where the data ends all the same
 
 
 @check

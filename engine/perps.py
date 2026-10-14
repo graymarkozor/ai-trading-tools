@@ -12,7 +12,7 @@ The model is the spot one (fills.py) with three additions, all in rules.py:
 2. Funding, every hour on the hour: each position pays quantity × price ×
    the published rate, so a long pays a positive rate and a short receives it.
 3. Liquidation, checked over each stretch between two events (a fill, the
-   hour), so at least once an hour: each position is priced at the worst
+   hour), once the stretch is over, so at least once an hour: each position is priced at the worst
    price it reached in the stretch (the low for a long, the high for a
    short). If equity at those prices is 5% of the positions' value at those
    prices or less, everything closes at those prices, with slippage and
@@ -311,13 +311,17 @@ def replay_perps(signals: list[Signal], candles: CandleBook, funding: FundingBoo
             for engine in engines:
                 engine.pay_funding(m)
 
-    def run_until(limit: datetime) -> None:
+    def run_until(limit: datetime, data_end: bool = False) -> None:
         """Every stretch up to `limit`: liquidation checks, then the mark and
-        funding of each hour on the way."""
+        funding of each hour on the way. When `limit` is only where the data
+        ends (not a fill or an hour), the last stretch isn't over yet: it is
+        checked once it is, so a record never changes as data arrives."""
         nonlocal cursor
         while cursor < limit:
             hour = cursor.replace(minute=0, second=0, microsecond=0) + ONE_HOUR
             stop = min(hour, limit)
+            if data_end and stop < hour:
+                return
             for engine in engines:
                 engine.check_liquidation(cursor, stop)
             cursor = stop
@@ -325,6 +329,7 @@ def replay_perps(signals: list[Signal], candles: CandleBook, funding: FundingBoo
                 at_minute(stop)
 
     following = 0   # the first signal not filled yet
+    reached = end   # where the record stops: the data's end, or what is missing
     try:
         at_minute(start)
         for i, signal in enumerate(ordered):
@@ -343,15 +348,16 @@ def replay_perps(signals: list[Signal], candles: CandleBook, funding: FundingBoo
             if signal.signal_id != "retired" or retired_at is None:
                 result.filled_signals += 1
         if not result.pending:
-            run_until(end)
+            run_until(end, data_end=True)
     except NotReady:
         # Candles or funding not collected yet: the record stops here.
         result.pending = ordered[following:]
+        reached = min(cursor, end)
     # Liquidation fills are the bot's own record too.
     result.fills = list(bot.fills)
-    result.final = bot.mark(min(cursor, end))
+    result.final = bot.mark(reached)
     if benchmark is not None:
-        result.benchmark_final = benchmark.mark(min(cursor, end))
+        result.benchmark_final = benchmark.mark(reached)
     result.payments, result.liquidations = bot.payments, bot.liquidations
     with localcontext(rules.DECIMAL_CONTEXT):
         result.funding_paid = sum((p.amount for p in bot.payments), ZERO)

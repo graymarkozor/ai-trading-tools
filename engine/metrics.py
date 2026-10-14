@@ -59,7 +59,9 @@ class Metrics:
 
 
 def daily_returns(values: list[Decimal]) -> list[Decimal]:
-    return [values[i] / values[i - 1] - 1 for i in range(1, len(values))]
+    """A day after equity reached 0 (a Perps bot wiped out, engine/perps.py)
+    changes nothing: its return is 0."""
+    return [values[i] / values[i - 1] - 1 if values[i - 1] else ZERO for i in range(1, len(values))]
 
 
 def drawdowns(values: list[Decimal]) -> list[Decimal]:

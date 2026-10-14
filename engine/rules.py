@@ -58,7 +58,8 @@ PERPS_MAJORS = frozenset({"BTC-PERP", "ETH-PERP"})
 MAX_LEVERAGE = Decimal("3")
 
 # Liquidation. Over each stretch of time between two events (a fill, the
-# hour), at most an hour long, every position is priced at the worst price it
+# hour), at most an hour long and checked once it is over (so the record is
+# the same whenever it is computed), every position is priced at the worst price it
 # reached in that stretch: its low for a long, its high for a short. If the
 # bot's equity at those prices is 5% of its positions' value at those prices
 # or less, everything closes at those prices, with slippage and fees, at the
