@@ -42,6 +42,16 @@ It writes `fills.csv` (every fill, with its price, fee and slippage), `equity.cs
 
 `signals.csv` has the columns `signal_id`, `received_at` (server time, UTC) and `targets`, the bot's full target as JSON, for example `{"BTC/USDT": 0.5}`. Candle files have the columns `symbol, open_time, open, high, low, close`; files from `data.fetch_candles` work too, with the pair read from the file name.
 
+
+## Replay a Perps bot
+
+The leaderboard's Perps division lets a bot go short and use leverage on perpetual futures, priced with Hyperliquid's public candles and hourly funding rates. Its signals use weights from −3 to 3 (the absolute values add up to 3 at most) on pairs written like `BTC-PERP`:
+
+```bash
+python3 -m engine replay-perps signals.csv candles.csv --funding funding.csv
+```
+
+`funding.csv` has the columns `symbol, time, rate`, one row per pair and hour. Besides `fills.csv`, `equity.csv` and `metrics.json` (next to a 1× long BTC-PERP), it writes `funding.csv` with every funding payment. The rules are in [engine/rules.py](engine/rules.py) and [engine/perps.py](engine/perps.py): a 0.05% fee, the same slippage as spot, funding every hour on the hour, and liquidation when equity at the worst price of a minute falls to 5% of the positions' value.
 ## Safety rules for this repo
 
 1. **Public data first.** Every tool works without API keys unless it truly needs them.
@@ -56,6 +66,7 @@ It writes `fills.csv` (every fill, with its price, fee and slippage), `equity.cs
 - [ ] Market screener
 - [ ] Telegram alerts
 - [x] Fill engine: replay signals over candles, with fees and slippage
+- [x] Perps engine: shorts, leverage, hourly funding and liquidation
 - [ ] Backtesting
 - [ ] Paper-trading bot
 

@@ -39,3 +39,35 @@ DECIMAL_CONTEXT = Context(prec=28, rounding=ROUND_HALF_EVEN)
 
 def slippage(symbol: str) -> Decimal:
     return SLIPPAGE_MAJOR if symbol in MAJORS else SLIPPAGE_OTHER
+
+
+# -- The Perps division: perpetual futures (engine/perps.py) ---------------------
+# A Perps bot may go short and use leverage. It has its own leaderboard and
+# never mixes with the spot one. Pairs are written "BTC-PERP"; the prices and
+# funding rates are Hyperliquid's, public.
+
+# Fee on the traded value of every fill: 0.05%, a little above Hyperliquid's
+# base taker fee (0.045%).
+PERPS_FEE_RATE = Decimal("0.0005")
+
+# Slippage against the bot, as for spot: 5 bps for BTC and ETH, 15 for the rest.
+PERPS_MAJORS = frozenset({"BTC-PERP", "ETH-PERP"})
+
+# Gross exposure, the sum of |weight| over the pairs, is at most 3 times the
+# bot's equity. A target above that shrinks, every weight alike, down to 3.
+MAX_LEVERAGE = Decimal("3")
+
+# Liquidation. Each minute, every position is priced at the worst price of
+# that minute for it: its low for a long, its high for a short. If the bot's
+# equity at those prices is 5% of its positions' value at those prices or
+# less, everything closes at those prices, with slippage and fees. Equity
+# below 0 ends at 0: the bot is wiped out and can't trade again.
+MAINTENANCE_MARGIN = Decimal("0.05")
+
+# Funding: every hour on the hour, each open position pays
+# quantity × price × rate (a long pays a positive rate, a short receives it),
+# at the rate the exchange published for that hour and the open of that minute.
+
+
+def perps_slippage(symbol: str) -> Decimal:
+    return SLIPPAGE_MAJOR if symbol in PERPS_MAJORS else SLIPPAGE_OTHER

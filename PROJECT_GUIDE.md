@@ -79,7 +79,7 @@ dans requirements.txt ; `python3 tools/project.py setup` les installe dans
 | --- | --- |
 | core/exchange.py | Le seul point de connexion à un exchange : `get_exchange()`, public par défaut, privé (clés de .env) sur demande |
 | data/ | Scripts de données de marché : fetch_price.py (prix en direct), fetch_candles.py (historique en CSV dans data/output/) |
-| engine/ | Le moteur du classement : rules.py (frais, slippage, seuils), candles.py, fills.py, metrics.py (les chiffres d'une page de bot), replay.py (`python3 -m engine replay`) |
+| engine/ | Le moteur du classement : rules.py (frais, slippage, seuils), candles.py, fills.py, metrics.py (les chiffres d'une page de bot), replay.py (`python3 -m engine replay`), perps.py (la division Perps : découvert, levier, financement, liquidation ; `python3 -m engine replay-perps`) |
 | docs/ | Guides pour débutants (01-setup-mac.md) |
 | .env.example | Modèle des réglages secrets ; sa copie .env n'est jamais commitée |
 | requirements.txt | Dépendances Python |
@@ -129,8 +129,11 @@ nomme le test qui la fait respecter, ou indique qu'il n'en existe pas encore
    départ) vivent dans engine/rules.py, et il n'utilise que la bibliothèque
    standard. Ses métriques (engine/metrics.py) suivent les formules de la
    page de méthode, et les chiffres annualisés n'apparaissent qu'après 90
-   jours et 20 fills. Vérifié par tests/test_engine.py et
-   tests/test_metrics.py, sur des exemples calculés à la main. Pour corriger :
+   jours et 20 fills. La division Perps (engine/perps.py) a ses propres
+   règles dans rules.py (frais de 0,05 %, 3× d'exposition brute, marge de
+   maintenance de 5 %, financement horaire) et ne change rien au spot.
+   Vérifié par tests/test_engine.py, tests/test_metrics.py et
+   tests/test_perps.py, sur des exemples calculés à la main. Pour corriger :
    ne changer une règle ou une formule qu'avec la page de méthode du
    classement et les exemples des tests, dans le même commit.
 

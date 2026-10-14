@@ -96,7 +96,7 @@ def elapsed_days(start: datetime, end: datetime) -> Decimal:
 
 def time_in_market(fills: list[Fill], start: datetime, end: datetime) -> Decimal:
     """The share of [start, end] during which the bot held at least one pair,
-    rebuilt from its fills alone."""
+    long or short (engine/perps.py), rebuilt from its fills alone."""
     total = elapsed_days(start, end)
     if total <= 0:
         return ZERO
@@ -106,10 +106,9 @@ def time_in_market(fills: list[Fill], start: datetime, end: datetime) -> Decimal
     for fill in sorted(fills, key=lambda f: f.time):
         if fill.time > end:
             break
-        before = any(q > 0 for q in held.values())
-        quantity = held.get(fill.symbol, ZERO) + (fill.quantity if fill.side == "buy" else -fill.quantity)
-        held[fill.symbol] = quantity if quantity > 0 else ZERO
-        after = any(q > 0 for q in held.values())
+        before = any(q != 0 for q in held.values())
+        held[fill.symbol] = held.get(fill.symbol, ZERO) + (fill.quantity if fill.side == "buy" else -fill.quantity)
+        after = any(q != 0 for q in held.values())
         if not before and after:
             since = max(fill.time, start)
         elif before and not after and since is not None:
