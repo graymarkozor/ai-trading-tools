@@ -97,8 +97,11 @@ encore numérotée.
   privé, feu vert du propriétaire du 2026-10-14) : contrats perpétuels avec
   ventes à découvert et levier, sur les bougies et les taux de financement
   publics de Hyperliquid. Quantités signées, exposition brute de 3× au plus,
-  financement chaque heure, liquidation vérifiée chaque minute au pire prix
-  de la minute (marge de maintenance de 5 %), frais de 0,05 % ; repère :
+  financement chaque heure, liquidation vérifiée sur chaque intervalle entre
+  deux événements (un fill, l'heure), donc au moins une fois par heure, au
+  pire prix atteint par chaque position (marge de maintenance de 5 %) ; la
+  table des bougies sait donner ces extrêmes (candles.py, `extremes`) ;
+  frais de 0,05 % ; repère :
   1× long BTC-PERP. Les règles spot ne changent pas ; les nouvelles sont
   dans engine/rules.py. Commande `python3 -m engine replay-perps`. Le temps
   investi (metrics.py) compte aussi une position courte, sans rien changer

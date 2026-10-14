@@ -7,7 +7,9 @@ answered about them, and CandleBook answers them from a list in memory:
 
   - the first candle of a pair that opens at or after a time (fills);
   - the price of a pair at a time (valuing what a bot holds);
-  - whether the data has reached a time yet (a fill must wait for it).
+  - whether the data has reached a time yet (a fill must wait for it);
+  - the lowest and highest price of a pair over a stretch (perps.py's
+    liquidation check).
 
 The leaderboard's server answers the same three questions from its
 database; any object with these methods works with the engine.
@@ -65,6 +67,19 @@ class CandleBook:
             return candle.open
         before = self.last_before(symbol, when)
         return before.close if before is not None else None
+
+    def extremes(self, symbol: str, start: datetime, end: datetime):
+        """The lowest low and highest high of the candles in [start, end), each
+        with the open time of the first candle that reached it:
+        ((low, low_time), (high, high_time)), or None without a candle."""
+        times = self._times.get(symbol, [])
+        i, j = bisect.bisect_left(times, start), bisect.bisect_left(times, end)
+        if i >= j:
+            return None
+        span = self._candles[symbol][i:j]
+        low = min(span, key=lambda c: (c.low, c.open_time))
+        high = min(span, key=lambda c: (-c.high, c.open_time))
+        return (low.low, low.open_time), (high.high, high.open_time)
 
     def has_data_at(self, symbol: str, when: datetime) -> bool:
         """True once a candle at or after `when` exists: the data has reached

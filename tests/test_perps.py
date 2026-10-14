@@ -151,15 +151,31 @@ def a_short_is_liquidated_on_the_high():
 
 
 @check
+def a_stretch_combines_each_positions_worst_price():
+    # Long 150 BTC-PERP and short 1,500 ETH-PERP: cash 9,970 (see above).
+    # BTC's low of 60 (minute 10) or ETH's high of 14 (minute 40) alone leaves
+    # equity of 3,970, above the margin; within one stretch they combine:
+    # 9,970 + 150 × 60 − 1,500 × 14 = −2,030. The liquidation is dated minute 40.
+    low_at, high_at = T0 + 10 * M, T0 + 40 * M
+    book = CandleBook(flat("BTC-PERP", 100, lows={low_at: 60}) + flat("ETH-PERP", 10, highs={high_at: 14}))
+    assert book.extremes("BTC-PERP", T0, T0 + H) == ((D(60), low_at), (D(100), T0))
+    result = replay_perps([sig(10, {"BTC-PERP": "1.5", "ETH-PERP": "-1.5"})], book,
+                          no_funding("BTC-PERP", "ETH-PERP"), until=T0 + 60 * M)
+    [liquidation] = result.liquidations
+    assert (liquidation.time, liquidation.equity) == (high_at, D(-2030))
+    assert result.wiped_out and {f.time for f in result.fills if f.signal_id == "liquidation"} == {high_at}
+
+
+@check
 def the_benchmark_is_one_x_long_btc_perp_with_funding():
     book = CandleBook(flat("BTC-PERP", 100, minutes=26 * 60) + flat("ETH-PERP", 10, minutes=26 * 60))
     funding = FundingBook((s, T0 - 5 * H + i * H, D("0.0001")) for s in ("BTC-PERP", "ETH-PERP") for i in range(40))
     result = replay_perps([sig(10, {"ETH-PERP": -1})], book, funding, until=T0 + 13 * H)
     [bench] = result.benchmark_fills
     assert (bench.symbol, bench.side, bench.quantity) == ("BTC-PERP", "buy", D(100))
-    # 00:00 UTC comes 12 hours after T0: one mark for each. Funding at 13:00 … 00:00 is 12 hours.
+    # 00:00 UTC comes 12 hours after T0: one mark for each. Funding from 13:00 to 01:00 is 13 hours.
     assert [m.time for m in result.marks] == [T0 + 12 * H]
-    assert len(result.payments) == 12 and result.funding_paid == D(-12)   # the short received 1 an hour
+    assert len(result.payments) == 13 and result.funding_paid == D(-13)   # the short received 1 an hour
     assert result.benchmark[0].equity < result.marks[0].equity
 
 

@@ -57,11 +57,13 @@ PERPS_MAJORS = frozenset({"BTC-PERP", "ETH-PERP"})
 # bot's equity. A target above that shrinks, every weight alike, down to 3.
 MAX_LEVERAGE = Decimal("3")
 
-# Liquidation. Each minute, every position is priced at the worst price of
-# that minute for it: its low for a long, its high for a short. If the bot's
-# equity at those prices is 5% of its positions' value at those prices or
-# less, everything closes at those prices, with slippage and fees. Equity
-# below 0 ends at 0: the bot is wiped out and can't trade again.
+# Liquidation. Over each stretch of time between two events (a fill, the
+# hour), at most an hour long, every position is priced at the worst price it
+# reached in that stretch: its low for a long, its high for a short. If the
+# bot's equity at those prices is 5% of its positions' value at those prices
+# or less, everything closes at those prices, with slippage and fees, at the
+# minute the last of them was reached. Equity below 0 ends at 0: the bot is
+# wiped out and can't trade again.
 MAINTENANCE_MARGIN = Decimal("0.05")
 
 # Funding: every hour on the hour, each open position pays

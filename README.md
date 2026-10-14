@@ -51,7 +51,7 @@ The leaderboard's Perps division lets a bot go short and use leverage on perpetu
 python3 -m engine replay-perps signals.csv candles.csv --funding funding.csv
 ```
 
-`funding.csv` has the columns `symbol, time, rate`, one row per pair and hour. Besides `fills.csv`, `equity.csv` and `metrics.json` (next to a 1× long BTC-PERP), it writes `funding.csv` with every funding payment. The rules are in [engine/rules.py](engine/rules.py) and [engine/perps.py](engine/perps.py): a 0.05% fee, the same slippage as spot, funding every hour on the hour, and liquidation when equity at the worst price of a minute falls to 5% of the positions' value.
+`funding.csv` has the columns `symbol, time, rate`, one row per pair and hour. Besides `fills.csv`, `equity.csv` and `metrics.json` (next to a 1× long BTC-PERP), it writes `funding.csv` with every funding payment. The rules are in [engine/rules.py](engine/rules.py) and [engine/perps.py](engine/perps.py): a 0.05% fee, the same slippage as spot, funding every hour on the hour, and liquidation when equity, with each position at the worst price it reached since the last fill or hour, falls to 5% of the positions' value (checked at least once an hour).
 ## Safety rules for this repo
 
 1. **Public data first.** Every tool works without API keys unless it truly needs them.

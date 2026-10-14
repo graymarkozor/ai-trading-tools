@@ -11,19 +11,21 @@ The model is the spot one (fills.py) with three additions, all in rules.py:
    the profit and loss of a long and of a short alike.
 2. Funding, every hour on the hour: each position pays quantity × price ×
    the published rate, so a long pays a positive rate and a short receives it.
-3. Liquidation, checked every minute: each position is priced at the worst
-   price of the minute for it (the low for a long, the high for a short). If
-   equity at those prices is 5% of the positions' value at those prices or
-   less, everything closes at those prices, with slippage and fees. Equity
-   below 0 ends at 0: the bot is wiped out.
+3. Liquidation, checked over each stretch between two events (a fill, the
+   hour), so at least once an hour: each position is priced at the worst
+   price it reached in the stretch (the low for a long, the high for a
+   short). If equity at those prices is 5% of the positions' value at those
+   prices or less, everything closes at those prices, with slippage and
+   fees, at the minute the last of them was reached. Equity below 0 ends at
+   0: the bot is wiped out.
 
 Signals fill as in fills.py: at the open of the first minute after they
 arrive, with slippage against the bot and a fee (0.05%). Changes under 0.1%
 of equity are skipped; a target of 0 always closes the position.
 
-Order within one minute: the 00:00 UTC mark (prices before the minute), the
-hour's funding (at the minute's open), the signal's fills (at the open),
-then the liquidation check over the minute's high and low.
+At a minute where several things happen: the 00:00 UTC mark (prices before
+the minute), the hour's funding (at the minute's open), then the signal's
+fills (at the open). The stretch that starts there includes that minute.
 
 Funding rates come from a CSV of symbol, time, rate (one row per pair and
 hour). A rate missing while later ones exist counts as 0; a rate the data
@@ -61,8 +63,8 @@ class FundingPayment:
 
 @dataclass(frozen=True)
 class Liquidation:
-    time: datetime         # the minute
-    equity: Decimal        # at the minute's worst prices, before closing
+    time: datetime         # the minute the last of the worst prices was reached
+    equity: Decimal        # at the stretch's worst prices, before closing
     maintenance: Decimal   # 5% of the positions' value at those prices
 
 
@@ -108,7 +110,7 @@ def capped(targets: dict) -> dict:
 
 
 class PerpsEngine:
-    """One Perps bot's account, moved forward minute by minute."""
+    """One Perps bot's account, moved forward stretch by stretch."""
 
     def __init__(self, candles: CandleBook, funding: FundingBook, start_cash: Decimal = rules.START_CASH):
         self.candles = candles
@@ -148,7 +150,7 @@ class PerpsEngine:
                 prices[symbol] = candle.close
             return Mark(when, self.equity_at(when, prices), self.cash, dict(sorted(self.positions.items())))
 
-    # -- one minute -----------------------------------------------------------
+    # -- funding and liquidation ---------------------------------------------
 
     def pay_funding(self, hour: datetime) -> None:
         with localcontext(rules.DECIMAL_CONTEXT):
@@ -159,23 +161,28 @@ class PerpsEngine:
                 self.cash -= amount
                 self.payments.append(FundingPayment(hour, symbol, quantity, price, rate, amount))
 
-    def check_liquidation(self, minute: datetime) -> list[Fill]:
-        if not self.positions:
+    def check_liquidation(self, start: datetime, end: datetime) -> list[Fill]:
+        """Liquidate if the worst prices of [start, end) bring equity down to
+        the maintenance margin."""
+        if not self.positions or start >= end:
             return []
         with localcontext(rules.DECIMAL_CONTEXT):
-            worst = {}
+            worst, when = {}, []
             for symbol, quantity in self.positions.items():
-                candle = self.candles.first_at_or_after(symbol, minute)
-                if candle is not None and candle.open_time == minute:
-                    worst[symbol] = candle.low if quantity > 0 else candle.high
-                else:  # no trade that minute: the last close
-                    worst[symbol] = self._price(symbol, minute)
+                found = self.candles.extremes(symbol, start, end)
+                if found is None:  # no trade in the stretch: the last price
+                    worst[symbol] = self._price(symbol, start)
+                    continue
+                (low, low_time), (high, high_time) = found
+                worst[symbol], at = (low, low_time) if quantity > 0 else (high, high_time)
+                when.append(at)
             equity = self.cash + sum((q * worst[s] for s, q in self.positions.items()), ZERO)
             maintenance = rules.MAINTENANCE_MARGIN * sum((abs(q) * worst[s] for s, q in self.positions.items()), ZERO)
             if equity > maintenance:
                 return []
-            self.liquidations.append(Liquidation(minute, equity, maintenance))
-            fills = [self._trade("liquidation", minute, symbol, worst[symbol], -quantity)
+            at = max(when) if when else start
+            self.liquidations.append(Liquidation(at, equity, maintenance))
+            fills = [self._trade("liquidation", at, symbol, worst[symbol], -quantity)
                      for symbol, quantity in sorted(self.positions.items())]
             if self.cash <= 0:
                 self.cash = ZERO
@@ -270,8 +277,8 @@ class PerpsResult:
 
 def replay_perps(signals: list[Signal], candles: CandleBook, funding: FundingBook,
                  until: datetime | None = None, retired_at: datetime | None = None) -> PerpsResult:
-    """Fill every signal in order, minute by minute: marks at 00:00 UTC,
-    funding on the hour, liquidation checks every minute, up to `until` (by
+    """Fill every signal in order: marks at 00:00 UTC, funding on the hour,
+    liquidation checks over every stretch between fills and hours, up to `until` (by
     default, when the last candle closes). The benchmark is 1× long BTC-PERP
     from the bot's first fill, with the same fees and funding. A signal whose
     candles or funding are missing stops the replay there."""
@@ -291,9 +298,10 @@ def replay_perps(signals: list[Signal], candles: CandleBook, funding: FundingBoo
     benchmark: PerpsEngine | None = None
     start = fill_minute(ordered[0].received_at)
     midnights = set(midnights_after(start, end))
-    minute = start
+    cursor = start   # where the current stretch began
 
-    def before(m: datetime) -> None:
+    def at_minute(m: datetime) -> None:
+        """The mark and the funding due at minute m, before any fill."""
         if m in midnights:
             result.marks.append(bot.mark(m))
             if benchmark is not None:
@@ -302,42 +310,34 @@ def replay_perps(signals: list[Signal], candles: CandleBook, funding: FundingBoo
             for engine in engines:
                 engine.pay_funding(m)
 
-    def during(m: datetime) -> None:
-        for engine in engines:
-            engine.check_liquidation(m)
-
     def run_until(limit: datetime) -> None:
-        nonlocal minute
-        while minute < limit:
-            if not any(e.positions for e in engines):
-                # Nothing held: no funding, no liquidation; only the marks.
-                for m in sorted(x for x in midnights if minute <= x < limit):
-                    before(m)
-                minute = limit
-                break
-            before(minute)
-            during(minute)
-            minute += rules.ONE_MINUTE
+        """Every stretch up to `limit`: liquidation checks, then the mark and
+        funding of each hour on the way."""
+        nonlocal cursor
+        while cursor < limit:
+            hour = cursor.replace(minute=0, second=0, microsecond=0) + ONE_HOUR
+            stop = min(hour, limit)
+            for engine in engines:
+                engine.check_liquidation(cursor, stop)
+            cursor = stop
+            if stop == hour:
+                at_minute(stop)
 
     following = 0   # the first signal not filled yet
     try:
+        at_minute(start)
         for i, signal in enumerate(ordered):
             at = fill_minute(signal.received_at)
             if at >= end:
                 result.pending = ordered[i:]
                 break
-            if at >= minute:
-                run_until(at)
-                before(at)
+            run_until(at)
             fills = bot.apply(signal)
             if fills and benchmark is None and candles.has_data_at(BENCHMARK_SYMBOL, at):
                 benchmark = PerpsEngine(candles, funding)
                 engines.append(benchmark)
                 result.benchmark_fills = benchmark.apply(
                     Signal("benchmark", signal.received_at, {BENCHMARK_SYMBOL: Decimal(1)}))
-            if at >= minute:
-                during(at)
-                minute = at + rules.ONE_MINUTE
             following = i + 1
             if signal.signal_id != "retired" or retired_at is None:
                 result.filled_signals += 1
@@ -348,7 +348,7 @@ def replay_perps(signals: list[Signal], candles: CandleBook, funding: FundingBoo
         result.pending = ordered[following:]
     # Liquidation fills are the bot's own record too.
     result.fills = list(bot.fills)
-    result.final = bot.mark(min(minute, end))
+    result.final = bot.mark(min(cursor, end))
     result.payments, result.liquidations = bot.payments, bot.liquidations
     with localcontext(rules.DECIMAL_CONTEXT):
         result.funding_paid = sum((p.amount for p in bot.payments), ZERO)
