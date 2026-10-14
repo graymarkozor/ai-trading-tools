@@ -139,6 +139,17 @@ def a_loss_past_the_collateral_wipes_the_bot_out():
 
 
 @check
+def a_wiped_out_bot_still_gets_its_metrics():
+    # Wiped out on day one, then marked at 0 every midnight: the days after
+    # 0 return 0, they don't divide by it.
+    hit = T0 + 30 * M
+    book = CandleBook(flat("BTC-PERP", 100, minutes=3 * 1440, lows={hit: 60}))
+    result = replay_perps([sig(10, {"BTC-PERP": 3})], book, no_funding("BTC-PERP", hours=80), until=T0 + 60 * H)
+    assert [m.equity for m in result.marks] == [0, 0, 0]
+    assert result.metrics.total_return == -1 and result.metrics.max_drawdown == -1
+
+
+@check
 def a_short_is_liquidated_on_the_high():
     hit = T0 + 20 * M
     book = CandleBook(flat("BTC-PERP", 100, highs={hit: 140}))

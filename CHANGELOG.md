@@ -112,3 +112,7 @@ encore numérotée.
   où s'arrêtaient les données : deux calculs à quelques minutes d'écart
   pouvaient donner deux liquidations différentes, et le serveur aurait vu un
   record diverger. L'équité finale reste prise à la fin des données.
+- engine/metrics.py : le rendement d'un jour qui suit une équité de 0 (un
+  bot Perps liquidé jusqu'à 0) vaut 0 au lieu de diviser par 0, ce qui
+  faisait échouer le rejeu. Rien ne change pour le spot, dont l'équité ne
+  touche jamais 0.
